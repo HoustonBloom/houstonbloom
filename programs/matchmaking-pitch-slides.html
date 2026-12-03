@@ -886,7 +886,213 @@ details.deep>summary:hover{color:var(--ink);}
 
 </main>
 
+<!-- Cuts Layout Audit v1.1 · dev-only second look (layout + color contrast) · self-suppresses off file://localhost · strip between markers to publish -->
+<script>
+// --- Cuts Layout Audit v1.1 ---
+(function () {
+  var IS_PROBE = location.hash.indexOf('__audit-probe') !== -1;
+  var ACTIVE = IS_PROBE
+    || location.protocol === 'file:'
+    || location.hostname === 'localhost'
+    || location.hostname === '127.0.0.1'
+    || /[?&]audit\b/.test(location.search);
+  if (!ACTIVE) return;
 
+  var TOL = 1;
+
+  // --- WCAG color-contrast helpers (v1.1) ---
+  function parseColor(s) {
+    if (!s) return null;
+    var m = s.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    if (p.length < 3 || isNaN(p[0]) || isNaN(p[1]) || isNaN(p[2])) return null;
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function relLum(c) { return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b); }
+  function contrast(fg, bg) {
+    var l1 = relLum(fg), l2 = relLum(bg), hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function blend(fg, bg) {
+    var a = fg.a == null ? 1 : fg.a;
+    return { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
+  }
+  // Walk ancestors for the first opaque background; bail to indeterminate on an image/gradient.
+  function effectiveBg(el) {
+    var node = el;
+    while (node && node.nodeType === 1) {
+      var s = getComputedStyle(node);
+      var bg = parseColor(s.backgroundColor);
+      if (bg && bg.a === 1) return bg;
+      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
+      node = node.parentElement;
+    }
+    return { r: 255, g: 255, b: 255 };
+  }
+
+  function shortSelector(el) {
+    if (!el || el === document.body) return 'body';
+    if (el.id) return el.tagName.toLowerCase() + '#' + el.id;
+    var sel = el.tagName.toLowerCase();
+    if (el.classList && el.classList.length) sel += '.' + el.classList[0];
+    var p = el.parentElement;
+    if (p) {
+      var sib = Array.prototype.filter.call(p.children, function (c) { return c.tagName === el.tagName; });
+      if (sib.length > 1) sel += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
+    }
+    return sel;
+  }
+
+  function audit(widthLabel) {
+    var findings = [];
+    var cMap = {};
+    var docEl = document.documentElement;
+    var vw = window.innerWidth;
+    if (docEl.scrollWidth > docEl.clientWidth + TOL) {
+      findings.push({ kind: 'page-overflow', severity: 'error', selector: 'html',
+        px: docEl.scrollWidth - docEl.clientWidth, note: 'Document is wider than the viewport.' });
+    }
+    var all = document.body ? document.body.querySelectorAll('*') : [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest && el.closest('#cuts-layout-audit, #cuts-audit-probe, [data-audit-ignore]')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > vw + TOL && r.left < vw) {
+        var par = el.parentElement;
+        var parRight = par ? par.getBoundingClientRect().right : vw;
+        if (parRight <= vw + TOL) {
+          findings.push({ kind: 'element-overflow', severity: 'error', selector: shortSelector(el),
+            px: Math.round(r.right - vw), note: 'Extends ' + Math.round(r.right - vw) + 'px past the right edge.' });
+        }
+      }
+      var ox = cs.overflowX, oy = cs.overflowY;
+      var clipX = (ox === 'hidden' || ox === 'clip') && el.scrollWidth > el.clientWidth + TOL;
+      var clipY = (oy === 'hidden' || oy === 'clip') && el.scrollHeight > el.clientHeight + TOL;
+      if ((clipX || clipY) && el.textContent && el.textContent.trim().length > 1) {
+        var ellipsis = cs.textOverflow === 'ellipsis' && cs.whiteSpace === 'nowrap';
+        if (!ellipsis) {
+          findings.push({ kind: 'clipped-text', severity: 'warning', selector: shortSelector(el),
+            px: Math.round(Math.max(el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight)),
+            note: 'Text clipped by overflow:' + (clipX ? ox : oy) + '.' });
+        }
+      }
+
+      // Color contrast (WCAG AA). Measured once at current width, not in the 375px probe.
+      if (!IS_PROBE) {
+        var hasText = false, cns = el.childNodes;
+        for (var k = 0; k < cns.length; k++) {
+          if (cns[k].nodeType === 3 && cns[k].nodeValue && cns[k].nodeValue.trim().length) { hasText = true; break; }
+        }
+        var tf = cs.webkitTextFillColor;
+        if (hasText && tf !== 'transparent' && tf !== 'rgba(0, 0, 0, 0)') {
+          var fg = parseColor(cs.color), bg = effectiveBg(el);
+          if (fg && bg) {
+            var fgb = (fg.a != null && fg.a < 1) ? blend(fg, bg) : fg;
+            var cr = contrast(fgb, bg);
+            var fpx = parseFloat(cs.fontSize) || 16;
+            var wt = parseInt(cs.fontWeight, 10) || (cs.fontWeight === 'bold' ? 700 : 400);
+            var large = fpx >= 24 || (fpx >= 18.66 && wt >= 700);
+            var thr = large ? 3 : 4.5;
+            if (cr < thr - 0.05) {
+              var ckey = cs.color + '|' + bg.r + ',' + bg.g + ',' + bg.b + '|' + (large ? 'L' : 'N');
+              if (cMap[ckey]) { cMap[ckey].count++; if (cr < cMap[ckey].ratio) cMap[ckey].ratio = cr; }
+              else cMap[ckey] = { selector: shortSelector(el), ratio: cr, thr: thr, large: large, count: 1 };
+            }
+          }
+        }
+      }
+    }
+    Object.keys(cMap).forEach(function (ck) {
+      var c = cMap[ck];
+      findings.push({ kind: 'low-contrast', severity: 'warning', selector: c.selector, px: 0,
+        note: c.ratio.toFixed(2) + ':1 < ' + c.thr + ':1 (' + (c.large ? 'large' : 'normal') + ' text)' + (c.count > 1 ? ' ·×' + c.count : '') });
+    });
+    return { width: widthLabel || (vw + 'px'), findings: findings.slice(0, 40), total: findings.length };
+  }
+
+  if (IS_PROBE) {
+    var reportUp = function () { try { parent.postMessage({ __cutsAudit: true, result: audit('375px') }, '*'); } catch (e) {} };
+    if (document.readyState === 'complete') setTimeout(reportUp, 60);
+    else window.addEventListener('load', function () { setTimeout(reportUp, 60); });
+    return;
+  }
+
+  var results = { current: null, mobile: null };
+
+  function build() {
+    var css = '#cuts-layout-audit{position:fixed;left:12px;bottom:12px;z-index:2147483600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:none}'
+      + '#cuts-layout-audit .la-pill{cursor:pointer;border:none;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}'
+      + '#cuts-layout-audit .la-pill.err{background:#9a1b1b}#cuts-layout-audit .la-pill.warn{background:#8a5a0a}'
+      + '#cuts-layout-audit .la-panel{display:none;margin-top:8px;max-width:min(92vw,440px);max-height:50vh;overflow:auto;background:#0d1117;color:#d8e0ea;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:11.5px;line-height:1.5}'
+      + '#cuts-layout-audit.open .la-panel{display:block}'
+      + '#cuts-layout-audit .la-row{padding:7px 0;border-top:1px solid #222b36}#cuts-layout-audit .la-row:first-child{border-top:none}'
+      + '#cuts-layout-audit .la-kind{font-weight:700;color:#fff}#cuts-layout-audit .la-error .la-kind{color:#f08a8a}#cuts-layout-audit .la-warning .la-kind{color:#f0b46a}'
+      + '#cuts-layout-audit .la-w{margin-left:6px;color:#7e8a99}'
+      + '#cuts-layout-audit .la-sel{display:block;margin:2px 0;color:#cfe3ff;word-break:break-all}'
+      + '#cuts-layout-audit .la-note{color:#aab4c0}';
+    var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+    var wrap = document.createElement('div'); wrap.id = 'cuts-layout-audit';
+    wrap.innerHTML = '<button class="la-pill" type="button" aria-label="Layout issues"></button><div class="la-panel"><div class="la-list"></div></div>';
+    document.body.appendChild(wrap);
+    wrap.querySelector('.la-pill').addEventListener('click', function () { wrap.classList.toggle('open'); });
+    return wrap;
+  }
+
+  function render() {
+    var all = [];
+    if (results.current) results.current.findings.forEach(function (f) { f._w = results.current.width; all.push(f); });
+    if (results.mobile) results.mobile.findings.forEach(function (f) { f._w = '375px'; all.push(f); });
+    var errors = all.filter(function (f) { return f.severity === 'error'; });
+    var warns = all.filter(function (f) { return f.severity === 'warning'; });
+    var badge = document.getElementById('cuts-layout-audit');
+    if (!all.length) { if (badge) badge.style.display = 'none'; console.info('%cLayout audit: clean', 'color:#1f5028;font-weight:bold'); return; }
+    if (!badge) badge = build();
+    badge.style.display = 'block';
+    var pill = badge.querySelector('.la-pill');
+    pill.textContent = (errors.length ? '⚠ ' : '⚡ ') + errors.length + ' error' + (errors.length === 1 ? '' : 's') + (warns.length ? ' · ' + warns.length + ' warn' : '');
+    pill.className = 'la-pill ' + (errors.length ? 'err' : 'warn');
+    var list = badge.querySelector('.la-list'); list.innerHTML = '';
+    all.forEach(function (f) {
+      var row = document.createElement('div'); row.className = 'la-row la-' + f.severity;
+      row.innerHTML = '<span class="la-kind"></span><span class="la-w"></span><code class="la-sel"></code><span class="la-note"></span>';
+      row.querySelector('.la-kind').textContent = f.kind;
+      row.querySelector('.la-w').textContent = '@' + f._w;
+      row.querySelector('.la-sel').textContent = f.selector;
+      row.querySelector('.la-note').textContent = (f.px ? f.px + 'px · ' : '') + f.note;
+      list.appendChild(row);
+    });
+    console.warn('Layout audit: ' + errors.length + ' error(s), ' + warns.length + ' warning(s)');
+    try { console.table(all.map(function (f) { return { kind: f.kind, severity: f.severity, width: f._w, px: f.px, selector: f.selector }; })); } catch (e) {}
+  }
+
+  function runMain() {
+    results.current = audit(window.innerWidth + 'px');
+    render();
+    if (window.innerWidth > 400 && !document.getElementById('cuts-audit-probe')) {
+      var f = document.createElement('iframe');
+      f.id = 'cuts-audit-probe'; f.setAttribute('aria-hidden', 'true');
+      f.style.cssText = 'position:absolute;left:-10000px;top:0;width:375px;height:900px;border:0;visibility:hidden';
+      f.src = location.href.split('#')[0] + '#__audit-probe';
+      document.body.appendChild(f);
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.__cutsAudit && e.data.result) { results.mobile = e.data.result; render(); }
+  });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 250); });
+  if (document.readyState === 'complete') setTimeout(runMain, 80);
+  else window.addEventListener('load', function () { setTimeout(runMain, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 50); });
+})();
+// --- end Cuts Layout Audit v1.1 ---
+</script>
 
 <script>
 (function(){

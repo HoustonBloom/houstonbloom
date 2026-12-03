@@ -1958,6 +1958,374 @@ Sharing something: https://houstonbloom.github.io/houstonbloom/cls/sharing.html<
   setTimeout(function () { document.documentElement.classList.remove('settling'); }, 600);
 })();
 </script>
+<!-- Cuts Layout Audit v1.3 · dev-only second look (layout, flex squeeze, color contrast, canvas text) · self-suppresses off file://localhost · strip between markers to publish -->
+<script>
+// --- Cuts Layout Audit v1.3 ---
+(function () {
+  var IS_PROBE = location.hash.indexOf('__audit-probe') !== -1;
+  var ACTIVE = IS_PROBE
+    || location.protocol === 'file:'
+    || location.hostname === 'localhost'
+    || location.hostname === '127.0.0.1'
+    || /[?&]audit\b/.test(location.search);
+  if (!ACTIVE) return;
 
+  var TOL = 1;
+
+  // --- Canvas text recorder (v1.2) ---
+  // Text painted into a canvas is invisible to getBoundingClientRect, so every DOM check below is
+  // blind to it: a node map can stack four labels on top of each other and audit clean. Hook
+  // fillText, keep the boxes from the last completed frame, and audit those. A page that paints
+  // no canvas text records nothing and is unaffected.
+  var canvasFrames = (window.WeakMap ? new WeakMap() : null);
+  function frameBucket(cv) {
+    if (!canvasFrames) return null;
+    var b = canvasFrames.get(cv);
+    if (!b) { b = { open: [], last: null }; canvasFrames.set(cv, b); }
+    return b;
+  }
+  function recordCanvasText(cx, text, x, y) {
+    var s = String(text == null ? '' : text); if (!s.trim()) return;
+    var cv = cx.canvas; if (!cv || !cv.getBoundingClientRect) return;
+    var b = frameBucket(cv); if (!b || b.open.length > 400) return;
+    var r = cv.getBoundingClientRect(); if (!r.width || !cv.width) return;
+    var m = cx.measureText(s), w = m.width;
+    var asc = (m.actualBoundingBoxAscent != null) ? m.actualBoundingBoxAscent : 0;
+    var desc = (m.actualBoundingBoxDescent != null) ? m.actualBoundingBoxDescent : 0;
+    if (!asc && !desc) {
+      // parse the SIZE out of the font shorthand, never parseInt (that returns the weight)
+      var fs = parseFloat((/(\d+(?:\.\d+)?)px/.exec(cx.font) || [0, 12])[1]) || 12;
+      asc = fs * 0.8; desc = fs * 0.25;
+    }
+    var x0 = x;
+    if (cx.textAlign === 'center') x0 = x - w / 2;
+    else if (cx.textAlign === 'right' || cx.textAlign === 'end') x0 = x - w;
+    var y0 = y - asc, y1 = y + desc, bl = cx.textBaseline;
+    if (bl === 'top' || bl === 'hanging') { y0 = y; y1 = y + asc + desc; }
+    else if (bl === 'middle') { y0 = y - (asc + desc) / 2; y1 = y0 + asc + desc; }
+    else if (bl === 'bottom' || bl === 'ideographic') { y0 = y - asc - desc; y1 = y; }
+    var t = cx.getTransform ? cx.getTransform() : null;
+    var map = function (px, py) { return t ? { x: t.a * px + t.c * py + t.e, y: t.b * px + t.d * py + t.f } : { x: px, y: py }; };
+    var k = (cv.width / r.width) || 1;                    // user space -> device px -> css px
+    var A = map(x0, y0), B = map(x0 + w, y1);
+    b.open.push({ t: s.slice(0, 40),
+      x0: Math.min(A.x, B.x) / k, y0: Math.min(A.y, B.y) / k,
+      x1: Math.max(A.x, B.x) / k, y1: Math.max(A.y, B.y) / k });
+  }
+  var CTX2D = window.CanvasRenderingContext2D;
+  if (CTX2D && CTX2D.prototype && !CTX2D.prototype.__cutsAuditHooked && canvasFrames) {
+    CTX2D.prototype.__cutsAuditHooked = true;
+    var _fillText = CTX2D.prototype.fillText, _clearRect = CTX2D.prototype.clearRect;
+    CTX2D.prototype.fillText = function (text, x, y) {
+      try { recordCanvasText(this, text, x, y); } catch (e) {}
+      return _fillText.apply(this, arguments);
+    };
+    CTX2D.prototype.clearRect = function (x, y, w, h) {
+      try {
+        var cv = this.canvas, b = frameBucket(cv);
+        var t = this.getTransform ? this.getTransform() : null;
+        var sx = t ? (Math.abs(t.a) || 1) : 1, sy = t ? (Math.abs(t.d) || 1) : 1;
+        // a clear covering most of the surface means a new frame is starting
+        if (b && w * sx >= cv.width * 0.9 && h * sy >= cv.height * 0.9) { b.last = b.open; b.open = []; }
+      } catch (e) {}
+      return _clearRect.apply(this, arguments);
+    };
+  }
+
+  // --- WCAG color-contrast helpers (v1.1) ---
+  function parseColor(s) {
+    if (!s) return null;
+    var m = s.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    if (p.length < 3 || isNaN(p[0]) || isNaN(p[1]) || isNaN(p[2])) return null;
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function relLum(c) { return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b); }
+  function contrast(fg, bg) {
+    var l1 = relLum(fg), l2 = relLum(bg), hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function blend(fg, bg) {
+    var a = fg.a == null ? 1 : fg.a;
+    return { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
+  }
+  // Walk ancestors for the first opaque background; bail to indeterminate on an image/gradient.
+  function effectiveBg(el) {
+    var node = el;
+    while (node && node.nodeType === 1) {
+      var s = getComputedStyle(node);
+      var bg = parseColor(s.backgroundColor);
+      if (bg && bg.a === 1) return bg;
+      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
+      node = node.parentElement;
+    }
+    return { r: 255, g: 255, b: 255 };
+  }
+
+  function shortSelector(el) {
+    if (!el || el === document.body) return 'body';
+    if (el.id) return el.tagName.toLowerCase() + '#' + el.id;
+    var sel = el.tagName.toLowerCase();
+    if (el.classList && el.classList.length) sel += '.' + el.classList[0];
+    var p = el.parentElement;
+    if (p) {
+      var sib = Array.prototype.filter.call(p.children, function (c) { return c.tagName === el.tagName; });
+      if (sib.length > 1) sel += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
+    }
+    return sel;
+  }
+
+  // --- Flex squeeze helper (v1.3) ---
+  // An absolutely positioned descendant inflates scrollHeight without anything being squeezed,
+  // so those elements are skipped. Capped at 40 descendants to keep the pass cheap.
+  function hasPositionedDescendant(el) {
+    var kids = el.querySelectorAll('*');
+    var n = Math.min(kids.length, 40);
+    for (var i = 0; i < n; i++) {
+      var pos = getComputedStyle(kids[i]).position;
+      if (pos === 'absolute' || pos === 'fixed') return true;
+    }
+    return false;
+  }
+
+  function audit(widthLabel) {
+    var findings = [];
+    var cMap = {};
+    var sMap = {};
+    var docEl = document.documentElement;
+    var vw = window.innerWidth;
+    if (docEl.scrollWidth > docEl.clientWidth + TOL) {
+      findings.push({ kind: 'page-overflow', severity: 'error', selector: 'html',
+        px: docEl.scrollWidth - docEl.clientWidth, note: 'Document is wider than the viewport.' });
+    }
+    var all = document.body ? document.body.querySelectorAll('*') : [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest && el.closest('#cuts-layout-audit, #cuts-audit-probe, [data-audit-ignore]')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > vw + TOL && r.left < vw) {
+        var par = el.parentElement;
+        var parRight = par ? par.getBoundingClientRect().right : vw;
+        if (parRight <= vw + TOL) {
+          findings.push({ kind: 'element-overflow', severity: 'error', selector: shortSelector(el),
+            px: Math.round(r.right - vw), note: 'Extends ' + Math.round(r.right - vw) + 'px past the right edge.' });
+        }
+      }
+      var ox = cs.overflowX, oy = cs.overflowY;
+      var clipX = (ox === 'hidden' || ox === 'clip') && el.scrollWidth > el.clientWidth + TOL;
+      var clipY = (oy === 'hidden' || oy === 'clip') && el.scrollHeight > el.clientHeight + TOL;
+      if ((clipX || clipY) && el.textContent && el.textContent.trim().length > 1) {
+        var ellipsis = cs.textOverflow === 'ellipsis' && cs.whiteSpace === 'nowrap';
+        if (!ellipsis) {
+          findings.push({ kind: 'clipped-text', severity: 'warning', selector: shortSelector(el),
+            px: Math.round(Math.max(el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight)),
+            note: 'Text clipped by overflow:' + (clipX ? ox : oy) + '.' });
+        }
+      }
+
+      // --- Flex squeeze (v1.3) ---
+      // A flex child inherits flex-shrink:1, so a column that runs out of room compresses every
+      // card shorter than its own content. Overflow stays visible, so the clipped-text check above
+      // never sees it, and the next sibling's opaque background paints over the spill.
+      var fp = el.parentElement;
+      if (fp && el.textContent && el.textContent.trim().length > 1) {
+        var fps = getComputedStyle(fp);
+        if ((fps.display === 'flex' || fps.display === 'inline-flex') && parseFloat(cs.flexShrink) > 0) {
+          var colDir = fps.flexDirection === 'column' || fps.flexDirection === 'column-reverse';
+          var squeeze = colDir ? (el.scrollHeight - el.clientHeight) : (el.scrollWidth - el.clientWidth);
+          var axisOv = colDir ? oy : ox;
+          // Tight display leading is not a squeeze. A text-only box set at line-height below
+          // ~1.15 lets its glyphs overflow the content box by a few px with nothing being
+          // shrunk, which is intentional in display type. Only exempt small amounts: a genuine
+          // squeeze on a heading is far larger than its leading overhang.
+          var lh = parseFloat(cs.lineHeight), fs2 = parseFloat(cs.fontSize) || 16;
+          var tightLeading = el.children.length === 0 && lh && (lh / fs2) < 1.15 && squeeze < 16;
+          if (squeeze > 2 && !tightLeading && axisOv === 'visible' && !hasPositionedDescendant(el)) {
+            var skey = el.tagName + '.' + ((el.classList && el.classList[0]) || '') + '|' + (colDir ? 'col' : 'row');
+            if (sMap[skey]) { sMap[skey].count++; if (squeeze > sMap[skey].px) sMap[skey].px = squeeze; }
+            else sMap[skey] = { selector: shortSelector(el), px: squeeze, dir: colDir ? 'column' : 'row', count: 1 };
+          }
+        }
+      }
+
+      // Color contrast (WCAG AA). Measured once at current width, not in the 375px probe.
+      if (!IS_PROBE) {
+        var hasText = false, cns = el.childNodes;
+        for (var k = 0; k < cns.length; k++) {
+          if (cns[k].nodeType === 3 && cns[k].nodeValue && cns[k].nodeValue.trim().length) { hasText = true; break; }
+        }
+        var tf = cs.webkitTextFillColor;
+        if (hasText && tf !== 'transparent' && tf !== 'rgba(0, 0, 0, 0)') {
+          var fg = parseColor(cs.color), bg = effectiveBg(el);
+          if (fg && bg) {
+            var fgb = (fg.a != null && fg.a < 1) ? blend(fg, bg) : fg;
+            var cr = contrast(fgb, bg);
+            var fpx = parseFloat(cs.fontSize) || 16;
+            var wt = parseInt(cs.fontWeight, 10) || (cs.fontWeight === 'bold' ? 700 : 400);
+            var large = fpx >= 24 || (fpx >= 18.66 && wt >= 700);
+            var thr = large ? 3 : 4.5;
+            if (cr < thr - 0.05) {
+              var ckey = cs.color + '|' + bg.r + ',' + bg.g + ',' + bg.b + '|' + (large ? 'L' : 'N');
+              if (cMap[ckey]) { cMap[ckey].count++; if (cr < cMap[ckey].ratio) cMap[ckey].ratio = cr; }
+              else cMap[ckey] = { selector: shortSelector(el), ratio: cr, thr: thr, large: large, count: 1 };
+            }
+          }
+        }
+      }
+    }
+    Object.keys(cMap).forEach(function (ck) {
+      var c = cMap[ck];
+      findings.push({ kind: 'low-contrast', severity: 'warning', selector: c.selector, px: 0,
+        note: c.ratio.toFixed(2) + ':1 < ' + c.thr + ':1 (' + (c.large ? 'large' : 'normal') + ' text)' + (c.count > 1 ? ' ·×' + c.count : '') });
+    });
+    // Deduplicated by tag and first class, because this failure is nearly always systemic:
+    // one card rule squeezing every card in the column.
+    // Split by magnitude rather than by a cleverer heuristic. Below 10px the population is
+    // dominated by leading overhang and subpixel rounding, where nothing is actually lost;
+    // at 10px and above a real row of content has gone missing. Measured across 335 frames.
+    Object.keys(sMap).forEach(function (sk) {
+      var f = sMap[sk], px = Math.round(f.px), real = px >= 10;
+      findings.push({ kind: 'flex-squeeze', severity: real ? 'error' : 'warning',
+        selector: f.selector, px: px,
+        note: 'Flex item is ' + px + 'px shorter than its content on the ' + f.dir + ' axis. ' +
+              (real ? 'Content is being lost. Add flex:0 0 auto, or flex-shrink:0.'
+                    : 'Small enough to be leading overhang rather than a real squeeze. Worth a look, not a defect.') +
+              (f.count > 1 ? ' ·×' + f.count : '') });
+    });
+    // --- Canvas text faults (v1.2) ---
+    var cvs = document.querySelectorAll('canvas');
+    for (var qi = 0; qi < cvs.length; qi++) {
+      var cv = cvs[qi];
+      if (cv.closest && cv.closest('[data-audit-ignore]')) continue;
+      var fb = canvasFrames && canvasFrames.get(cv); if (!fb) continue;
+      var L = (fb.last && fb.last.length ? fb.last : fb.open) || [];
+      if (L.length < 2) continue;
+      var cr = cv.getBoundingClientRect(); if (!cr.width) continue;
+      // Positioned elements painted on top of the canvas: a legend, a hint line, a control cluster.
+      var ovs = [], sibs = cv.parentElement ? cv.parentElement.querySelectorAll('*') : [];
+      for (var oi = 0; oi < sibs.length; oi++) {
+        var ov = sibs[oi]; if (ov === cv) continue;
+        if (ov.closest('#cuts-layout-audit, #cuts-audit-probe, [data-audit-ignore]')) continue;
+        var ocs = getComputedStyle(ov);
+        if (ocs.position !== 'absolute' && ocs.position !== 'fixed') continue;
+        if (ocs.display === 'none' || ocs.visibility === 'hidden' || parseFloat(ocs.opacity) === 0) continue;
+        if (!ov.textContent || !ov.textContent.trim()) continue;
+        var orr = ov.getBoundingClientRect(); if (!orr.width || !orr.height) continue;
+        if (orr.right < cr.left || orr.left > cr.right || orr.bottom < cr.top || orr.top > cr.bottom) continue;
+        ovs.push({ el: ov, x0: orr.left - cr.left, y0: orr.top - cr.top, x1: orr.right - cr.left, y1: orr.bottom - cr.top });
+      }
+      var nOver = 0, nOut = 0, nCov = 0, firstPair = '', firstCov = '';
+      for (var ai = 0; ai < L.length; ai++) {
+        var A = L[ai];
+        if (A.x0 < -TOL || A.y0 < -TOL || A.x1 > cr.width + TOL || A.y1 > cr.height + TOL) nOut++;
+        for (var vi = 0; vi < ovs.length; vi++) {
+          var O = ovs[vi];
+          if (!(A.x1 < O.x0 || A.x0 > O.x1 || A.y1 < O.y0 || A.y0 > O.y1)) {
+            nCov++; if (!firstCov) firstCov = '"' + A.t + '" sits under ' + shortSelector(O.el); break;
+          }
+        }
+        for (var bi = ai + 1; bi < L.length; bi++) {
+          var B = L[bi];
+          // the same string at the same spot is a redraw, not a collision
+          if (A.t === B.t && Math.abs(A.x0 - B.x0) < 1 && Math.abs(A.y0 - B.y0) < 1) continue;
+          if (!(A.x1 < B.x0 || A.x0 > B.x1 || A.y1 < B.y0 || A.y0 > B.y1)) {
+            nOver++; if (!firstPair) firstPair = '"' + A.t + '" / "' + B.t + '"';
+          }
+        }
+      }
+      var csel = shortSelector(cv);
+      if (nOver) findings.push({ kind: 'canvas-text-overlap', severity: 'warning', selector: csel, px: nOver,
+        note: 'Canvas labels drawn over each other: ' + firstPair + (nOver > 1 ? ' ·×' + nOver : '') });
+      if (nOut) findings.push({ kind: 'canvas-text-outside', severity: 'warning', selector: csel, px: nOut,
+        note: nOut + ' canvas label' + (nOut > 1 ? 's run' : ' runs') + ' past the edge of the canvas.' });
+      if (nCov) findings.push({ kind: 'canvas-text-covered', severity: 'warning', selector: csel, px: nCov,
+        note: firstCov + (nCov > 1 ? ' ·×' + nCov : '') });
+    }
+    return { width: widthLabel || (vw + 'px'), findings: findings.slice(0, 40), total: findings.length };
+  }
+
+  if (IS_PROBE) {
+    var reportUp = function () { try { parent.postMessage({ __cutsAudit: true, result: audit('375px') }, '*'); } catch (e) {} };
+    if (document.readyState === 'complete') setTimeout(reportUp, 60);
+    else window.addEventListener('load', function () { setTimeout(reportUp, 60); });
+    return;
+  }
+
+  var results = { current: null, mobile: null };
+
+  function build() {
+    var css = '#cuts-layout-audit{position:fixed;left:12px;bottom:12px;z-index:2147483600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:none}'
+      + '#cuts-layout-audit .la-pill{cursor:pointer;border:none;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}'
+      + '#cuts-layout-audit .la-pill.err{background:#9a1b1b}#cuts-layout-audit .la-pill.warn{background:#8a5a0a}'
+      + '#cuts-layout-audit .la-panel{display:none;margin-top:8px;max-width:min(92vw,440px);max-height:50vh;overflow:auto;background:#0d1117;color:#d8e0ea;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:11.5px;line-height:1.5}'
+      + '#cuts-layout-audit.open .la-panel{display:block}'
+      + '#cuts-layout-audit .la-row{padding:7px 0;border-top:1px solid #222b36}#cuts-layout-audit .la-row:first-child{border-top:none}'
+      + '#cuts-layout-audit .la-kind{font-weight:700;color:#fff}#cuts-layout-audit .la-error .la-kind{color:#f08a8a}#cuts-layout-audit .la-warning .la-kind{color:#f0b46a}'
+      + '#cuts-layout-audit .la-w{margin-left:6px;color:#7e8a99}'
+      + '#cuts-layout-audit .la-sel{display:block;margin:2px 0;color:#cfe3ff;word-break:break-all}'
+      + '#cuts-layout-audit .la-note{color:#aab4c0}';
+    var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+    var wrap = document.createElement('div'); wrap.id = 'cuts-layout-audit';
+    wrap.innerHTML = '<button class="la-pill" type="button" aria-label="Layout issues"></button><div class="la-panel"><div class="la-list"></div></div>';
+    document.body.appendChild(wrap);
+    wrap.querySelector('.la-pill').addEventListener('click', function () { wrap.classList.toggle('open'); });
+    return wrap;
+  }
+
+  function render() {
+    var all = [];
+    if (results.current) results.current.findings.forEach(function (f) { f._w = results.current.width; all.push(f); });
+    if (results.mobile) results.mobile.findings.forEach(function (f) { f._w = '375px'; all.push(f); });
+    var errors = all.filter(function (f) { return f.severity === 'error'; });
+    var warns = all.filter(function (f) { return f.severity === 'warning'; });
+    var badge = document.getElementById('cuts-layout-audit');
+    if (!all.length) { if (badge) badge.style.display = 'none'; console.info('%cLayout audit: clean', 'color:#1f5028;font-weight:bold'); return; }
+    if (!badge) badge = build();
+    badge.style.display = 'block';
+    var pill = badge.querySelector('.la-pill');
+    pill.textContent = (errors.length ? '⚠ ' : '⚡ ') + errors.length + ' error' + (errors.length === 1 ? '' : 's') + (warns.length ? ' · ' + warns.length + ' warn' : '');
+    pill.className = 'la-pill ' + (errors.length ? 'err' : 'warn');
+    var list = badge.querySelector('.la-list'); list.innerHTML = '';
+    all.forEach(function (f) {
+      var row = document.createElement('div'); row.className = 'la-row la-' + f.severity;
+      row.innerHTML = '<span class="la-kind"></span><span class="la-w"></span><code class="la-sel"></code><span class="la-note"></span>';
+      row.querySelector('.la-kind').textContent = f.kind;
+      row.querySelector('.la-w').textContent = '@' + f._w;
+      row.querySelector('.la-sel').textContent = f.selector;
+      row.querySelector('.la-note').textContent = (f.px ? f.px + 'px · ' : '') + f.note;
+      list.appendChild(row);
+    });
+    console.warn('Layout audit: ' + errors.length + ' error(s), ' + warns.length + ' warning(s)');
+    try { console.table(all.map(function (f) { return { kind: f.kind, severity: f.severity, width: f._w, px: f.px, selector: f.selector }; })); } catch (e) {}
+  }
+
+  function runMain() {
+    results.current = audit(window.innerWidth + 'px');
+    render();
+    if (window.innerWidth > 400 && !document.getElementById('cuts-audit-probe')) {
+      var f = document.createElement('iframe');
+      f.id = 'cuts-audit-probe'; f.setAttribute('aria-hidden', 'true');
+      f.style.cssText = 'position:absolute;left:-10000px;top:0;width:375px;height:900px;border:0;visibility:hidden';
+      f.src = location.href.split('#')[0] + '#__audit-probe';
+      document.body.appendChild(f);
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.__cutsAudit && e.data.result) { results.mobile = e.data.result; render(); }
+  });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 250); });
+  if (document.readyState === 'complete') setTimeout(runMain, 80);
+  else window.addEventListener('load', function () { setTimeout(runMain, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 50); });
+})();
+// --- end Cuts Layout Audit v1.3 ---
+</script>
 </body>
 </html>

@@ -1059,6 +1059,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .ev-block > :is(.ev-upcoming,.ev-feature,.ev-subscribe){border:1px solid var(--ink);border-radius:18px;overflow:hidden}
 .ev-block > .ev-subscribe{grid-column:1 / -1}
 .ev-block > .ev-feature{border-top:var(--card-rule) solid var(--butter);grid-column:1 / -1;margin-bottom:var(--s5)}
+/* Megan, 2026-12-02: "light green backgorund or yellow.. also fix text issue". The line under the heading was cream on cream. */.world-band .ev-subscribe{background:#e6f4ef;border-color:#0c2a21}.world-band .ev-subscribe h3{color:#102a1c}.world-band .ev-subscribe p{color:#3d4a42}.world-band .ev-block{width:100%;margin-top:var(--s5);text-align:left}.world-band .ev-block .hz-events{margin-bottom:0}.ev-past-title{font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;color:var(--brand-green-deep,#01634a);text-align:center;margin:0 0 var(--s5)}.ev-block-past .hz-events--past{margin-top:0}
 #s-past .ev-feature{margin-top:0}
 .btn-row--even .btn{min-width:13rem;justify-content:center}
 /* the Speaking Series card sits on the World view band under the table (Megan, 2026-10-05), as wide as the table */
@@ -1138,18 +1139,13 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
     </p>
   </div>
 </section>
-<section class="panel-dark world-band" id="s-past" aria-label="Past events">
+<section class="panel-dark world-band" id="s-past" aria-label="Events">
   <canvas class="field" data-field data-density="6" aria-hidden="true"></canvas>
   <!-- Megan, 2026-11-11: the Events heading and its line on the dark field band; the cards follow, Past events last. -->
   <div class="shell ev-band">
     <h2 class="ev-title">Events</h2>
     <p class="lede ev-lede">How to use technology to cultivate connections, relate to community, and end data extraction and exploitation.</p>
-  </div>
-</section>
-<section class="panel panel-garden centered" id="s-gardens" data-dot="Gardens, not platforms">
-  <div class="shell">
-
-
+    <!-- Megan, 2026-12-02: "move events into the green section ... put banner in there too so it is last thing in that section". -->
     <div class="ev-block" id="events">
       <!--hb-events-->
 <link rel="stylesheet" href="vendor/project-card/component.css">
@@ -1234,7 +1230,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .cls-pcard-go::after { content: " \2192"; }
 .cls-pcard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.hz-events{margin:0 0 var(--s6);text-align:left}.hz-events .ev-title{color:var(--brand-green-deep);font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;text-align:center;margin:0 0 var(--s3)}.hz-events .ev-lede{text-align:center;margin:0 auto var(--s6)}.ev-pcard-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0}/* Megan, 2026-11-12: "update all those cards so that the image goes on top" */.hz-events .cls-pcard [data-slot=media]{order:-1;margin-top:0}/* Megan, 2026-11-12: the script line over each card title, in the brand green */.hz-events .ev-script{display:block;font-family:var(--script);font-weight:700;color:var(--brand-green-deep,#01634a);font-size:1.15em;line-height:1}/* Megan, 2026-11-12: four event cards sit two by two */@media (min-width:700px){.hz-events .cls-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=body]{flex:1;display:flex;flex-direction:column}.hz-events .cls-pcard .ev-pcard-actions{margin-top:auto;padding-top:var(--s3)}.hz-events .ev-hill{padding:0!important;background:#eaf3f4;overflow:hidden;align-self:stretch;aspect-ratio:2/1;height:auto!important;min-height:0!important}.hz-events .ev-hill .ev-hill-tile{display:block;width:100%;height:100%;max-width:none;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;aspect-ratio:auto}.hz-events .ev-hill .ev-hill-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}.ev-block>.hz-events{grid-column:1/-1}.hz-events h3{margin:0 0 var(--s4)}.hz-events .cls-pcard{--pcard-bg:var(--paper)}.hz-events .cls-pcard [data-slot=title]{font-family:var(--display)}
+.hz-events{margin:0 0 var(--s6);text-align:left}.hz-events .ev-title{color:var(--brand-green-deep);font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;text-align:center;margin:0 0 var(--s3)}.hz-events .ev-lede{text-align:center;margin:0 auto var(--s6)}.ev-pcard-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0}/* Megan, 2026-11-12: "update all those cards so that the image goes on top" */.hz-events .cls-pcard [data-slot=media]{order:-1;margin-top:0}/* Megan, 2026-11-12: the script line over each card title, in the brand green */.hz-events .ev-script{display:block;font-family:var(--script);font-weight:700;color:var(--brand-green-deep,#01634a);font-size:1.15em;line-height:1}/* Megan, 2026-11-12: four event cards sit two by two */@media (min-width:700px){.hz-events .cls-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=body]{flex:1;display:flex;flex-direction:column}.hz-events .cls-pcard .ev-pcard-actions{margin-top:auto;padding-top:var(--s3)}.hz-events .ev-hill{padding:0!important;background:#eaf3f4;overflow:hidden;align-self:stretch;aspect-ratio:2/1;height:auto!important;min-height:0!important}.hz-events .ev-hill .ev-hill-tile{display:block;width:100%;height:100%;max-width:none;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;aspect-ratio:auto}.hz-events .ev-hill .ev-hill-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}.ev-block>.hz-events{grid-column:1/-1}.hz-events h3{margin:0 0 var(--s4)}.hz-events .cls-pcard{--pcard-bg:var(--paper)}.hz-events .cls-pcard [data-slot=title]{font-family:var(--display)}/* Megan, 2026-12-02: "cards look kinda huge". At her 1280px view each card was 496 by 508, most of the screen. Three across from 1000px, title down to the --t-xl step */@media (min-width:1000px){.hz-events .cls-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=title]{font-size:var(--t-xl)}
 .slides-lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);overflow:hidden}
 .slides-lb::backdrop{background:var(--ink)}
 .slides-lb[open]{display:flex;flex-direction:column}
@@ -1250,22 +1246,14 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .slides-lb-register:hover{background:var(--btn-default-fill-hover-inverse,var(--cream));border-color:var(--btn-default-fill-hover-inverse,var(--cream));color:var(--ink)}
 .slides-lb-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media (max-width:600px){.slides-lb-bar{padding:var(--s2)}.slides-lb-btn{padding:0 var(--s3)}}</style>
-<div class="hz-events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard" data-component="project-card" data-variant="media">
+<div class="hz-events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard" data-component="project-card" data-variant="media" data-ends="2027-01-12T13:30:00-06:00" aria-labelledby="ev-ignite-ai-automation-workshop">
         <div data-slot="body">
-          <p data-slot="role" class="cls-role">Tue 17 Nov 2026 · 11:00 to 12:30 CST · Zoom</p>
-          <h3 data-slot="title"><span class="ev-script">Future Economies</span> Sandbox with Bloom Network</h3>
-          <p data-slot="summary">Name what you can offer, what you need, and what your community could exchange. Free and open to everyone.</p>
-          <p class="ev-pcard-actions"><a class="btn" data-component="button" href="https://luma.com/0n3pgrnj" target="_blank" rel="noopener">Attend</a><a class="btn btn--outline" data-component="button" href="programs/future-economies-sandbox-slides.html" data-slides="programs/future-economies-sandbox-slides.html" data-slides-title="Future Economies Sandbox with Bloom Network" data-slides-id="future-economies-sandbox" data-register="https://luma.com/0n3pgrnj">About event</a></p>
+          <p data-slot="role" class="cls-role">Tue 12 Jan 2027 · Ignite Business Lounge, Sugar Land</p>
+          <h3 data-slot="title" id="ev-ignite-ai-automation-workshop"><span class="ev-script">AI Automation Workshop</span> Hand Off Repetitive Tasks</h3>
+          <p data-slot="summary">Your AI agent can take it off your hands if you give it the right tools. Come and get help setting up AI automations tailored to your workflows.</p>
+          <p class="ev-pcard-actions"><a class="btn" data-component="button" href="programs/ignite-ai-automation-workshop.html" data-slides="programs/ignite-ai-automation-workshop.html?embed" data-slides-title="AI Automation Workshop: Hand Off Repetitive Tasks" data-slides-id="ignite-ai-automation-workshop">About event</a></p>
         </div>
-        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><!-- Megan, 2026-11-12: redrawn in the style of her Event data sharing graphic, _build/event-covers.mjs --><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-sandbox.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
-      </div><div class="project-card cls-pcard pitch-card ev-pcard" data-component="project-card" data-variant="media">
-        <div data-slot="body">
-          <p data-slot="role" class="cls-role">Wed 18 Nov 2026 · 11:00 to 12:30 CST · Zoom</p>
-          <h3 data-slot="title"><span class="ev-script">Future Economies</span> Hub Launch with Bloom Network</h3>
-          <p data-slot="summary">Connect with others who care about cooperative ownership, solidarity economies, and building local economic power.</p>
-          <p class="ev-pcard-actions"><a class="btn" data-component="button" href="https://luma.com/ftlto1ai" target="_blank" rel="noopener">Attend</a><a class="btn btn--outline" data-component="button" href="https://bloomnetwork.earth/" target="_blank" rel="noopener">About Bloom Network</a></p>
-        </div>
-        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-future-economies-hub.webp" alt="" width="1200" height="431" loading="lazy" style="object-position:center"></span></figure>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-ignite.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
       </div>
 <div class="project-card cls-pcard ev-pcard" data-component="project-card" data-variant="media" id="sys-icp-workshop" data-kind="program" data-hz="community">
   <div data-slot="body">
@@ -1364,7 +1352,6 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 })();
 </script>
 <!--/hb-events-->
-      <!-- Megan, 2026-11-12: the subscribe card goes above the Past events card -->
       <div class="ev-subscribe">
         <div>
           <h3>Get future events in your inbox.</h3>
@@ -1372,6 +1359,35 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
         </div>
         <a class="btn" data-component="button" href="https://houstonbloom.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to the Newsletter</a>
       </div>
+    </div>
+  </div>
+</section>
+<section class="panel panel-garden centered" id="s-gardens" data-dot="Gardens, not platforms">
+  <div class="shell">
+
+
+    <!-- Megan, 2026-12-02: "add title past events to the next section" -->
+    <h2 class="ev-title ev-past-title">Past events</h2>
+    <div class="ev-block ev-block-past">
+      <!--hb-past-->
+      <style>.ev-past-card .cls-role .cls-hzchip{margin:0 var(--s2,8px) var(--s1,4px) 0}.hz-events--past{margin-top:var(--s6)}.hz-events--past+.ev-feature-last{margin-top:0}@media (min-width:1000px){.hz-events--past .cls-cards{display:flex!important;flex-wrap:wrap;justify-content:center}.hz-events--past .cls-pcard{flex:0 0 calc((100% - 2 * var(--ev-gap,24px)) / 3)}}.ev-eps .ev-talk{flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding-block:6px;line-height:1.2}.ev-eps .ev-talk .ev-talk-where{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--butter);font-weight:500}</style>
+      <div class="hz-events hz-events--past" aria-label="Past events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard ev-past-card" data-component="project-card" data-variant="media" aria-labelledby="ev-future-economies-hub-launch">
+        <div data-slot="body">
+          <p data-slot="role" class="cls-role ev-past-when">Wed 18 Nov 2026 · Zoom</p>
+          <h3 data-slot="title" id="ev-future-economies-hub-launch"><span class="ev-script">Future Economies</span> Hub Launch with Bloom Network</h3>
+          <p data-slot="summary">Connect with others who care about cooperative ownership, solidarity economies, and building local economic power.</p>
+          <p class="ev-pcard-actions"><a class="btn btn--outline" data-component="button" href="https://luma.com/ftlto1ai" target="_blank" rel="noopener">Event page</a></p>
+        </div>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-future-economies-hub.webp" alt="" width="1200" height="431" loading="lazy" style="object-position:center"></span></figure>
+      </div><div class="project-card cls-pcard pitch-card ev-pcard ev-past-card" data-component="project-card" data-variant="media" aria-labelledby="ev-future-economies-sandbox">
+        <div data-slot="body">
+          <p data-slot="role" class="cls-role ev-past-when">Tue 17 Nov 2026 · Zoom</p>
+          <h3 data-slot="title" id="ev-future-economies-sandbox"><span class="ev-script">Future Economies</span> Sandbox with Bloom Network</h3>
+          <p data-slot="summary">Name what you can offer, what you need, and what your community could exchange.</p>
+          <p class="ev-pcard-actions"><a class="btn btn--outline" data-component="button" href="programs/future-economies-sandbox-slides.html" data-slides="programs/future-economies-sandbox-slides.html" data-slides-title="Future Economies Sandbox with Bloom Network" data-slides-id="future-economies-sandbox">Slides</a></p>
+        </div>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-sandbox.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
+      </div></div></div>
       <article class="ev-feature ev-feature-last" data-tone="inverse" aria-label="Past events">
         <div class="ev-photos">
           <img src="_assets/hb-speaking-room.webp" width="1600" height="900" alt="A woman in an armchair at the end of a coffee table, with a circle of people seated on couches around her, listening" loading="lazy">
@@ -1381,11 +1397,12 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
           <p class="ev-eps">
             <span>See what you missed</span>
             <a class="btn btn--clear" data-component="button" href="https://www.figma.com/deck/I517UzM0AK5cWEeQTyt2x8/Gardens--Not-Platforms--marketing-material-" target="_blank" rel="noopener"><span data-slot="label">Slides</span></a>
-            <a class="btn btn--clear" data-component="button" href="https://www.youtube.com/watch?v=eIQ0qgIrdzY&amp;list=PLsdtxOUtf3YRN2eQB3cEyeYp7y1kWV0PT&amp;index=15" target="_blank" rel="noopener"><span data-slot="label">@code4yall</span></a>
-            <a class="btn btn--clear" data-component="button" href="https://www.youtube.com/live/rGSTU8zDbFM" target="_blank" rel="noopener"><span data-slot="label">@CreatopiaInc</span></a>
+            <a class="btn btn--clear ev-talk" data-component="button" href="https://www.youtube.com/watch?v=eIQ0qgIrdzY&amp;list=PLsdtxOUtf3YRN2eQB3cEyeYp7y1kWV0PT&amp;index=15" target="_blank" rel="noopener"><span data-slot="label">Mon 6 Apr 2026</span><span class="ev-talk-where">Code4Y'all at Improving</span></a>
+            <a class="btn btn--clear ev-talk" data-component="button" href="https://www.youtube.com/live/rGSTU8zDbFM" target="_blank" rel="noopener"><span data-slot="label">Fri 25 Sep 2026</span><span class="ev-talk-where">Creatopia</span></a>
           </p>
         </div>
       </article>
+      <!--/hb-past-->
     </div>
 
   </div>

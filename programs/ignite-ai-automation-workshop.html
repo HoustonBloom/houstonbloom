@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Workshop: Hand Off Repetitive Tasks · Houston Bloom</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="../vendor/styles.css">
+<link rel="stylesheet" href="../vendor/nav-bar/component.css">
+<link rel="stylesheet" href="../vendor/template-menu/component.css">
+<link rel="stylesheet" href="../vendor/breadcrumb/component.css">
+<link rel="stylesheet" href="../views.css">
+<script defer src="../vendor/nav-bar/behavior.js"></script>
+<script defer src="../site.js"></script>
+</head>
+<body>
+<header class="nav-bar" data-style="editorial" data-component="nav-bar"><div class="inner">
+    <a class="brand" href="../index.html" aria-label="Houston Bloom, home"><span class="brand-logo" aria-hidden="true" style="width:auto;height:34px"><img style="display:block;height:100%;width:auto" src="../_assets/houston-bloom-wordmark-accent.png" width="369" height="71" alt=""></span></a>
+    <nav aria-label="Main">
+        <a href="../index.html" class="active" aria-current="page">Houston Bloom</a>
+        <a href="../gardening-tools.html">Gardens not Platforms</a>
+        <a href="../cls/index.html">Community Legibility Spec</a>
+        <a href="../index.html#s-foot">Get Involved</a>
+    </nav>
+    <div class="header-actions">
+      <div class="template-menu" data-component="template-menu">
+        <button type="button" data-slot="trigger" aria-haspopup="true" aria-expanded="false" aria-controls="view-list" aria-label="View: Website. Change">
+          <svg data-slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 5.5h13"/><path d="M4 8.5h5M4 11h7"/></svg><span data-slot="label">Website</span><svg data-slot="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8z" fill="currentColor"/></svg>
+        </button>
+        <ul id="view-list" data-slot="list" hidden>
+          <li><a href="../index.html" aria-current="page"><svg data-slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 5.5h13"/><path d="M4 8.5h5M4 11h7"/></svg><span data-slot="label">Website</span></a></li>
+          <li><a href="../links.html"><svg data-slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 9.3a3 3 0 0 0 4.3 0l2-2a3 3 0 0 0-4.3-4.3l-.8.8"/><path d="M9.3 6.7a3 3 0 0 0-4.3 0l-2 2a3 3 0 0 0 4.3 4.3l.8-.8"/></svg><span data-slot="label">Links</span></a></li>
+          <li><a href="../activity.html"><svg data-slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 13.5h13"/><path d="M4 13.5V9M8 13.5V3.5M12 13.5V6.5"/><circle cx="4" cy="6.5" r="1"/><circle cx="12" cy="3.5" r="1"/></svg><span data-slot="label">Activity</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div></header>
+<style>
+.ev-page{--deep:#0f2a1c;--soft:#4a4439;--ink1:#1a1a1a;--hands:#24123a;--gold:#8a6114;--over:#04955c;--over-ink:#037a4b;
+  --col:560px;background:#fbfaf4;color:var(--deep);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.ev-page *{box-sizing:border-box}
+.ev-band{padding:32px 24px}
+.ev-col{max-width:var(--col);margin:0 auto}
+.ev-crumbs{max-width:var(--col);margin:0 auto;padding:12px 24px 0}
+.ev-crumbs-wrap{background:#fbfaf4}
+.ev-h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:39px;line-height:1;color:var(--deep);margin:0 0 8px}
+.ev-h1 span{display:block}
+.ev-lede{font-weight:500;font-size:16px;line-height:1.5;color:var(--soft);margin:0}
+/* facts box and requirements card */
+.ev-side{margin-top:28px}
+.ev-facts{background:#fff;border:1.4px solid var(--gold);border-radius:11.4px 11.4px 0 0;overflow:hidden}
+.ev-facts-row{display:grid;grid-template-columns:1fr 1fr}
+.ev-cell{padding:7px 13px 9px}
+.ev-cell+.ev-cell{border-left:1.6px solid var(--gold)}
+.ev-cell-wide{background:#f6f2ec;border-top:1.4px solid var(--gold);padding:9px 13px 12px}
+.ev-label{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--hands);margin:0 0 6px}
+.ev-val{font-family:'DM Serif Display',serif;font-size:16px;line-height:1.15;margin:0}
+.ev-badge{display:inline-block;background:#f8f5e8;border-left:4px solid #d8c98a;border-radius:3px;padding:3px 10px;font-weight:700;font-size:14px;line-height:1.35;color:var(--deep);text-decoration:underline}
+.ev-req{background:var(--gold);border-radius:0 0 11.4px 11.4px;padding:12px 17px;display:grid;grid-template-columns:1fr 1px 1fr;gap:11px;align-items:start;text-align:center;color:#fff}
+.ev-req .ev-label{color:#f6f2ec;margin-bottom:5px}
+.ev-req p{margin:0}
+.ev-req-item{font-size:16px;line-height:1.4;font-weight:500}
+.ev-req-item b{font-weight:800}
+.ev-req-rule{background:#f6f2ec;align-self:stretch;opacity:.9}
+/* the three cards */
+.ev-steps{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.ev-step{border:1.96px solid;border-radius:11.8px;padding:20px;text-align:center}
+.ev-step h2{font-weight:800;font-size:22px;line-height:1.25;color:var(--ink1);margin:0 0 4px}
+.ev-step p{font-size:16px;line-height:1.5;color:var(--soft);margin:0}
+.ev-step-1{background:#f4f0ff;border-color:#4a2b9e;box-shadow:3.9px 3.9px 0 #65308f}
+.ev-step-2{background:#f8f7f3;border-color:var(--gold);box-shadow:3.9px 3.9px 0 var(--gold);transform:rotate(-1deg);margin:6px 0}
+.ev-step-3{background:#fff8fb;border-color:#be0e64;box-shadow:3.9px 3.9px 0 #be0e64}
+/* section headings */
+.ev-sh{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid}
+.ev-sh-hands{color:var(--hands);border-color:var(--gold)}
+.ev-sh-over{color:var(--over-ink);border-color:var(--over)}
+.ev-section+.ev-section{margin-top:40px}
+/* when and where */
+.ev-when{background:#fff;border:1.4px solid var(--gold);border-radius:11.4px;padding:16px}
+.ev-when-date{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.2;margin:0 0 12px}
+.ev-sessions{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ev-sessions li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;background:#f6f2ec;border-radius:8px}
+.ev-sessions .ev-time{font-weight:700;font-size:16px;line-height:1.4}
+.ev-sessions .ev-time small{display:block;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--hands)}
+.ev-reg{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--hands);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.ev-reg:hover{background:var(--deep)}
+.ev-reg:focus-visible,.ev-page a:focus-visible{outline:2px solid var(--over-ink);outline-offset:3px}
+.ev-when dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:16px;line-height:1.5}
+.ev-when dt{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--hands);padding-top:3px}
+.ev-when dd{margin:0}
+.ev-when .ev-by{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--soft)}
+.ev-when .ev-regline{margin:0 0 12px;font-size:16px;color:var(--soft)}
+/* agenda */
+.ev-agenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.ev-agenda>li{display:flex;gap:12px;align-items:flex-start}
+.ev-pill{flex:none;background:var(--hands);color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap}
+.ev-agenda h3{font-weight:800;font-size:18px;line-height:1.3;margin:0 0 2px;color:var(--deep)}
+.ev-agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ev-agenda ul li{display:flex;gap:10px;padding-left:1.5px;font-weight:500;font-size:16px;line-height:1.5;color:var(--soft)}
+.ev-agenda ul li img{flex:none;width:3.75px;height:12.75px;margin-top:0}
+/* what you get */
+.ev-get{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ev-get li{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:16px;line-height:1.5;color:var(--deep)}
+.ev-get .ev-ticon{flex:none;width:30px;height:30px;border-radius:50%;background:#e6f4ef;display:grid;place-items:center;margin-top:-3px}
+.ev-get .ev-ticon img{width:30px;height:30px}
+/* host band, as the flyer. Megan, 2026-12-02: "this is what my section should look like.... reove the qr code replace it
+   with ignight logo ..", from the Event Flyers file (node 87:25886). One card with a dark ink outline: a dark green band
+   with the portrait breaking out of its top left corner inside a dotted orbit, the name, role and wordmark centred, and
+   the Ignite logo where the flyer has the QR code, hanging over the band's lower edge; under it a cream to mint panel
+   with Where and When under gold script labels. */
+.ev-name-band{background:#fbfaf4;padding:72px 20px 40px}
+.ev-host{position:relative;border:3px solid #0c2a21;border-radius:14px;background:linear-gradient(90deg,#fdf9ec,#eefaf4);max-width:760px;margin:0 auto}
+.ev-host-top{position:relative;background:#0c2a21;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:150px 20px 24px;text-align:center}
+/* Megan, 2026-12-02: "it is still fucked up... i have two assets of it in dwonloads for you use those". The portrait is her
+   exported Figma frame (Downloads/Frame 7@2x.png, 426 by 383): photo, gold ring and dotted orbit in one picture, shown at
+   its own ratio. The earlier cutout was narrowed before it reached Figma (_deprecated/2026-12-02_megan-headshot_squished-cutout.*). */
+.ev-portrait{position:absolute;left:50%;top:-62px;width:213px;height:auto;aspect-ratio:426/383;margin-left:-106.5px}
+.ev-portrait-img{display:block;width:100%;height:100%;object-fit:contain}
+.ev-host-who{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ev-fac-name{font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-.02em;color:#fff;margin:0}
+.ev-fac-role{font-family:'Caveat',cursive;font-weight:700;font-size:24px;line-height:1;color:#f3d88b;margin:0}
+.ev-wordmark{display:block;width:190px;height:auto;margin-top:2px}
+.ev-ignite-logo{display:block;width:calc(100% + 40px);max-width:none;margin:0 -20px -24px;height:auto;aspect-ratio:1000/667;object-fit:cover;background:#3a3532}
+.ev-host-info{display:grid;grid-template-columns:1fr;gap:20px;padding:26px 20px 26px;text-align:center}
+.ev-host-info p{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;color:#3a3a36}
+.ev-host-info .ev-host-label{font-family:'Caveat',cursive;font-weight:700;font-size:28px;line-height:1;color:#8a6114;margin:0 0 6px}
+.ev-host-info a.ev-host-time{color:#01634a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ev-host-info .ev-host-main{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:18px;color:#1a1a1a}
+@media (min-width:560px){.ev-host-info{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){
+  .ev-name-band{padding:80px 24px 56px}
+  .ev-host{margin-left:auto}
+  .ev-host-top{display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:stretch;gap:24px;min-height:180px;padding:0 0 0 230px}
+  .ev-host-who{align-self:center;padding:22px 0}
+  .ev-portrait{left:-50px;top:-52px;margin:0;width:266px}
+  .ev-ignite-logo{width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:0 10px 0 0}
+  .ev-host-info{padding:34px 28px 30px}
+}
+[data-embed] .nav-bar,[data-embed] .ev-crumbs-wrap,[data-embed] body>header{display:none!important}
+/* learning categories */
+.ev-cats{background:#f6f2ec;padding:40px 24px}
+.ev-cats-head{text-align:center;margin-bottom:48px}
+.ev-cats-head h2{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;color:var(--over-ink);margin:0 0 4px}
+.ev-cats-head p{font-weight:800;font-size:16px;line-height:1.5;color:var(--soft);margin:0}
+.ev-moves{display:flex;flex-direction:column;gap:12px;margin:0 0 40px}
+.ev-mid{padding-top:0}
+.ev-mid-col{max-width:1000px}
+.ev-when-mid{max-width:560px;margin:0 auto}
+.ev-register{padding:32px 0 8px}
+.ev-move{background:#e6f4ef;border:1px solid #102a1c;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ev-move-h{display:flex;align-items:center;gap:4px}
+.ev-move-h .ev-ti{width:24px;height:24px;border-radius:7.5px;background:#fff;display:grid;place-items:center}
+.ev-move-h .ev-ti img{width:20px;height:20px}
+.ev-move-h h3{font-weight:800;font-size:20px;line-height:1.4;color:#102a1c;margin:0}
+.ev-info{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid #102a1c;border-radius:50%;font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;line-height:1;color:#102a1c;text-decoration:none}
+.ev-move-line{align-self:stretch;background:#fff;border-top:1px solid #102a1c;border-radius:0 0 8px 8px;margin:0 -12px -12px;padding:10px 7px;display:flex;justify-content:center;align-items:center;gap:4.5px}
+.ev-arrow{font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:1;color:#102a1c}
+.ev-tag{border-radius:3px;padding:4px 10px;font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.lv-novice{--lv:#5f5c55;--lv-g:#f3f2ef}.lv-beginner{--lv:#614a84;--lv-g:#efe8f8}.lv-intermediate{--lv:#ad6200;--lv-g:#f7eedc}.lv-advanced{--lv:#175364;--lv-g:#ecf8fc}.lv-expert{--lv:#2d5a3f;--lv-g:#e7f1ea}
+.ev-tag{background:var(--lv)}
+.ev-track+.ev-track{margin-top:91px}
+.ev-track-head{text-align:center;margin-bottom:16px}
+.ev-track-h{display:inline-flex;align-items:center;gap:4px}
+.ev-track-h .ev-tile{width:30px;height:17px;border-radius:7.5px;background:#12c17d;display:grid;place-items:center}
+.ev-track-h .ev-tile img{width:17px;height:17px}
+.ev-track-h h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--ink1);margin:0}
+.ev-q{font-family:'Caveat',cursive;font-weight:700;font-size:24px;line-height:1;color:var(--over-ink);margin:4px 0}
+.ev-track-head p:last-child{font-weight:500;font-size:16px;line-height:1.5;color:var(--soft);margin:0}
+/* Megan, 2026-12-02: "Horizontally lay out the proficiency levels", as on the AI Skill Check rubric: the five levels
+   side by side, each a tinted column under its coloured label. Megan, 2026-12-02: "these should float and reflow not have
+   an awrfule horizontal scrol". The levels wrap into rows as the width narrows, down to one column on a phone; cards in
+   a row share that row's height. */
+.ev-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:8px}
+.ev-rung{background:var(--lv-g);border-radius:3px 3px 6px 6px;overflow:hidden;display:flex;flex-direction:column}
+.ev-rung-tag{display:block;background:var(--lv);color:#fff;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px}
+.ev-rung-body{padding:10px 10px 14px}
+.ev-rung h4{font-weight:800;font-size:16px;line-height:1.3;color:var(--deep);margin:0 0 4px}
+.ev-rung p{font-weight:500;font-size:14px;line-height:1.5;color:var(--soft);margin:0}
+/* footer */
+.ev-foot{background:#f6f2ec;padding:24px 24px 32px;text-align:center;border-top:1px solid #e4dccd}
+.ev-foot p{font-family:'Caveat',cursive;font-weight:700;font-size:24px;text-transform:lowercase;color:#0f2a1c;opacity:.8;margin:0 0 8px}
+.ev-foot a{font-weight:700;font-size:16px;line-height:1.4;color:#2d5a3f}
+@media (min-width:700px){.ev-band{padding:48px 24px}.ev-h1{font-size:48px}.ev-name-band{padding:40px 24px}}
+/* Desktop: two columns. Megan, 2026-12-02: "Why do I still not see the desktop version of the event page??" and earlier
+   "dont see the website view.. with two columnts...". Top band: headline and lede left, the facts card right, the three
+   steps across under both. Main band: agenda and what you get left, when, where, cost and register right, held in view
+   while the left side scrolls. Below 1000px the page is the mobile poster, unchanged. */
+@media (min-width:1000px){
+  .ev-page{--col:1120px}
+  .ev-crumbs{padding-left:24px;padding-right:24px}
+  .ev-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .ev-top>.ev-h1,.ev-top>.ev-lede{grid-column:1}
+  .ev-top>.ev-side{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  .ev-top>.ev-steps{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ev-top>.ev-steps>*{margin:0}
+  .ev-h1{font-size:60px}
+  .ev-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;max-width:1000px}
+  .ev-main>.ev-section+.ev-section{margin-top:0}
+  .ev-name-band .ev-col{max-width:820px}.ev-cats .ev-col{max-width:1120px}.ev-moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+<main class="ev-page" id="main">
+  <div class="ev-crumbs-wrap">
+    <nav class="breadcrumb ev-crumbs" data-component="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Houston Bloom</a></li>
+        <li><a href="../index.html#s-past">Events</a></li>
+        <li><span aria-current="page">AI Automation Workshop</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="ev-band">
+    <div class="ev-col ev-top">
+      <h1 class="ev-h1"><span>What Task</span><span>Do You Keep Repeating?</span></h1>
+      <p class="ev-lede">Your AI agent can take it off your hands if you give it the right tools. Come and get help setting up AI automations tailored to your workflows.</p>
+
+      <div class="ev-side">
+        <div class="ev-facts">
+          <div class="ev-facts-row">
+            <div class="ev-cell"><p class="ev-label">Length</p><p class="ev-val">1.5 hours</p></div><div class="ev-cell"><p class="ev-label">Mode</p><p class="ev-val">Hands on workshop</p></div>
+          </div>
+          <div class="ev-cell-wide"><p class="ev-label">Who should attend</p><span class="ev-badge">Beginner</span></div>
+        </div>
+        <div class="ev-req">
+          <div><p class="ev-label">Attendees bring</p><p class="ev-req-item"><b>A laptop</b> and a paid AI plan, or local AI with more setup</p></div>
+          <span class="ev-req-rule" aria-hidden="true"></span>
+          <div><p class="ev-label">Venue provides</p><p class="ev-req-item"><b>Wi-Fi, power strips</b> and a screen</p></div>
+        </div>
+      </div>
+
+      <div class="ev-steps">
+        <div class="ev-step ev-step-1"><h2>What to hand off</h2><p>Learn how to spot a task AI can take</p></div>
+        <div class="ev-step ev-step-2"><h2>Hands-on setup</h2><p>Get AI running on your own laptop</p></div>
+        <div class="ev-step ev-step-3"><h2>Automate your work</h2><p>Leave with a task handed off</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ev-band">
+    <div class="ev-col ev-main">
+      <section class="ev-section" aria-labelledby="ev-agenda-h">
+        <h2 class="ev-sh ev-sh-hands" id="ev-agenda-h">Agenda</h2>
+        <ol class="ev-agenda">
+          <li><span class="ev-pill">20 min</span><div><h3>Intro</h3><ul><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Which AI to use, or the minimum setup</span></li><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Note: you'll need a paid AI plan, or a local AI, which takes more setup</span></li><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Learn what tasks you can automate</span></li><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Live demo of making one</span></li></ul></div></li>
+          <li><span class="ev-pill">30 min</span><div><h3>Breakout groups</h3><ul><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Discuss your work and what tasks you may want to automate</span></li></ul></div></li>
+          <li><span class="ev-pill">10 min</span><div><h3>Identify the workflow you want to automate</h3><ul><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Fill in a short survey about your workflow</span></li><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Get a prompt to give your agent to set it up</span></li></ul></div></li>
+          <li><span class="ev-pill">30 min</span><div><h3>Working session</h3><ul><li><img src="../_assets/ignite/dot.svg" width="3.75" height="12.75" alt=""><span>Get help implementing your automation</span></li></ul></div></li>
+        </ol>
+      </section>
+
+      <section class="ev-section" aria-labelledby="ev-get-h">
+        <h2 class="ev-sh ev-sh-over" id="ev-get-h">What you get</h2>
+        <ul class="ev-get">
+          <li><span class="ev-ticon"><img src="../_assets/ignite/get-integrations.svg" width="30" height="30" alt=""></span><span>Your own automation, built in the room</span></li>
+          <li><span class="ev-ticon"><img src="../_assets/ignite/get-usage.svg" width="30" height="30" alt=""></span><span>One workflow you have chosen to automate</span></li>
+          <li><span class="ev-ticon"><img src="../_assets/ignite/get-usage.svg" width="30" height="30" alt=""></span><span>Its steps, tools and sticking points written down</span></li>
+          <li><span class="ev-ticon"><img src="../_assets/ignite/get-usage.svg" width="30" height="30" alt=""></span><span>A next step: your own AI, time with Megan, or email help</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="ev-band ev-mid">
+    <div class="ev-col ev-mid-col">
+      <div class="ev-moves">
+        <div class="ev-move">
+          <div class="ev-move-h"><span class="ev-ti"><img src="../_assets/ignite/cat-usage.svg" width="20" height="20" alt=""></span><h3>AI Usage</h3><a class="ev-info" href="https://drive.google.com/file/d/1j3Rmu8us6hMiyrSsK_C7nvrNDxSIMRrH/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="AI Usage: the AI Skill Check rubric">i</a></div>
+          <div class="ev-move-line"><span class="ev-tag lv-beginner">Beginner</span><span class="ev-arrow" aria-label="to">→</span><span class="ev-tag lv-intermediate">Intermediate</span></div>
+        </div>
+        <div class="ev-move">
+          <div class="ev-move-h"><span class="ev-ti"><img src="../_assets/ignite/cat-customization.svg" width="20" height="20" alt=""></span><h3>AI Customization</h3><a class="ev-info" href="https://drive.google.com/file/d/1j3Rmu8us6hMiyrSsK_C7nvrNDxSIMRrH/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="AI Customization: the AI Skill Check rubric">i</a></div>
+          <div class="ev-move-line"><span class="ev-tag lv-novice">Novice</span><span class="ev-arrow" aria-label="to">→</span><span class="ev-tag lv-intermediate">Intermediate</span></div>
+        </div>
+        <div class="ev-move">
+          <div class="ev-move-h"><span class="ev-ti"><img src="../_assets/ignite/cat-integrations.svg" width="20" height="20" alt=""></span><h3>AI Integrations</h3><a class="ev-info" href="https://drive.google.com/file/d/1j3Rmu8us6hMiyrSsK_C7nvrNDxSIMRrH/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="AI Integrations: the AI Skill Check rubric">i</a></div>
+          <div class="ev-move-line"><span class="ev-tag lv-novice">Novice</span><span class="ev-arrow" aria-label="to">→</span><span class="ev-tag lv-beginner">Beginner</span></div>
+        </div>
+        <div class="ev-move">
+          <div class="ev-move-h"><span class="ev-ti"><img src="../_assets/ignite/cat-ethics.svg" width="20" height="20" alt=""></span><h3>AI Ethics</h3><a class="ev-info" href="https://drive.google.com/file/d/1j3Rmu8us6hMiyrSsK_C7nvrNDxSIMRrH/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="AI Ethics: the AI Skill Check rubric">i</a></div>
+          <div class="ev-move-line"><span class="ev-tag lv-novice">Novice</span><span class="ev-arrow" aria-label="to">→</span><span class="ev-tag lv-beginner">Beginner</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="ev-name-band" aria-label="Who runs it and where">
+    <div class="ev-col">
+      <div class="ev-host">
+        <div class="ev-host-top">
+          <div class="ev-portrait"><img class="ev-portrait-img" src="../_assets/ignite/megan-portrait-frame.webp" width="426" height="383" alt="Megan Ducote"></div>
+          <div class="ev-host-who">
+            <p class="ev-fac-name">Megan Ducote</p>
+            <p class="ev-fac-role">facilitator &amp; founder</p>
+            <img class="ev-wordmark" src="../_assets/houston-bloom-wordmark-light.png" width="369" height="71" alt="Houston Bloom">
+          </div>
+          <img class="ev-ignite-logo" src="../_assets/ignite/ignite-logo.webp" width="1000" height="667" alt="Ignite Business Lounge">
+        </div>
+        <div class="ev-host-info">
+          <div>
+            <p class="ev-host-label">Where</p>
+            <p class="ev-host-main">Ignite Business Lounge</p><p>300 Promenade Way, Suite 200</p><p>Sugar Land, TX 77478</p>
+          </div>
+          <div>
+            <p class="ev-host-label">When</p>
+            <p class="ev-host-main">Tuesday, January 12, 2027</p>
+            <p><a class="ev-host-time" href="https://luma.com/rudn9mmj" target="_blank" rel="noopener">10:00 to 11:30 AM</a></p><p>or <a class="ev-host-time" href="https://luma.com/jfa6lq3b" target="_blank" rel="noopener">12:00 to 1:30 PM</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ev-register" id="register"><div class="ev-col ev-when-mid">
+      <section class="ev-section" aria-labelledby="ev-when-h">
+        <h2 class="ev-sh ev-sh-hands" id="ev-when-h">Two time slots, same workshop</h2>
+        <div class="ev-when">
+          <p class="ev-when-date">Tuesday, January 12, 2027</p>
+          <p class="ev-regline">The same 90-minute workshop runs twice. Pick the time that fits your day and register for that session.</p>
+          <ul class="ev-sessions">
+          <li><span class="ev-time"><small>Morning</small>10:00 to 11:30 AM Central</span><a class="ev-reg" href="https://luma.com/rudn9mmj" target="_blank" rel="noopener">Register<span class="sr-only"> for the morning session</span></a></li>
+          <li><span class="ev-time"><small>Midday</small>12:00 to 1:30 PM Central</span><a class="ev-reg" href="https://luma.com/jfa6lq3b" target="_blank" rel="noopener">Register<span class="sr-only"> for the midday session</span></a></li>
+          </ul>
+          
+          <dl>
+            <dt>Where</dt><dd>Ignite Business Lounge, 300 Promenade Way, Suite 200, Sugar Land, TX 77478</dd>
+            <dt>Cost</dt><dd>Free</dd>
+          </dl>
+          <p class="ev-by">Facilitated by Megan Ducote, founder, Houston Bloom</p>
+        </div>
+      </section>
+    </div></div>
+
+  <section class="ev-cats" aria-labelledby="ev-cats-h">
+    <div class="ev-col">
+      <div class="ev-cats-head">
+        <h2 id="ev-cats-h">Learning Categories</h2>
+        <p>Four categories, five levels each. Find where you land in each one. The workshops take you to the next level.</p><p>Your ethics level should keep pace with the others.</p>
+      </div>
+
+      <div class="ev-track">
+        <div class="ev-track-head">
+          <div class="ev-track-h"><span class="ev-tile"><img src="../_assets/ignite/tile-usage.svg" width="17" height="17" alt=""></span><h3>AI Usage</h3></div>
+          <p class="ev-q">How much work can your AI do for you?</p>
+          <p>It starts in a chat window, then works on the files on your computer, then acts in your own tools and accounts. At the top, your AI does the work of a whole team.</p>
+        </div>
+        <ol class="ev-ladder">
+          <li class="ev-rung lv-novice"><span class="ev-rung-tag">Novice</span><div class="ev-rung-body"><h4>No AI</h4><p>You do not use AI.</p></div></li>
+          <li class="ev-rung lv-beginner"><span class="ev-rung-tag">Beginner</span><div class="ev-rung-body"><h4>Your conversation</h4><p>You chat with AI in a browser tab. The work stays in the chat, and you copy out what you need.</p></div></li>
+          <li class="ev-rung lv-intermediate"><span class="ev-rung-tag">Intermediate</span><div class="ev-rung-body"><h4>Your files</h4><p>A desktop AI app reads and writes the regular files on your computer, with no coding.</p></div></li>
+          <li class="ev-rung lv-advanced"><span class="ev-rung-tag">Advanced</span><div class="ev-rung-body"><h4>Your infrastructure</h4><p>Your AI writes and runs code and works in your tools and accounts. It acts on your systems, not only your documents.</p></div></li>
+          <li class="ev-rung lv-expert"><span class="ev-rung-tag">Expert</span><div class="ev-rung-body"><h4>Your team of agents</h4><p>You hand whole jobs to AI agents that split the work, run side by side, and check each other, while you review what comes back. What you build can be used and depended on by other people.</p></div></li>
+        </ol>
+      </div>
+      <div class="ev-track">
+        <div class="ev-track-head">
+          <div class="ev-track-h"><span class="ev-tile"><img src="../_assets/ignite/tile-integrations.svg" width="17" height="17" alt=""></span><h3>AI Integrations</h3></div>
+          <p class="ev-q">Can your AI reach the tools you already use?</p>
+          <p>You start with the connectors your app offers. Then you add tools other people made, connect your own apps, and at the top build connectors other people install.</p>
+        </div>
+        <ol class="ev-ladder">
+          <li class="ev-rung lv-novice"><span class="ev-rung-tag">Novice</span><div class="ev-rung-body"><h4>Nothing</h4><p>Your AI does not connect to anything else.</p></div></li>
+          <li class="ev-rung lv-beginner"><span class="ev-rung-tag">Beginner</span><div class="ev-rung-body"><h4>Built-in connectors</h4><p>You turn on the connectors your AI app offers, like your email, calendar or drive.</p></div></li>
+          <li class="ev-rung lv-intermediate"><span class="ev-rung-tag">Intermediate</span><div class="ev-rung-body"><h4>Tools from GitHub</h4><p>You find tools on GitHub and add them, and you check what each one can access before you turn it on.</p></div></li>
+          <li class="ev-rung lv-advanced"><span class="ev-rung-tag">Advanced</span><div class="ev-rung-body"><h4>Your own apps</h4><p>You make your own applications and connect them to AI through MCP, the common way an AI app plugs into other software.</p></div></li>
+          <li class="ev-rung lv-expert"><span class="ev-rung-tag">Expert</span><div class="ev-rung-body"><h4>Your own connectors</h4><p>You build MCP servers and tools that other people install, with sign-in, instructions and upkeep, so your systems work with any AI.</p></div></li>
+        </ol>
+      </div>
+      <div class="ev-track">
+        <div class="ev-track-head">
+          <div class="ev-track-h"><span class="ev-tile"><img src="../_assets/ignite/tile-customization.svg" width="17" height="17" alt=""></span><h3>AI Customization</h3></div>
+          <p class="ev-q">Does your AI know how you work?</p>
+          <p>It runs from using AI as it comes, to standing instructions and skills, to AI that draws on your own body of work.</p>
+        </div>
+        <ol class="ev-ladder">
+          <li class="ev-rung lv-novice"><span class="ev-rung-tag">Novice</span><div class="ev-rung-body"><h4>Out of the box</h4><p>You use AI as it comes and change nothing.</p></div></li>
+          <li class="ev-rung lv-beginner"><span class="ev-rung-tag">Beginner</span><div class="ev-rung-body"><h4>Standing instructions</h4><p>You tell your AI how you like to work in its settings, and you install skills other people made.</p></div></li>
+          <li class="ev-rung lv-intermediate"><span class="ev-rung-tag">Intermediate</span><div class="ev-rung-body"><h4>Your own skills and workflows</h4><p>You keep instruction files in your projects (CLAUDE.md, AGENTS.md), write your own skills, and chain skills together into workflows.</p></div></li>
+          <li class="ev-rung lv-advanced"><span class="ev-rung-tag">Advanced</span><div class="ev-rung-body"><h4>Your own knowledge base</h4><p>Your documents, notes and past work are indexed so your AI searches them and pulls in only the pieces each task needs, instead of reading the same files every time. This is called retrieval, or RAG.</p></div></li>
+          <li class="ev-rung lv-expert"><span class="ev-rung-tag">Expert</span><div class="ev-rung-body"><h4>Your own model</h4><p>When retrieval is not enough, you train or fine-tune a model on your own work, so it does the job your way without being told. You know when each approach is the right one.</p></div></li>
+        </ol>
+      </div>
+      <div class="ev-track">
+        <div class="ev-track-head">
+          <div class="ev-track-h"><span class="ev-tile"><img src="../_assets/ignite/tile-ethics.svg" width="17" height="17" alt=""></span><h3>AI Ethics</h3></div>
+          <p class="ev-q">Can you trust the outputs and outcomes?</p>
+          <p>It starts with checking what AI tells you and keeping private details out of it. It ends with written rules, agents that get only the access they need, and a clear view of who your AI work affects.</p>
+        </div>
+        <ol class="ev-ladder">
+          <li class="ev-rung lv-novice"><span class="ev-rung-tag">Novice</span><div class="ev-rung-body"><h4>Take it as given</h4><p>You put anything into an AI and use what comes back as it is.</p></div></li>
+          <li class="ev-rung lv-beginner"><span class="ev-rung-tag">Beginner</span><div class="ev-rung-body"><h4>Check it and keep it out</h4><p>You check what AI tells you before you use it, and you keep passwords, client files and private details out of it.</p></div></li>
+          <li class="ev-rung lv-intermediate"><span class="ev-rung-tag">Intermediate</span><div class="ev-rung-body"><h4>The right home for the data</h4><p>You choose where each task runs by how private it is: a service whose data terms you have read, or a local model on your own computer for what cannot leave it.</p></div></li>
+          <li class="ev-rung lv-advanced"><span class="ev-rung-tag">Advanced</span><div class="ev-rung-body"><h4>Rules you can show</h4><p>You have written rules: what goes in, what stays out, when you say AI was used, and what gets checked before anything goes out, including who it affects and how.</p></div></li>
+          <li class="ev-rung lv-expert"><span class="ev-rung-tag">Expert</span><div class="ev-rung-body"><h4>Governed agents</h4><p>Your AI agents get only the access they need, their actions are logged, and their work passes tests you wrote before it reaches anyone. When something causes harm, the people affected can see it and you can trace it back.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ev-foot">
+    <p>Learn more about Houston Bloom</p>
+    <a href="https://houstonbloom.github.io/houstonbloom" target="_blank" rel="noopener">houstonbloom.github.io/houstonbloom</a>
+  </footer>
+</main>
+<script>/* Opened inside the home page's share dialog (?embed): the dialog bar is the header, so the page's own goes. */if (/[?&]embed(&|=|$)/.test(location.search)) document.documentElement.setAttribute('data-embed', '')</script>
+<script src="../vendor/template-menu/behavior.js"></script>
+</body>
+</html>
