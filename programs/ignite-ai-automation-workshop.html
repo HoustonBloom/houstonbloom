@@ -423,7 +423,8 @@
 .ev-req-2 .ev-req-item{white-space:nowrap}
 
 .ev-fac-in{padding:8px 0 64px}
-.ev-share-row{display:flex;justify-content:center;margin:0}
+.ev-share-row{display:flex;justify-content:flex-start;margin:32px 0 0}
+@media (max-width:999px){.ev-share-row{justify-content:center}}
 .ev-share-row .ev-share{width:220px;height:48px;justify-content:center;border:2px solid #8a6114;box-sizing:border-box;background:transparent;color:#8a6114;box-shadow:none}
 .ev-share-row .ev-share:hover{background:#8a6114;color:#fff}
 .ev-rubric-solo{grid-template-columns:minmax(0,260px)}
@@ -463,8 +464,6 @@
       <p class="ev-lede">Learn which tasks AI can take, set up AI on your own laptop, and work through a real one together.</p>
 
       
-      
-      <p class="ev-share-row"><button class="ev-rubric ev-share" type="button" data-url="https://houstonbloom.github.io/houstonbloom/index.html#slides=ignite-ai-automation-workshop" data-title="AI Automation Workshop: Hand Off Repetitive Tasks">Share</button></p>
       <div class="ev-steps">
         <div class="ev-step ev-step-1"><h2>What to hand off</h2><p>Learn how to spot a task AI can take</p></div>
         <div class="ev-step ev-step-2"><h2>Hands-on setup</h2><p>Get AI running on your own laptop</p></div>
@@ -481,7 +480,7 @@
         <img class="ev-fac-portrait" src="../_assets/ignite/megan-portrait-frame.webp" width="426" height="383" alt="">
         <div class="ev-fac-who">
           <p class="ev-fac-name">Megan Ducote</p>
-          <p class="ev-fac-about">Creator of the <a href="../cls/index.html" target="_top">Community Legibility Spec</a><br>&amp; founder of <a href="../index.html" target="_top">Houston Bloom</a></p>
+          <p class="ev-fac-about">Creator of the <a href="../cls/index.html" target="_blank" rel="noopener">Community Legibility Spec</a><br>&amp; founder of <a href="../index.html" target="_blank" rel="noopener">Houston Bloom</a></p>
         </div>
       </div>
     </section>
@@ -568,10 +567,10 @@
           <p class="ev-tp-city">Sugar Land</p>
           <a class="ev-tp-addr" href="https://www.google.com/maps/search/?api=1&amp;query=Ignite+Business+Lounge+300+Promenade+Way+Suite+200+Sugar+Land+TX+77478" target="_blank" rel="noopener">300 Promenade Way, Suite 200</a>
           <ul class="ev-tp-social" aria-label="Ignite Business Lounge online">
-            <li><a href="https://ignitebusinesslounge.com" target="_blank" rel="noopener" aria-label="Ignite Business Lounge website"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg></a></li>
-            <li><a href="https://www.instagram.com/ignitebusinesslounge/" target="_blank" rel="noopener" aria-label="Ignite Business Lounge on Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor" stroke="none"/></svg></a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=61583401541486" target="_blank" rel="noopener" aria-label="Ignite Business Lounge on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21.5v-8h2.7l.4-3.2h-3.1V8.4c0-.9.3-1.6 1.6-1.6h1.7V4c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5v3.2h2.7v8"/></svg></a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ignite+Business+Lounge+300+Promenade+Way+Suite+200+Sugar+Land+TX+77478" target="_blank" rel="noopener" aria-label="Ignite Business Lounge on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg></a></li>
+            <li><a href="https://ignitebusinesslounge.com" aria-label="Ignite Business Lounge website" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/ignitebusinesslounge/" aria-label="Ignite Business Lounge on Instagram" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61583401541486" aria-label="Ignite Business Lounge on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21.5v-8h2.7l.4-3.2h-3.1V8.4c0-.9.3-1.6 1.6-1.6h1.7V4c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5v3.2h2.7v8"/></svg></a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ignite+Business+Lounge+300+Promenade+Way+Suite+200+Sugar+Land+TX+77478" aria-label="Ignite Business Lounge on Google Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg></a></li>
           </ul>
         </div>
       </div>
@@ -602,6 +601,8 @@
           <li><span class="ev-ticon"><img src="../_assets/ignite/get-usage.svg" width="30" height="30" alt=""></span><span>A next step: your own AI, time with Megan, or email help</span></li>
         </ul>
       </section>
+      
+      <p class="ev-share-row"><button class="ev-rubric ev-share" type="button" data-url="https://houstonbloom.github.io/houstonbloom/index.html#slides=ignite-ai-automation-workshop" data-title="AI Automation Workshop: Hand Off Repetitive Tasks">Share</button></p>
 
       
       </div>
@@ -1417,11 +1418,11 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) :s
     <img class="ev-hb-mark" src="../_assets/houston-bloom-wordmark.png" width="369" height="71" alt="Houston Bloom">
     <h1 role="heading" aria-level="2">Growing Houston&#8217;s infrastructure for co&#8209;creation.</h1>
     <p class="lede measure">Peer-to-peer data sharing, and ethical data collection programs built on the
-      <a class="inline-link" href="../cls/index.html" target="_top">Community Legibility Spec</a>.</p>
+      <a class="inline-link" href="../cls/index.html" target="_blank" rel="noopener">Community Legibility Spec</a>.</p>
     
     <p class="btn-row">
-      <a class="btn" data-component="button" href="../index.html#events" target="_top">See the events</a>
-      <a class="btn btn--outline" data-component="button" href="../index.html#s-horizons" target="_top">Learn more</a>
+      <a class="btn" data-component="button" href="../index.html#events" target="_blank" rel="noopener">See the events</a>
+      <a class="btn btn--outline" data-component="button" href="../index.html#s-horizons" target="_blank" rel="noopener">Learn more</a>
     </p>
   </div>
 </section>
@@ -1536,7 +1537,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) :s
       </tbody>
     </table>
     <p class="lede measure">Tools that help you move your data off of platforms and leverage it to build what you need for your local context.</p>
-    <div class="tools-actions"><a class="btn" data-component="button" href="../gardening-tools.html#s-horizon-1" target="_top">View tools</a></div>
+    <div class="tools-actions"><a class="btn" data-component="button" href="../gardening-tools.html#s-horizon-1" target="_blank" rel="noopener">View tools</a></div>
   </div>
 </section>
   <section class="panel ov-principles" id="design-principles" data-review-label="Design principles">
