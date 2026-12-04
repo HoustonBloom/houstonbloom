@@ -399,6 +399,7 @@
 .ev-gnp .ev-gnp-h{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.1;color:#fff;text-align:center;margin:0 0 48px}
 .ev-gnp .lede{color:#fff;text-align:center;margin:40px auto 0;max-width:34ch}
 .ev-gnp .tools-actions{display:flex;justify-content:center;margin-top:24px}
+.ev-gnp .ev-gnp-tiles{position:relative;margin:0 auto 56px}
 
 .ev-facts-pair{display:flex;flex-direction:column;gap:24px;max-width:520px;margin:0 auto}
 .ev-facts-band .ev-facts-pair .ev-facts{max-width:none;width:100%;margin:0}
@@ -422,7 +423,7 @@
 .ev-req-2 .ev-req-item{white-space:nowrap}
 
 .ev-fac-in{padding:8px 0 64px}
-.ev-share-row{display:flex;justify-content:center;margin:28px 0 0}
+.ev-share-row{display:flex;justify-content:center;margin:0}
 .ev-share-row .ev-share{width:220px;height:48px;justify-content:center;border:2px solid #8a6114;box-sizing:border-box;background:transparent;color:#8a6114;box-shadow:none}
 .ev-share-row .ev-share:hover{background:#8a6114;color:#fff}
 .ev-rubric-solo{grid-template-columns:minmax(0,260px)}
@@ -462,13 +463,13 @@
       <p class="ev-lede">Learn which tasks AI can take, set up AI on your own laptop, and work through a real one together.</p>
 
       
+      
+      <p class="ev-share-row"><button class="ev-rubric ev-share" type="button" data-url="https://houstonbloom.github.io/houstonbloom/index.html#slides=ignite-ai-automation-workshop" data-title="AI Automation Workshop: Hand Off Repetitive Tasks">Share</button></p>
       <div class="ev-steps">
         <div class="ev-step ev-step-1"><h2>What to hand off</h2><p>Learn how to spot a task AI can take</p></div>
         <div class="ev-step ev-step-2"><h2>Hands-on setup</h2><p>Get AI running on your own laptop</p></div>
         <div class="ev-step ev-step-3"><h2>Automate your work</h2><p>Leave with a task handed off</p></div>
       </div>
-      
-      <p class="ev-share-row"><button class="ev-rubric ev-share" type="button" data-url="https://houstonbloom.github.io/houstonbloom/index.html#slides=ignite-ai-automation-workshop" data-title="AI Automation Workshop: Hand Off Repetitive Tasks">Share</button></p>
     </div>
   </div>
 
@@ -1408,12 +1409,27 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) :s
 .ev-block > .events-board{grid-column:1 / -1} .events-board{--font-hand:var(--script)}
 }</style>
   <div class="ev-borrowed">
-  <section class="panel panel-tint" id="s-horizons" data-dot="Three horizons">
+  <section class="panel hero" id="s-hero" data-dot="Opening">
+  <canvas class="field" data-field data-density="2" aria-hidden="true"></canvas>
+  <img class="hero-art hero-art-l" src="../_assets/hb-hero-sunflower.png" width="280" height="502" alt="" aria-hidden="true">
+  <img class="hero-art hero-art-r" src="../_assets/hb-hero-daffodil.png" width="280" height="502" alt="" aria-hidden="true">
   <div class="shell">
-    <h2 class="hz-title">Community Legibility Spec</h2>
-    <p class="lede hz-lede">Relational technology built to end data extraction and exploitation.</p>
-      <style>#s-horizons .btn-row{justify-content:center}.hz-tiles--static > div{display:flex;flex-direction:column;align-items:center;gap:var(--space-sm);min-width:0;padding:var(--space-lg);text-align:center;border-radius:var(--radius-lg);border:var(--border-width) solid var(--palette-green-deep);background:var(--palette-paper);color:var(--palette-ink)}</style>
-      <div class="hz-tiles hz-tiles--static"><div><span class="hz-tile-n">Horizon 1</span><span class="hz-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" class="hbi hbi-flower">
+    <img class="ev-hb-mark" src="../_assets/houston-bloom-wordmark.png" width="369" height="71" alt="Houston Bloom">
+    <h1 role="heading" aria-level="2">Growing Houston&#8217;s infrastructure for co&#8209;creation.</h1>
+    <p class="lede measure">Peer-to-peer data sharing, and ethical data collection programs built on the
+      <a class="inline-link" href="../cls/index.html" target="_top">Community Legibility Spec</a>.</p>
+    
+    <p class="btn-row">
+      <a class="btn" data-component="button" href="../index.html#events" target="_top">See the events</a>
+      <a class="btn btn--outline" data-component="button" href="../index.html#s-horizons" target="_top">Learn more</a>
+    </p>
+  </div>
+</section>
+  <section class="panel-dark world-band ev-gnp" aria-label="Gardens not Platforms">
+  <canvas class="field" data-field data-density="6" aria-hidden="true"></canvas>
+  <div class="shell">
+    <style>#s-horizons .btn-row{justify-content:center}.hz-tiles--static > div{display:flex;flex-direction:column;align-items:center;gap:var(--space-sm);min-width:0;padding:var(--space-lg);text-align:center;border-radius:var(--radius-lg);border:var(--border-width) solid var(--palette-green-deep);background:var(--palette-paper);color:var(--palette-ink)}</style>
+      <div class="ev-gnp-tiles hz-tiles hz-tiles--static"><div><span class="hz-tile-n">Horizon 1</span><span class="hz-tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" class="hbi hbi-flower">
 <style>
 .hbi-flower .f-plant{transform-box:view-box;transform-origin:12px 22px}
 .hbi-flower .f-stem{stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
@@ -1497,31 +1513,6 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) :s
 </g></g>
 </g>
 </svg></span><span class="hz-tile-label">Enable emergent governance</span></div></div>
-    <p class="btn-row btn-row--even">
-      <a class="btn" data-component="button" href="../gardening-tools.html" target="_top">Gardening tools</a>
-      <a class="btn btn--outline" data-component="button" href="../cls/index.html" target="_top">The spec</a>
-    </p>
-    </div>
-</section>
-  <section class="panel hero" id="s-hero" data-dot="Opening">
-  <canvas class="field" data-field data-density="2" aria-hidden="true"></canvas>
-  <img class="hero-art hero-art-l" src="../_assets/hb-hero-sunflower.png" width="280" height="502" alt="" aria-hidden="true">
-  <img class="hero-art hero-art-r" src="../_assets/hb-hero-daffodil.png" width="280" height="502" alt="" aria-hidden="true">
-  <div class="shell">
-    <img class="ev-hb-mark" src="../_assets/houston-bloom-wordmark.png" width="369" height="71" alt="Houston Bloom">
-    <h1 role="heading" aria-level="2">Growing Houston&#8217;s infrastructure for co&#8209;creation.</h1>
-    <p class="lede measure">Peer-to-peer data sharing, and ethical data collection programs built on the
-      <a class="inline-link" href="../cls/index.html" target="_top">Community Legibility Spec</a>.</p>
-    
-    <p class="btn-row">
-      <a class="btn" data-component="button" href="../index.html#events" target="_top">See the events</a>
-      <a class="btn btn--outline" data-component="button" href="../index.html#s-horizons" target="_top">Learn more</a>
-    </p>
-  </div>
-</section>
-  <section class="panel-dark world-band ev-gnp" aria-label="Gardens not Platforms">
-  <canvas class="field" data-field data-density="6" aria-hidden="true"></canvas>
-  <div class="shell">
     <h2 class="ev-gnp-h">Platforms you rent<br>Gardens you tend</h2>
     <span class="eyebrow">A World view</span>
     <h2 class="world-title" id="world-title"><span class="wb-g">Gardens</span> <span class="wb-n">not</span> <span class="wb-p">Platforms</span></h2>
