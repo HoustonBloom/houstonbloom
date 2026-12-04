@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<!-- Direction sample, Capture screen. Source for build.mjs beside it; capture.html is the output.
-     Checked: design-system nav-bar, breadcrumb, button, project-card, kind-label (the rejected set was built on these).
-     None draws an illustrated choice card, so the packet card is page-local; gap filed in design-system/FEEDBACK.md 2026-11-11. -->
+
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capture</title>
 <style>
@@ -25,14 +23,14 @@ body{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;-we
 a{color:inherit}
 .shell{max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
 
-/* top bar */
+
 .bar{background:var(--paper);border-bottom:1px solid var(--line)}
 .bar .shell{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
 .bar img{height:22px;width:auto;display:block}
 .bar .ev{font-size:14px;color:var(--muted);white-space:nowrap}
 .bar .ev b{color:var(--ink);font-weight:700}
 
-/* hero */
+
 .hero{background:var(--paper);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .shell{position:relative;padding-top:48px;padding-bottom:40px}
 .hero-art{position:absolute;right:-40px;top:-36px;width:260px;height:auto;opacity:.9;pointer-events:none}
@@ -42,7 +40,7 @@ a{color:inherit}
 h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:16ch}
 .lede{font-size:18px;color:var(--muted);margin:16px 0 0;max-width:46ch}
 
-/* the path the data takes */
+
 .path{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:880px;position:relative}
 .path li{position:relative;padding:0 24px 0 0}
 .path li::before{content:"";position:absolute;left:28px;right:0;top:13px;border-top:2px dashed var(--line)}
@@ -54,7 +52,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1.04;lett
 .path .now b::after{content:"You are here";margin-left:8px;font-size:12px;font-weight:800;color:var(--btn);background:#DDEBE2;border-radius:999px;padding:2px 8px;vertical-align:2px}
 .path .d{display:block;font-size:14px;color:var(--muted);margin-top:4px;max-width:30ch}
 
-/* packets */
+
 .packets{padding:48px 0 72px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .packet{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:4px 4px var(--r) var(--r);
@@ -90,7 +88,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .go svg{transition:transform .2s ease}
 .packet:hover .go svg{transform:translateX(4px)}
 
-/* footer */
+
 footer{position:relative;background:var(--forest);color:#DCD8CC;overflow:hidden}
 footer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 footer .shell{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding-top:56px;padding-bottom:56px}
@@ -102,13 +100,13 @@ footer p{margin:12px 0 0;font-size:15px;line-height:1.6}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* tablet */
+
 @media (max-width:1023px){
   .grid{grid-template-columns:1fr 1fr}
   .k-events{grid-column:1/-1}
   h1{font-size:48px}
 }
-/* phone */
+
 @media (max-width:640px){
   .bar .shell{height:52px}
   .bar .ev .long{display:none}

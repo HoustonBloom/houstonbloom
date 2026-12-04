@@ -1,42 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/linked-picker/component.css
-   version  1.1.0
-   refresh  node sync.mjs linked-picker "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   linked-picker · v1.1.0 · component
 
-   Two lists and the lines between them. Pick an item on one side and the
-   items it links to light up on the other, joined by a curved wire. Pick on
-   the right and the wires fan back to the left. Built 2026-09-30 from a
-   reference page that linked workshops to the reference cards they share;
-   the structure there is two numbered columns, a status line naming the
-   selection, and a footer that tells the reader what else to open.
 
-   Markup (rendered by behavior.js from a JSON file)
-     <section class="linked-picker" data-component="linked-picker">
-       <p data-slot="status">..</p>
-       <div data-slot="body">
-         <div data-slot="left"> <p data-slot="label"/> <ul> <li><button data-slot="row"> mark, title, count </button></li> </ul> </div>
-         <div data-slot="gutter">Linked to</div>
-         <div data-slot="right"> <p data-slot="label"/> <ul> <li><button data-slot="card"> mark, title, sub, arrow </button></li> </ul> </div>
-         <svg data-slot="wires"/>
-       </div>
-       <div data-slot="detail"> kicker, title, body, entries, links </div>
-       <p data-slot="foot">..</p>
-     </section>
-
-   Token surface, each falling back to layer 2:
-     --lp-wire        selected wire        --color-accent-deep
-     --lp-wire-idle   resting wires        --color-border-strong
-     --lp-row-on      selected row ground  --color-accent-soft
-
-   At 375px the columns stack, the wires are hidden, and the linked items on
-   the other side take the selected style so the link is still visible.
-   ============================================================================ */
 
 .linked-picker, .linked-picker *, .linked-picker *::before, .linked-picker *::after { box-sizing: border-box; }
 .linked-picker {

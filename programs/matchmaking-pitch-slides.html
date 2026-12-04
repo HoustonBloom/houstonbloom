@@ -2,96 +2,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Houston Bloom Matchmaking · The Pitch</title>
 <style>
-/* ============================================================================
-   Portable type tokens · v1.0
-   ----------------------------------------------------------------------------
-   The single source of truth for the type scale. Define once here, reference
-   everywhere with var(--text-*). Change a value in one place and every surface
-   that imports this file updates.
 
-   Adopted scale: Local Legibility landing, audited 2026-06-02
-   (see _Sandbox/legibility-landing-v3/TYPE-SCALE-PROPOSAL.md and src/input.css).
-   Heading ramp is a clean 1.5 ratio: card 20 -> md 24 -> lg 30 -> xl 45.
-
-   HOW TO USE
-   - HTML cut / frame: <link rel="stylesheet" href="../_assets/type-tokens.css">
-     (or inline this block), then use var(--text-*) / --font-* / --weight-*.
-   - The font families must still be loaded (Google Fonts <link> or @font-face).
-   - Swap the whole scale per context: set data-type-theme="<preset>" on a
-     wrapper element. The default (no attribute) is the canonical scale below.
-
-   NAMING CONVENTION
-   - Type sizes:  --text-<role>      (e.g. --text-heading-xl)
-   - Families:    --font-<role>      (--font-display, --font-sans, ...)
-   - Weights:     --weight-<role>
-   - Tracking:    --tracking-<role>
-   - Text COLOR lives in the color token layer as --color-text-* (NOT here);
-     this file is type only, so it never collides with the color tokens.
-   ========================================================================== */
 
 :root {
-  /* --- families --------------------------------------------------------- */
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; /* headings, buttons */
-  --font-sans:    "Space Grotesk", ui-sans-serif, system-ui, sans-serif;     /* body */
-  --font-mono:    "JetBrains Mono", ui-monospace, monospace;                 /* code, labels */
-  --font-retro:   "Aldrich", ui-sans-serif, sans-serif;                      /* eyebrows */
-  --font-hand:    "Caveat", ui-serif, cursive;                               /* script accents */
+  
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; 
+  --font-sans:    "Space Grotesk", ui-sans-serif, system-ui, sans-serif;     
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;                 
+  --font-retro:   "Aldrich", ui-sans-serif, sans-serif;                      
+  --font-hand:    "Caveat", ui-serif, cursive;                               
 
-  /* --- display tier (Plus Jakarta Sans ExtraBold, leading ~1.0) --------- */
-  --text-done:        clamp(3rem, 9vw, 5.5rem);      /* 88 */
-  --text-display:     clamp(2.6rem, 6.6vw, 4.4rem);  /* 70 · hero */
+  
+  --text-done:        clamp(3rem, 9vw, 5.5rem);      
+  --text-display:     clamp(2.6rem, 6.6vw, 4.4rem);  
 
-  /* --- heading ramp (Plus Jakarta Sans, 1.5 ratio, leading 1.1) --------- */
-  --text-heading-xl:  clamp(1.9rem, 4.4vw, 2.8rem);  /* 45 */
-  --text-heading-lg:  clamp(1.5rem, 3vw, 1.875rem);  /* 30 */
-  --text-heading-md:  clamp(1.25rem, 2.4vw, 1.5rem); /* 24 */
-  --text-card:        1.25rem;                        /* 20 · card / step headings */
+  
+  --text-heading-xl:  clamp(1.9rem, 4.4vw, 2.8rem);  
+  --text-heading-lg:  clamp(1.5rem, 3vw, 1.875rem);  
+  --text-heading-md:  clamp(1.25rem, 2.4vw, 1.5rem); 
+  --text-card:        1.25rem;                        
 
-  /* --- body tier (Space Grotesk, leading 1.5-1.55) ---------------------- */
-  --text-body-lg:     1.1875rem;  /* 19 */
-  --text-body:        1.0625rem;  /* 17 · base */
-  --text-body-sm:     0.9375rem;  /* 15 */
+  
+  --text-body-lg:     1.1875rem;  
+  --text-body:        1.0625rem;  
+  --text-body-sm:     0.9375rem;  
 
-  /* --- accent + label tier ---------------------------------------------- */
-  --text-script:        clamp(2rem, 5vw, 2.8rem);  /* 45 · signature (Caveat) */
-  --text-script-eyebrow: 1.625rem;                 /* 26 · script eyebrow (Caveat) */
-  --text-eyebrow:       0.6875rem;                 /* 11 · retro eyebrow (Aldrich) */
-  --text-button:        1rem;                       /* 16 */
-  --text-button-sm:     0.875rem;                   /* 14 */
-  --text-mono:          0.875rem;                   /* 14 */
+  
+  --text-script:        clamp(2rem, 5vw, 2.8rem);  
+  --text-script-eyebrow: 1.625rem;                 
+  --text-eyebrow:       0.6875rem;                 
+  --text-button:        1rem;                       
+  --text-button-sm:     0.875rem;                   
+  --text-mono:          0.875rem;                   
 
-  /* --- weights (load only what is used) --------------------------------- */
+  
   --weight-display:     800;
   --weight-heading:     700;
-  --weight-subhead:     600;   /* heading-md */
+  --weight-subhead:     600;   
   --weight-body:        400;
-  --weight-body-strong: 500;   /* inline emphasis, softer than bold */
+  --weight-body-strong: 500;   
   --weight-button:      700;
 
-  /* --- tracking --------------------------------------------------------- */
+  
   --tracking-display:  -0.03em;
   --tracking-heading:  -0.02em;
   --tracking-eyebrow:   0.16em;
 }
 
-/* ============================================================================
-   PRESETS · swap the whole scale by setting data-type-theme on a wrapper.
-   Each preset re-declares only the tokens it changes; the rest inherit the
-   canonical scale above. Add your own; this is the swap mechanism, not a fixed
-   list. Example below tightens the heading ramp for dense UI (cards, tables).
-   ========================================================================== */
+
 [data-type-theme="compact"] {
-  --text-heading-xl: clamp(1.6rem, 3.6vw, 2.2rem); /* 35 */
-  --text-heading-lg: clamp(1.35rem, 2.6vw, 1.625rem); /* 26 */
-  --text-heading-md: 1.25rem;  /* 20 */
-  --text-card:       1.125rem; /* 18 */
-  --text-body-lg:    1.0625rem;/* 17 */
+  --text-heading-xl: clamp(1.6rem, 3.6vw, 2.2rem); 
+  --text-heading-lg: clamp(1.35rem, 2.6vw, 1.625rem); 
+  --text-heading-md: 1.25rem;  
+  --text-card:       1.125rem; 
+  --text-body-lg:    1.0625rem;
 }
 
-/* Offline-inlined fonts: variable axes instanced to weight, subset to Latin
-   plus cut punctuation/symbols, base64 woff2, no runtime network.
-   Source: https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap
-   Generated by Cuts/_assets/fonts/build-inline-fonts.py. Re-run to refresh. */
+
 @font-face {
   font-family: 'Fraunces';
   font-style: italic;
@@ -232,7 +199,7 @@ h2{
 .viz{margin:8px 0 0; display:flex; justify-content:center;}
 .viz svg{width:100%; max-width:900px; max-height:min(42vh,360px);}
 
-/* ---------- give / get ---------- */
+
 .trade{display:grid; grid-template-columns:1fr; gap:16px; margin:4px 0 0;}
 @media(min-width:760px){.trade{grid-template-columns:1fr auto 1fr; gap:26px; align-items:center;}}
 .trade .side{border:2px solid var(--rule); border-radius:12px; padding:20px 22px; background:var(--paper-lift);}
@@ -256,7 +223,7 @@ h2{
 }
 @media(max-width:759px){.trade .arrow{display:none;}}
 
-/* ---------- stats ---------- */
+
 .stats{display:grid; grid-template-columns:1fr; gap:22px; margin:6px 0 0;}
 @media(min-width:680px){.stats{grid-template-columns:repeat(3,1fr); gap:30px;}}
 .stat .fig{
@@ -269,7 +236,7 @@ h2{
 .slide.dark .stat p{color:#cfc6b4;}
 .slide.dark .stat .of{color:#a89e8c;}
 
-/* ---------- struck list ---------- */
+
 .nots{list-style:none; margin:0; padding:0; display:grid; gap:14px;}
 @media(min-width:680px){.nots{grid-template-columns:1fr 1fr; gap:16px 30px;}}
 .nots li{
@@ -285,7 +252,7 @@ h2{
   font-size:15px; line-height:1;
 }
 
-/* ---------- reason rows ---------- */
+
 .reasons{list-style:none; margin:0; padding:0; display:grid; gap:16px;}
 .reasons li{display:flex; gap:16px; align-items:flex-start; border-bottom:1px solid var(--rule); padding-bottom:15px;}
 .reasons li:last-child{border-bottom:none;}
@@ -302,7 +269,7 @@ h2{
 .slide.dark .reasons span{color:#cfc6b4;}
 .slide.dark .reasons .mk{background:#7d9a78;}
 
-/* ---------- consent pair ---------- */
+
 .says{display:grid; grid-template-columns:1fr; gap:16px;}
 @media(min-width:760px){.says{grid-template-columns:1fr 1fr; gap:26px;}}
 .say{border-radius:12px; padding:20px 22px; border:2px solid var(--rule); background:var(--paper-lift);}
@@ -315,7 +282,7 @@ h2{
 .say.no .lab{color:var(--flag);} .say.yes .lab{color:var(--accent);}
 .say p{margin:0; font-family:'Fraunces',Georgia,serif; font-size:clamp(17px,3.3vw,21px); line-height:1.34;}
 
-/* ---------- ask list ---------- */
+
 .asks{list-style:none; margin:0; padding:0; display:grid; gap:18px;}
 .asks li{display:flex; gap:18px; align-items:flex-start; border-left:3px solid var(--accent); padding:4px 0 4px 18px;}
 .slide.dark .asks li{border-left-color:#7d9a78;}
@@ -328,7 +295,7 @@ h2{
 .asks span{font-size:15.5px; color:var(--ink-soft);}
 .slide.dark .asks span{color:#cfc6b4;}
 
-/* ---------- technical drawer ---------- */
+
 details.deep{margin:30px 0 0; border-top:1px solid var(--rule); padding-top:14px;}
 .slide.dark details.deep{border-top-color:#3a342a;}
 details.deep>summary{
@@ -366,11 +333,11 @@ details.deep>summary:hover{color:var(--ink);}
   display:block; margin-top:9px; font-family:'JetBrains Mono',ui-monospace,monospace;
   font-size:10.5px; color:var(--ink-faint);
 }
-/* --ink-faint measures 2.76:1 on the dark slides and fails AA. #a89e8c measures 6.67:1. */
+
 .slide.dark .deep .src{color:#a89e8c;}
 .slide.dark .deep .panel code{color:#e5ddc9;}
 
-/* ---------- chrome ---------- */
+
 .dots{position:fixed; right:14px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:9px; z-index:60;}
 .dots a{width:9px; height:9px; border-radius:50%; background:var(--ink); opacity:.2; transition:opacity .18s, transform .18s; display:block;}
 .dots a:hover{opacity:.6;}
@@ -400,7 +367,7 @@ details.deep>summary:hover{color:var(--ink);}
 }
 @media(max-width:700px){.hint{display:none;}}
 
-/* Short viewports (laptop screens at 800px and under). */
+
 @media(max-height:880px){
   .slide{padding:54px 26px 76px;}
   h2{margin-bottom:20px; font-size:clamp(26px,4.4vw,40px);}
@@ -408,7 +375,7 @@ details.deep>summary:hover{color:var(--ink);}
   .note{margin-top:16px; font-size:17px;}
   details.deep{margin-top:20px; padding-top:12px;}
 }
-/* Phone: keep every slide to one screen. */
+
 @media(max-width:700px){
   .slide{padding:56px 22px 78px;}
   h2{margin-bottom:20px;}
@@ -886,213 +853,6 @@ details.deep>summary:hover{color:var(--ink);}
 
 </main>
 
-<!-- Cuts Layout Audit v1.1 · dev-only second look (layout + color contrast) · self-suppresses off file://localhost · strip between markers to publish -->
-<script>
-// --- Cuts Layout Audit v1.1 ---
-(function () {
-  var IS_PROBE = location.hash.indexOf('__audit-probe') !== -1;
-  var ACTIVE = IS_PROBE
-    || location.protocol === 'file:'
-    || location.hostname === 'localhost'
-    || location.hostname === '127.0.0.1'
-    || /[?&]audit\b/.test(location.search);
-  if (!ACTIVE) return;
-
-  var TOL = 1;
-
-  // --- WCAG color-contrast helpers (v1.1) ---
-  function parseColor(s) {
-    if (!s) return null;
-    var m = s.match(/rgba?\(([^)]+)\)/);
-    if (!m) return null;
-    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
-    if (p.length < 3 || isNaN(p[0]) || isNaN(p[1]) || isNaN(p[2])) return null;
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
-  }
-  function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-  function relLum(c) { return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b); }
-  function contrast(fg, bg) {
-    var l1 = relLum(fg), l2 = relLum(bg), hi = Math.max(l1, l2), lo = Math.min(l1, l2);
-    return (hi + 0.05) / (lo + 0.05);
-  }
-  function blend(fg, bg) {
-    var a = fg.a == null ? 1 : fg.a;
-    return { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
-  }
-  // Walk ancestors for the first opaque background; bail to indeterminate on an image/gradient.
-  function effectiveBg(el) {
-    var node = el;
-    while (node && node.nodeType === 1) {
-      var s = getComputedStyle(node);
-      var bg = parseColor(s.backgroundColor);
-      if (bg && bg.a === 1) return bg;
-      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
-      node = node.parentElement;
-    }
-    return { r: 255, g: 255, b: 255 };
-  }
-
-  function shortSelector(el) {
-    if (!el || el === document.body) return 'body';
-    if (el.id) return el.tagName.toLowerCase() + '#' + el.id;
-    var sel = el.tagName.toLowerCase();
-    if (el.classList && el.classList.length) sel += '.' + el.classList[0];
-    var p = el.parentElement;
-    if (p) {
-      var sib = Array.prototype.filter.call(p.children, function (c) { return c.tagName === el.tagName; });
-      if (sib.length > 1) sel += ':nth-of-type(' + (sib.indexOf(el) + 1) + ')';
-    }
-    return sel;
-  }
-
-  function audit(widthLabel) {
-    var findings = [];
-    var cMap = {};
-    var docEl = document.documentElement;
-    var vw = window.innerWidth;
-    if (docEl.scrollWidth > docEl.clientWidth + TOL) {
-      findings.push({ kind: 'page-overflow', severity: 'error', selector: 'html',
-        px: docEl.scrollWidth - docEl.clientWidth, note: 'Document is wider than the viewport.' });
-    }
-    var all = document.body ? document.body.querySelectorAll('*') : [];
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (el.closest && el.closest('#cuts-layout-audit, #cuts-audit-probe, [data-audit-ignore]')) continue;
-      var cs = getComputedStyle(el);
-      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      var r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      if (r.right > vw + TOL && r.left < vw) {
-        var par = el.parentElement;
-        var parRight = par ? par.getBoundingClientRect().right : vw;
-        if (parRight <= vw + TOL) {
-          findings.push({ kind: 'element-overflow', severity: 'error', selector: shortSelector(el),
-            px: Math.round(r.right - vw), note: 'Extends ' + Math.round(r.right - vw) + 'px past the right edge.' });
-        }
-      }
-      var ox = cs.overflowX, oy = cs.overflowY;
-      var clipX = (ox === 'hidden' || ox === 'clip') && el.scrollWidth > el.clientWidth + TOL;
-      var clipY = (oy === 'hidden' || oy === 'clip') && el.scrollHeight > el.clientHeight + TOL;
-      if ((clipX || clipY) && el.textContent && el.textContent.trim().length > 1) {
-        var ellipsis = cs.textOverflow === 'ellipsis' && cs.whiteSpace === 'nowrap';
-        if (!ellipsis) {
-          findings.push({ kind: 'clipped-text', severity: 'warning', selector: shortSelector(el),
-            px: Math.round(Math.max(el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight)),
-            note: 'Text clipped by overflow:' + (clipX ? ox : oy) + '.' });
-        }
-      }
-
-      // Color contrast (WCAG AA). Measured once at current width, not in the 375px probe.
-      if (!IS_PROBE) {
-        var hasText = false, cns = el.childNodes;
-        for (var k = 0; k < cns.length; k++) {
-          if (cns[k].nodeType === 3 && cns[k].nodeValue && cns[k].nodeValue.trim().length) { hasText = true; break; }
-        }
-        var tf = cs.webkitTextFillColor;
-        if (hasText && tf !== 'transparent' && tf !== 'rgba(0, 0, 0, 0)') {
-          var fg = parseColor(cs.color), bg = effectiveBg(el);
-          if (fg && bg) {
-            var fgb = (fg.a != null && fg.a < 1) ? blend(fg, bg) : fg;
-            var cr = contrast(fgb, bg);
-            var fpx = parseFloat(cs.fontSize) || 16;
-            var wt = parseInt(cs.fontWeight, 10) || (cs.fontWeight === 'bold' ? 700 : 400);
-            var large = fpx >= 24 || (fpx >= 18.66 && wt >= 700);
-            var thr = large ? 3 : 4.5;
-            if (cr < thr - 0.05) {
-              var ckey = cs.color + '|' + bg.r + ',' + bg.g + ',' + bg.b + '|' + (large ? 'L' : 'N');
-              if (cMap[ckey]) { cMap[ckey].count++; if (cr < cMap[ckey].ratio) cMap[ckey].ratio = cr; }
-              else cMap[ckey] = { selector: shortSelector(el), ratio: cr, thr: thr, large: large, count: 1 };
-            }
-          }
-        }
-      }
-    }
-    Object.keys(cMap).forEach(function (ck) {
-      var c = cMap[ck];
-      findings.push({ kind: 'low-contrast', severity: 'warning', selector: c.selector, px: 0,
-        note: c.ratio.toFixed(2) + ':1 < ' + c.thr + ':1 (' + (c.large ? 'large' : 'normal') + ' text)' + (c.count > 1 ? ' ·×' + c.count : '') });
-    });
-    return { width: widthLabel || (vw + 'px'), findings: findings.slice(0, 40), total: findings.length };
-  }
-
-  if (IS_PROBE) {
-    var reportUp = function () { try { parent.postMessage({ __cutsAudit: true, result: audit('375px') }, '*'); } catch (e) {} };
-    if (document.readyState === 'complete') setTimeout(reportUp, 60);
-    else window.addEventListener('load', function () { setTimeout(reportUp, 60); });
-    return;
-  }
-
-  var results = { current: null, mobile: null };
-
-  function build() {
-    var css = '#cuts-layout-audit{position:fixed;left:12px;bottom:12px;z-index:2147483600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:none}'
-      + '#cuts-layout-audit .la-pill{cursor:pointer;border:none;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}'
-      + '#cuts-layout-audit .la-pill.err{background:#9a1b1b}#cuts-layout-audit .la-pill.warn{background:#8a5a0a}'
-      + '#cuts-layout-audit .la-panel{display:none;margin-top:8px;max-width:min(92vw,440px);max-height:50vh;overflow:auto;background:#0d1117;color:#d8e0ea;border-radius:10px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:11.5px;line-height:1.5}'
-      + '#cuts-layout-audit.open .la-panel{display:block}'
-      + '#cuts-layout-audit .la-row{padding:7px 0;border-top:1px solid #222b36}#cuts-layout-audit .la-row:first-child{border-top:none}'
-      + '#cuts-layout-audit .la-kind{font-weight:700;color:#fff}#cuts-layout-audit .la-error .la-kind{color:#f08a8a}#cuts-layout-audit .la-warning .la-kind{color:#f0b46a}'
-      + '#cuts-layout-audit .la-w{margin-left:6px;color:#7e8a99}'
-      + '#cuts-layout-audit .la-sel{display:block;margin:2px 0;color:#cfe3ff;word-break:break-all}'
-      + '#cuts-layout-audit .la-note{color:#aab4c0}';
-    var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
-    var wrap = document.createElement('div'); wrap.id = 'cuts-layout-audit';
-    wrap.innerHTML = '<button class="la-pill" type="button" aria-label="Layout issues"></button><div class="la-panel"><div class="la-list"></div></div>';
-    document.body.appendChild(wrap);
-    wrap.querySelector('.la-pill').addEventListener('click', function () { wrap.classList.toggle('open'); });
-    return wrap;
-  }
-
-  function render() {
-    var all = [];
-    if (results.current) results.current.findings.forEach(function (f) { f._w = results.current.width; all.push(f); });
-    if (results.mobile) results.mobile.findings.forEach(function (f) { f._w = '375px'; all.push(f); });
-    var errors = all.filter(function (f) { return f.severity === 'error'; });
-    var warns = all.filter(function (f) { return f.severity === 'warning'; });
-    var badge = document.getElementById('cuts-layout-audit');
-    if (!all.length) { if (badge) badge.style.display = 'none'; console.info('%cLayout audit: clean', 'color:#1f5028;font-weight:bold'); return; }
-    if (!badge) badge = build();
-    badge.style.display = 'block';
-    var pill = badge.querySelector('.la-pill');
-    pill.textContent = (errors.length ? '⚠ ' : '⚡ ') + errors.length + ' error' + (errors.length === 1 ? '' : 's') + (warns.length ? ' · ' + warns.length + ' warn' : '');
-    pill.className = 'la-pill ' + (errors.length ? 'err' : 'warn');
-    var list = badge.querySelector('.la-list'); list.innerHTML = '';
-    all.forEach(function (f) {
-      var row = document.createElement('div'); row.className = 'la-row la-' + f.severity;
-      row.innerHTML = '<span class="la-kind"></span><span class="la-w"></span><code class="la-sel"></code><span class="la-note"></span>';
-      row.querySelector('.la-kind').textContent = f.kind;
-      row.querySelector('.la-w').textContent = '@' + f._w;
-      row.querySelector('.la-sel').textContent = f.selector;
-      row.querySelector('.la-note').textContent = (f.px ? f.px + 'px · ' : '') + f.note;
-      list.appendChild(row);
-    });
-    console.warn('Layout audit: ' + errors.length + ' error(s), ' + warns.length + ' warning(s)');
-    try { console.table(all.map(function (f) { return { kind: f.kind, severity: f.severity, width: f._w, px: f.px, selector: f.selector }; })); } catch (e) {}
-  }
-
-  function runMain() {
-    results.current = audit(window.innerWidth + 'px');
-    render();
-    if (window.innerWidth > 400 && !document.getElementById('cuts-audit-probe')) {
-      var f = document.createElement('iframe');
-      f.id = 'cuts-audit-probe'; f.setAttribute('aria-hidden', 'true');
-      f.style.cssText = 'position:absolute;left:-10000px;top:0;width:375px;height:900px;border:0;visibility:hidden';
-      f.src = location.href.split('#')[0] + '#__audit-probe';
-      document.body.appendChild(f);
-    }
-  }
-
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.__cutsAudit && e.data.result) { results.mobile = e.data.result; render(); }
-  });
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 250); });
-  if (document.readyState === 'complete') setTimeout(runMain, 80);
-  else window.addEventListener('load', function () { setTimeout(runMain, 80); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { results.current = audit(window.innerWidth + 'px'); render(); }, 50); });
-})();
-// --- end Cuts Layout Audit v1.1 ---
-</script>
 
 <script>
 (function(){

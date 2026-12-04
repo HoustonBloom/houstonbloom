@@ -1,28 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.2.2
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   activity-map.css · v1.2.2 · the one-screen map, as templates/activity-map.md
-   specifies it
 
-   A stage, like slides: the root is 100dvh and never scrolls. Three rows:
-     head   the host's nav-bar, one compact row
-     body   the rail beside the map above 880px; below it, the category chips
-            above the map and the detail panel over the map's foot
-     time   the time-scrubber, pinned to the bottom edge
-   Every selector is scoped under .tpl--activity-map, and the viewport lock
-   under html:has(.tpl--activity-map), so a page that renders the map as one
-   of several views loses its scroll only while the map is on screen.
 
-   Template CSS sets composition only: no colour, no typeface, no shadow.
-   The parts are components (time-scrubber, node-graph, category-list,
-   detail-panel); this file places them. The runtime that feeds them is
-   activity-map.js, the one template that ships behaviour, because it is the
-   one template whose page is a function of time.
-   ============================================================================ */
 
 html:has(.tpl--activity-map),
 html:has(.tpl--activity-map) body { height: 100%; margin: 0; overflow: hidden; }
@@ -43,8 +21,7 @@ html:has(.tpl--activity-map) body {
 .tpl--activity-map {
   --title-size: var(--text-heading-lg);
   --rail: 300px;
-  /* Opaque, and above anything a host paints behind its pages (a site's
-     animated field, say): the map is the whole view, so nothing shows through. */
+  
   position: relative;
   z-index: 2;
   background: var(--color-bg);
@@ -56,17 +33,13 @@ html:has(.tpl--activity-map) body {
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 0;
 }
-/* The head sits a layer above the body: the body is positioned and comes later,
-   so without this a menu opening from the header draws under the map and
-   takes no clicks (found 2026-09-29, the same fault slides 1.0.1 fixed). */
-/* Stacking, top to bottom: the header and its menus, the time bar and its tooltips, the graph switch and the
-   panel, then the map, which is its own stacking context so nothing inside it can climb over a menu. */
+
+
 .tpl--activity-map > .am-head { position: relative; z-index: 20; min-width: 0; }
 .tpl--activity-map > .am-time { position: relative; z-index: 10; }
 .tpl--activity-map .am-map { isolation: isolate; z-index: 0; }
 .tpl--activity-map > .am-head .nav-bar { position: static; }
-/* The stage is full-bleed, so the header is too: the brand lines up with the rail's text and the
-   actions with the map's right edge, instead of the component's centred max width. */
+
 @media (min-width: 880px) {
   .tpl--activity-map > .am-head .nav-bar .inner { max-width: none; padding-left: var(--space-xl); padding-right: var(--space-xl); }
 }
@@ -102,9 +75,7 @@ html:has(.tpl--activity-map) body {
 }
 .tpl--activity-map .am-map { position: relative; min-height: 0; min-width: 0; }
 
-/* Below 880px a 300px rail beside a graph leaves neither usable: the chips
-   run above the map and the detail panel sits over the map's foot, closed
-   until the reader picks something. */
+
 @media (max-width: 879px) {
   .tpl--activity-map > .am-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .tpl--activity-map .am-rail { display: contents; }
@@ -124,8 +95,7 @@ html:has(.tpl--activity-map) body {
   .tpl--activity-map .node-graph [data-slot="legend"] { display: none; }
 }
 
-/* Orbit or Graph: the two graphs this template can draw, when a build offers
-   both. A segmented pair under the title; the choice rides in the URL. */
+
 .tpl--activity-map .am-graphs {
   display: inline-flex;
   justify-self: start;
@@ -148,17 +118,15 @@ html:has(.tpl--activity-map) body {
 }
 .tpl--activity-map .am-graphs button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-text-inverse); }
 .tpl--activity-map .am-graphs button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-/* Both maps open clean: no day list until the reader picks something, because the labels on the map
-   already say what is there. The orbit also drops the span line.
-   The switch sits at the map's top right, raised off the grid. */
+
 .tpl--activity-map[data-graph="orbit"] .am-span,
 .tpl--activity-map .detail-panel[data-idle] { display: none; }
 .tpl--activity-map .am-graphs { position: absolute; z-index: 4; right: var(--space-lg); top: var(--space-lg); box-shadow: var(--shadow-raise); }
-/* the orbit's key: the category icons, a size up from the shapes */
+
 .tpl--activity-map .category-list[data-key="orbit"] [data-slot="row"] { grid-template-columns: 24px minmax(0, 1fr) auto; }
 .tpl--activity-map .category-list[data-key="orbit"] [data-slot="swatch"] { width: 22px; height: 22px; display: grid; place-items: center; }
 .tpl--activity-map .category-list[data-key="orbit"] [data-slot="swatch"] svg { width: 22px; height: 22px; display: block; }
-/* the outline key: a ring in the category's colour, drawn in the category's outline style */
+
 .tpl--activity-map [data-slot="swatch"][data-outline] {
   box-sizing: border-box;
   flex: none;
@@ -182,16 +150,12 @@ html:has(.tpl--activity-map) body {
 .tpl--activity-map .detail-panel [data-slot="related"] button[data-cat="4"] [data-slot="swatch"] { color: var(--map-cat-4); }
 @media (max-width: 879px) {
   .tpl--activity-map .am-graphs { right: var(--space-sm); top: calc(44px + var(--space-md)); }
-  /* 1.2.2: with circles the chips are two rows, the second 52px, so the switch drops below both. It sat on the second
-     row and covered the first circle's name at 375px. The Circles list hides in the orbit, so the rule follows it. */
+  
   .tpl--activity-map:has(ul[data-rings]:not([hidden])) .am-graphs { top: calc(104px + var(--space-md)); }
 }
 
-/* Circles of involvement (1.1.0, opt in with data.rings): a second list under the categories, one row per
-   ring plus Not placed yet. The swatch is a small bullseye drawn in the row's ink, never a category colour,
-   because a ring is a distance and not a kind. Below 880px it is a second chip row above the map. */
-/* Two lists make the rail taller than a laptop screen. The body row is held to the stage, the detail panel keeps
-   at least 12rem, and the rail scrolls rather than pushing the map under the time bar. */
+
+
 .tpl--activity-map > .am-body:has(ul[data-rings]) { grid-template-rows: minmax(0, 1fr); }
 .tpl--activity-map .am-rail:has(> ul[data-rings]) { grid-template-rows: repeat(5, auto) minmax(12rem, 1fr); overflow-y: auto; }
 .tpl--activity-map .am-rail:has(> ul[data-rings]):has(> .am-graphs) { grid-template-rows: repeat(6, auto) minmax(12rem, 1fr); }
@@ -213,9 +177,7 @@ html:has(.tpl--activity-map) body {
   .tpl--activity-map .category-list[data-key="rings"] { padding-top: 0; }
 }
 
-/* The detail as a drawer on the right (1.2.0, detail: 'drawer'). It is a third column of the body while it is
-   open, so the map shrinks beside it and refits rather than hiding nodes under it. The rail then holds the lists
-   only. Below 880px it is a sheet over the foot of the map, like the panel it replaces. */
+
 .tpl--activity-map > .am-body[data-drawer] { grid-template-columns: var(--rail) minmax(0, 1fr) var(--drawer, 360px); }
 .tpl--activity-map .am-drawer {
   position: relative;

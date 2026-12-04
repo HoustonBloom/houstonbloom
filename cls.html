@@ -22,33 +22,29 @@ html { scroll-behavior: smooth; }
 .cls-eyebrow { margin: 0 0 var(--space-sm); font-family: var(--font-eyebrow, var(--font-body)); font-size: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: var(--eyebrow-case, uppercase); color: var(--color-text-muted); }
 .cls-head h1 { margin: 0 auto; max-width: 22ch; font-family: var(--font-display); font-size: var(--text-heading-xl); line-height: var(--leading-display, 1.1); letter-spacing: var(--tracking-display); color: var(--color-heading, var(--color-text)); text-wrap: balance; }
 .cls-lede { max-width: 60ch; margin: var(--space-base) auto 0; text-wrap: balance; font-size: var(--text-body-lg); color: var(--color-text-muted); }
-/* DM Serif Display has one weight, 400. These four headings use it with no weight set, so the browser defaulted
-   them to bold and drew a fake one over the glyphs. Same weight and tracking as the landing hero and Gardening Tools. */
+
 .cls-head h1, .cls-section > h2, .cls-card h3, .cls-lb-title { font-weight: var(--heading-weight, 400); font-synthesis: none; }
 .cls-head h1, .cls-section > h2 { letter-spacing: -.01em; }
-/* The page set no body leading, so every paragraph rendered at line-height: normal (about 1.2) while the landing page
-   and Gardening Tools read at 1.6. Set it once on the shell. Elements that set their own leading keep it. */
+
 .cls-shell { font-size: var(--text-body); line-height: var(--leading-body, 1.6); }
-/* the kind pill and the group / status label sat touching; a flex row gives them a gap and wraps cleanly */
+
 .cls-card .cls-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); }
 .cls-card .cls-kind { margin: 0; }
 .cls-card header h3 { margin-top: var(--space-xs); }
-/* body sizes: the intro reads at the large body size and the card description at the body size, nearer the landing page */
+
 .cls-intro { font-size: var(--text-body-lg); }
 .cls-card header .cls-what { font-size: var(--text-body); }
-.cls-mapsec { padding: 0 0 var(--space-xl); scroll-margin-top: 108px; } /* clears the 89px sticky header */
+.cls-mapsec { padding: 0 0 var(--space-xl); scroll-margin-top: 108px; } 
 .cls-mapframe { height: clamp(560px, 84vh, 780px); border: var(--border-width) var(--border-style) var(--color-border-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); }
 .cls-mapframe .tpl--activity-map { height: 100%; }
-/* The map is a dark panel in the site's deep green, the way the portfolio's map is a dark panel: cream text, the butter
-   highlight the site already uses on its dark bands, and a starfield. The map components read only these tokens, so
-   this block is the whole look. Category colours are the site's mint, butter and teal; they mean the horizon and nothing else. */
-/* The dark map look (tokens, starfield, rail spacing) lives in views.css, shared with the Activity page. */
-/* the page has its own header, so the map's is empty. It keeps its grid row at no height: hiding it would shift the map up a row and give the time bar the space */
+
+
+
 .cls-mapframe .am-head:empty { height: 0; padding: 0; margin: 0; overflow: hidden; }
-/* the template locks the page to the viewport; inline, the page keeps scrolling */
+
 html:has(.cls-mapframe .tpl--activity-map), html:has(.cls-mapframe .tpl--activity-map) body { height: auto; overflow: visible; }
 @media (max-width: 879px) { .cls-mapframe { height: clamp(640px, 90vh, 900px); } }
-/* phones: the map keeps the Orbit and Graph switch and drops the filters (Megan, 2026-10-01) */
+
 @media (max-width: 879px) { #cls-mapframe .am-rail :is(.category-list, .am-rings, [data-slot="rings"], .am-subhead) { display: none; } }
 .cls-stage { display: grid; gap: var(--space-base); grid-template-columns: 250px minmax(0, 1fr) 340px; align-items: start; padding-bottom: var(--space-xl); }
 .cls-rail { display: grid; gap: var(--space-base); grid-template-columns: minmax(0, 1fr); min-width: 0; }
@@ -65,21 +61,15 @@ html:has(.cls-mapframe .tpl--activity-map), html:has(.cls-mapframe .tpl--activit
 .cls-open-row { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-base); margin: 0; }
 .cls-open-row a, .cls-links a, .cls-back a { color: var(--color-accent-text, var(--color-accent-deep)); font-size: var(--text-body-sm); font-weight: 600; text-underline-offset: 3px; }
 .cls-section { padding: var(--space-2xl) 0 0; }
-/* The three horizon filters as tiles under the hero, at every width, each with its Horizon number and a larger icon,
-   then a link to the horizons section on the home page. A tile presses the map's own filter row, so the map stays the
-   one source of filter state. White tiles on the cream page (Megan, 2026-10-01). On phones the in-map horizon chips
-   hide, since the tiles carry them; Design principles stays. */
+
 .cls-hz-more { display: inline-flex; margin: var(--space-base) 0 0; padding: var(--space-sm) var(--space-lg); color: var(--palette-paper); background: var(--palette-accent); font-weight: 600; text-decoration: none; border: var(--border-width) var(--border-style) var(--palette-accent); border-radius: var(--radius-full); }
-/* The spec hero matches Gardening Tools (Megan, 2026-10-01): a dark band edge to edge, the display title and
-   the line under it in paper, and glass tiles with the drawings in the brand green. It sits in the bloom style's
-   scope, so every value below is one of its tokens. The band reaches the window edges with a shadow and a
-   clip, so nothing scrolls sideways. */
+
 .cls-head[data-style="bloom"] { background: var(--palette-band); color: var(--palette-paper); box-shadow: 0 0 0 100vmax var(--palette-band); clip-path: inset(0 -100vmax); padding: var(--space-2xl) 0 var(--space-xl); }
 .cls-head[data-style="bloom"] h1, .cls-head[data-style="bloom"] .cls-lede { color: var(--palette-paper); }
-/* the dark primary button, as on the landing page */
+
 .cls-head[data-style="bloom"] .cls-hz-more { background: var(--palette-green-deep); color: var(--palette-paper); border-color: var(--palette-green-deep); }
 .cls-head[data-style="bloom"] .cls-hz-more:hover { background: var(--palette-green); border-color: var(--palette-green); }
-/* the drifting field behind the hero, the window's full width, faded out before the title as on Gardening Tools */
+
 .cls-head[data-style="bloom"] { position: relative; isolation: isolate; }
 .cls-head .field { position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: -1; pointer-events: none; display: block;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.7) 20%, transparent 42%, transparent 58%, rgba(0,0,0,.7) 80%, #000 100%);
@@ -95,14 +85,14 @@ html:has(.cls-head .field) { overflow-x: clip; }
 .cls-quote figcaption { margin-top: var(--space-sm); font-size: var(--text-body-sm); color: var(--color-text-muted); }
 .cls-section > h2 { margin: 0 0 var(--space-sm); font-family: var(--font-display); font-size: var(--text-heading-md); letter-spacing: var(--tracking-display); color: var(--color-heading, var(--color-text)); }
 .cls-intro { max-width: 62ch; margin: 0 0 var(--space-lg); color: var(--color-text-muted); }
-/* the linked view's left rows carry a number only, so they take the right cards' narrow number column */
+
 .cls-linked [data-slot="row"] { grid-template-columns: 44px minmax(0, 1fr) auto; }
 .cls-cards { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: stretch; }
 .cls-pcard[hidden] { display: none; }
-/* text first, art pinned to the foot so the art bands line up across a row */
+
 .cls-pcard { display: flex; flex-direction: column; }
 .cls-pcard > [data-slot="media"] { flex: none; }
-/* the art band at the foot is shorter than the old 16:9 top band, matched to Megan's reference card (2026-10-05) */
+
 .project-card.cls-pcard > .cls-art { aspect-ratio: 43 / 20; }
 .project-card.cls-pcard > [data-slot="media"] { margin-top: auto; }
 .cls-pcard [data-slot="role"] { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
@@ -122,7 +112,7 @@ html:has(.cls-head .field) { overflow-x: clip; }
 .cls-rel-v span, .cls-rel-v a { display: inline-block; padding: 1px var(--space-sm); border-radius: var(--radius-full); border: var(--border-width) var(--border-style) var(--color-border); background: var(--color-bg); font-family: var(--font-mono, var(--font-body)); font-size: var(--text-caption); color: var(--color-text); }
 .cls-rel-v a { font-family: var(--font-body); font-weight: 600; color: var(--color-accent-text, var(--color-accent-deep)); border-color: var(--color-accent-deep); text-decoration: none; }
 .cls-rel-v a:hover { background: var(--color-accent-soft); }
-/* related parts read as a line of links, not a column of tags: label above, links inline, a dot between */
+
 .cls-card .cls-rel-v { display: block; }
 .cls-card .cls-rel-v li { display: inline; }
 .cls-card .cls-rel-v li + li::before { content: " · "; color: var(--color-text-muted); }
@@ -161,7 +151,7 @@ html:has(.cls-head .field) { overflow-x: clip; }
 .cls-cols { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .cls-card ul, .cls-card ol { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); font-size: var(--text-body-sm); }
 .cls-card ol { padding-left: 1.6em; }
-/* lead over detail: the lead on its own line so the column scans, the detail under it smaller and muted so the two never read as one sentence */
+
 .cls-card .cls-leads { display: grid; gap: 0; padding: 0; list-style: none; counter-reset: lead; }
 .cls-leads li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); align-items: baseline; padding: var(--space-sm) 0; border-top: var(--border-width) var(--border-style) var(--color-border); }
 .cls-leads li:first-child { border-top: 0; padding-top: 0; }
@@ -170,7 +160,7 @@ html:has(.cls-head .field) { overflow-x: clip; }
 .cls-leads span { color: var(--color-text-muted); font-size: var(--text-caption); line-height: 1.45; }
 ol.cls-leads li { counter-increment: lead; }
 ol.cls-leads li { grid-template-columns: 2em minmax(0, 1fr); align-items: start; }
-/* step numbers: big, bold, in the text green (Megan, 2026-10-01) */
+
 ol.cls-leads li::before { content: counter(lead); font-family: var(--font-display); font-size: var(--text-heading-md); font-weight: 700; line-height: 1; color: var(--color-accent); }
 ul.cls-leads li { grid-template-columns: minmax(0, 1fr); }
 ul.cls-leads p { grid-column: 1; }
@@ -180,7 +170,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-card footer { display: grid; gap: var(--space-sm); padding-top: var(--space-base); border-top: var(--border-width) var(--border-style) var(--color-border); }
 .cls-diagram { margin: 0; }
 .cls-diagram svg { overflow: visible; display: block; width: 100%; height: auto; color: var(--color-text-muted); font-family: var(--font-body); font-size: 11.5px; }
-/* the thumbnail: the whole diagram fitted to the card, no scrollbar; a click opens the loupe */
+
 .cls-thumb { position: relative; display: block; width: 100%; padding: var(--space-base); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); cursor: zoom-in; font: inherit; color: inherit; text-align: left; transition: border-color var(--dur-fast) var(--ease); }
 .cls-thumb:hover { border-color: var(--color-border-strong); }
 .cls-thumb:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -188,7 +178,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-zoom { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: inline-flex; align-items: center; gap: var(--space-xs); padding: 2px var(--space-sm); border-radius: var(--radius-full); background: var(--color-surface); border: var(--border-width) var(--border-style) var(--color-border); font-size: var(--text-caption); font-weight: 600; color: var(--color-text-muted); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
 .cls-thumb:hover .cls-zoom, .cls-thumb:focus-visible .cls-zoom { opacity: 1; }
 @media (hover: none) { .cls-zoom { opacity: 1; } }
-/* the loupe: one diagram fitted to the screen, a filmstrip of all of them underneath */
+
 .cls-lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-text); color: var(--color-bg); }
 .cls-lb::backdrop { background: var(--color-text); }
 .cls-lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -205,7 +195,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-lb-nav:not(:disabled):hover { background: color-mix(in srgb, var(--color-bg) 12%, transparent); }
 .cls-lb-fig { position: relative; height: 100%; min-height: 0; padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--color-bg); color: var(--color-text); box-sizing: border-box; }
 .cls-lb-fig svg { position: absolute; top: var(--space-lg); left: var(--space-lg); width: calc(100% - 2 * var(--space-lg)); height: calc(100% - 2 * var(--space-lg)); }
-/* on a phone the loupe shows the diagram at reading size and pans sideways, the way a loupe zooms */
+
 @media (max-width: 640px) { .cls-lb-fig { display: flex; align-items: center; overflow: auto; } .cls-lb-fig svg { position: static; flex: none; width: 640px; height: auto; } }
 .cls-lb-strip { display: flex; gap: var(--space-sm); margin: 0; padding: var(--space-base) var(--space-lg); list-style: none; overflow-x: auto; justify-content: center; }
 .cls-lb-strip button { display: block; width: 132px; height: 80px; padding: var(--space-xs); background: var(--color-bg); opacity: 0.5; transition: opacity var(--dur-fast) var(--ease); }
@@ -213,7 +203,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-lb-strip button[aria-current="true"] { opacity: 1; outline: 2px solid var(--color-accent-soft); outline-offset: 2px; }
 .cls-lb-strip svg { width: 100%; height: 100%; }
 @media (max-width: 640px) { .cls-lb-bar { flex-wrap: wrap; padding: var(--space-sm) var(--space-base); } .cls-lb-cap { order: 3; flex-basis: 100%; } .cls-lb-stage { grid-template-columns: 2rem minmax(0, 1fr) 2rem; padding: 0 var(--space-xs); } .cls-lb-fig { padding: var(--space-sm); } .cls-lb-strip { justify-content: flex-start; } .cls-lb-strip button { width: 96px; height: 60px; } }
-/* a screenshot in a card: full card width, the image's own corners, a caption under it; a click opens it full size */
+
 .cls-shot { margin: 0; }
 .cls-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: var(--border-width) var(--border-style) var(--color-border); }
 .cls-shot a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; display: block; border-radius: var(--radius-md); }
@@ -256,9 +246,7 @@ ul.cls-leads p { grid-column: 1; }
   .cls-map { height: clamp(420px, 62vh, 600px); }
 }
 @media (max-width: 480px) { .cls-shell { padding: 0 var(--space-base); } .cls-card { padding: var(--space-base); } }
-/* A program with slides: the card is the reel's cover (Megan, 2026-10-01, from the ICP workshop reel). Cream ground with
-   grain, a dark pill and a rust edition line, the heavy sans title, the steward drawing, and a signature row. The whole
-   cover is one link: it opens the slides in the modal below, and without script it opens the slides page itself. */
+
 .cls-reel { padding: 0; overflow: hidden; border-color: color-mix(in oklch, var(--palette-rust) 38%, transparent); background: var(--color-surface-alt); }
 .cls-reel-cover { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-rows: auto 1fr auto; gap: var(--space-base) var(--space-lg); padding: var(--space-lg); color: var(--palette-ink); text-decoration: none; isolation: isolate; transition: background-color var(--dur-fast) var(--ease); }
 .cls-reel-cover::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; opacity: .55; mix-blend-mode: multiply; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.32  0 0 0 0 0.26  0 0 0 0.04 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
@@ -287,7 +275,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-reel-go::after { content: "\2192"; font-size: var(--text-body); letter-spacing: 0; transition: transform var(--dur-fast) var(--ease); }
 .cls-reel-cover:hover .cls-reel-go::after { transform: translateX(3px); }
 @media (max-width: 560px) { .cls-reel-cover { grid-template-columns: minmax(0, 1fr); } .cls-reel-art { max-width: 200px; justify-self: start; grid-row: 2; } }
-/* the slides modal: the reel in a rounded panel over a dimmed page, its own bar and close, the way Activity frames the map */
+
 .cls-reel-lb { width: min(1200px, calc(100vw - 2 * var(--space-base))); height: min(820px, calc(100dvh - 2 * var(--space-base))); max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); color: var(--palette-ink); box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--palette-ink) 55%, transparent); }
 .cls-reel-lb::backdrop { background: color-mix(in oklch, var(--palette-ink) 62%, transparent); }
 .cls-reel-lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
@@ -302,7 +290,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-part .def dt code { overflow-wrap: anywhere; }
 .cls-part .cls-prompt pre.cls-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-body-sm); }
 .cls-part .cls-copy { margin-top: var(--space-sm); }
-/* flow: numbered project-cards read top to bottom, a rule with an arrowhead between each step */
+
 .cls-flow { --flow-n: calc(var(--space-lg) + var(--space-xs)); --flow-gap: var(--space-sm); --flow-rule: var(--color-border-strong); --flow-mark: var(--color-accent-deep);
   list-style: none; margin: var(--space-base) 0 0; padding: 0; display: grid; gap: var(--flow-gap); }
 .cls-flow-step { position: relative; display: grid; grid-template-columns: var(--flow-n) minmax(0, 1fr); gap: var(--space-sm); align-items: center; }
@@ -354,7 +342,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-part-thumbs .cls-part-fig--thumb figcaption { margin-top: var(--space-xs); font-size: var(--text-caption); }
 .cls-part-thumbs .cls-zoom-hint { display: none; }
 .cls-part .def dd { min-width: 0; }
-/* the horizon chip: same shape as kind-label, the horizon's number carried in text, not colour alone */
+
 .cls-role { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 .cls-hzchip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full); border: var(--border-width) var(--border-style) var(--color-accent-deep); background: var(--color-accent-soft); color: var(--color-accent-text, var(--color-accent-deep)); font-family: var(--font-mono, var(--font-body)); font-size: var(--text-caption); letter-spacing: 0.04em; line-height: 1.4; white-space: nowrap; }
 .cls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -362,7 +350,7 @@ ul.cls-leads p { grid-column: 1; }
 .cls-art::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background: radial-gradient(circle at 30% 20%, color-mix(in oklch, var(--palette-brand) 18%, transparent), transparent 60%); }
 .cls-art-tile { display: grid; place-items: center; width: 44%; aspect-ratio: 1.35; border-radius: var(--radius-lg); background: color-mix(in oklch, var(--palette-paper) 7%, transparent); border: var(--border-width) solid color-mix(in oklch, var(--palette-paper) 18%, transparent); color: var(--palette-brand); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .cls-art-tile svg { display: block; width: 58%; height: auto; }
-/* project-card paints its media slot with --color-surface-media; the art keeps the dark band */
+
 .project-card[data-variant="media"] > .cls-art { background: var(--cls-art-ground); }
 </style>
 <link rel="stylesheet" href="views.css">
@@ -396,7 +384,7 @@ ul.cls-leads p { grid-column: 1; }
     <canvas class="field" data-field data-density="6" aria-hidden="true"></canvas>
     <h1>Community Legibility Spec</h1>
     <p class="cls-lede">The hardware and protocols needed to move data between individuals without a platform in between, and the minimum data communities need to broadcast for discoverability.</p>
-    <!-- visual-assets: reviewed (horizon icons persisted in Cuts/_assets/svg/houston-bloom_horizon-*.svg) -->
+    
     <div class="cls-hz hz-tiles hz-tiles--glass" data-hz hidden></div>
     <a class="cls-hz-more" href="gardening-tools.html">More about the 3 horizons</a>
   </section>

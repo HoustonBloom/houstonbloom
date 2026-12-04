@@ -1,78 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/project-card/component.css
-   version  1.4.0
-   refresh  node sync.mjs project-card "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   project-card · v1.4.0 · component
 
-   One piece of work, as a card. Two variants, and they earn separate
-   arrangements under the bar in components/README.md rather than differing by
-   fill:
 
-     entry  text-led. Kind, title, summary, meta, action, stacked on a paper
-            surface with a hairline. For a talk, a program, a practice: work
-            you read about before you follow it.
-
-     show   image-led on a dark ground. The photograph runs edge to edge
-            across the top, the title is set a step larger, and on a wide
-            card the text splits into what-it-is and where-to-watch columns.
-            For a show or a recording: work you watch, so the image leads.
-
-     media  image-first case study card (added v1.1.0, 2026-09-26). The image
-            takes the top of the card; under it only role, title and one
-            line. Employer and years sit in a strip that fades in over the
-            bottom of the image on hover or keyboard focus, and stays shown
-            where nothing hovers. The whole card is the link. For work a
-            reader judges by looking: case studies with a hero image.
-            data-fit="inset" floats a UI screenshot on the media ground
-            instead of cropping it to cover.
-
-     tile   bento tile (added v1.2.0, 2026-09-26, from a review's pick of the
-            proposal frame). The photo is the whole card and the text sits
-            on a dark fade at the bottom; with no photo the tile is a block
-            of --color-accent-deep carrying a mark. The whole tile is one
-            link. The host grid decides the size; data-size="lg" only sets
-            the title a step larger. The 2026-09-24 note on show below
-            records why an overlay was dropped for a two-shot; a review chose
-            the overlay on a show photo anyway, and the fade
-            is kept low so it sits on the floor and chairs, not faces.
-
-   It replaces a generic card, which gave all eight
-   projects one neo-brutalist box (2px ink border, hard offset shadow) that
-   belonged to no registered style, so a podcast and a GitHub repo looked the
-   same by construction.
-
-   Slots (markup names them with data-slot)
-     media    <img>, required for show, absent for entry
-     kind     a kind-label atom
-     title    the name of the work
-     summary  one sentence, plain text
-     meta     role and dates
-     action   one or two action-link atoms
-     role     media only: the role held, a caption above the title
-     reveal   media only: employer, years and the verb, inside the media slot
-     mark     tile only, no photo: initials in a soft square
-     go       tile only: the verb, as text inside the tile's own link
-
-   Token surface, falling back to layer 2:
-     --pcard-bg        surface                    --color-surface
-     --pcard-rule      border                     --color-border
-     --pcard-rule-hi   border on hover            --color-border-strong
-     --pcard-radius                               --radius-md
-     --pcard-pad                                  --space-lg
-     --pcard-depth     hover shadow               --shadow-raise
-     --pcard-scrim     text ground on photos      --field-bg, then --color-text
-     --pcard-on-scrim  text on that ground        --field-ink, then --color-text-inverse
-
-   At 375px: entry stacks as it does at every width. show stacks a 4:3 photo
-   above the text. From a card width of 560px (a container query, so it
-   follows the card and not the viewport) the photo goes to 16:9 and the text
-   splits into two columns. Text never sits on the photo at any width.
-   ============================================================================ */
 
 .project-card {
   --pcard-bg: var(--color-surface);
@@ -81,8 +9,7 @@
   --pcard-radius: var(--radius-md);
   --pcard-pad: var(--space-lg);
   --pcard-depth: var(--shadow-raise);
-  /* The scrim and the text on it read the field tokens, which stay dark and
-     light in every mode. --color-text would flip to a light scrim in dark mode. */
+  
   --pcard-scrim: var(--field-bg, var(--color-text));
   --pcard-on-scrim: var(--field-ink, var(--color-text-inverse));
 
@@ -145,9 +72,7 @@
   column-gap: var(--space-lg);
 }
 
-/* ---- show ----------------------------------------------------------------
-   The image is the card's ground. Text sits on a scrim that reaches full
-   opacity under the text block, so contrast holds whatever the photo is. */
+
 .project-card[data-variant="show"] {
   container-type: inline-size;
   padding: 0;
@@ -158,8 +83,7 @@
   color: var(--pcard-on-scrim);
 }
 
-/* Narrow card: the photo stacks above the text so the scrim never covers the
-   people in it. Wide card (560px and up): the photo becomes the ground. */
+
 .project-card[data-variant="show"] > [data-slot="media"] {
   margin: 0;
   aspect-ratio: 4 / 3;
@@ -183,11 +107,7 @@
   background: var(--pcard-scrim);
 }
 
-/* Wide card: the photo goes to 16:9, which is the shape a recorded two-shot
-   comes in, and the text splits into two columns under it: what the show is
-   on the left, who made it and where to watch on the right. An overlay was
-   tried first and dropped on 2026-09-24: on a two-shot the scrim covered one
-   of the two people at every crop. */
+
 @container (min-width: 560px) {
   .project-card[data-variant="show"] > [data-slot="media"] { aspect-ratio: 16 / 9; }
   .project-card[data-variant="show"] > [data-slot="body"] {
@@ -255,22 +175,7 @@
 }
 
 
-/* ---- media ---------------------------------------------------------------
-   Markup:
-     <a class="project-card" data-component="project-card" data-variant="media" href="...">
-       <figure data-slot="media" [data-fit="inset"]>
-         <img src alt>
-         <figcaption data-slot="reveal"><span><b>Employer</b> · years</span><span>Read the case →</span></figcaption>
-       </figure>
-       <div data-slot="body">
-         <p data-slot="role">Role</p>
-         <h3 data-slot="title">Name</h3>
-         <p data-slot="summary">One line</p>
-       </div>
-     </a>
-   The reveal overlays the image, never the text, so nothing under the title
-   moves when it appears. It fades rather than slides, so it is never clipped
-   by the media box. */
+
 .project-card[data-variant="media"] {
   padding: 0;
   gap: 0;
@@ -299,8 +204,7 @@
   transition: transform var(--dur-slow) var(--ease);
 }
 .project-card[data-variant="media"] > [data-slot="media"][data-fit="inset"] {
-  /* flex, not grid: a grid track gives the image no definite height, so
-     max-height: 100% never resolves and the screenshot overflows the box. */
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -377,25 +281,9 @@
 }
 
 
-/* ---- tile ----------------------------------------------------------------
-   Markup:
-     <a class="project-card" data-component="project-card" data-variant="tile" [data-size="lg"] href="...">
-       <img data-slot="media" src alt>            (omit for a colour block)
-       <div data-slot="body">
-         <span data-slot="mark">AB</span>          (colour block only)
-         <span class="kind-label" data-tone="inverse" ...>Show</span>
-         <h3 data-slot="title">Name</h3>
-         <p data-slot="summary">One line</p>      (optional)
-         <p data-slot="meta">Role · year</p>      (optional)
-         <span data-slot="go">Watch on Instagram ↗</span>
-       </div>
-     </a> */
+
 .project-card[data-variant="tile"] {
-  /* A tile with no photo is a card, not a block of colour. A saturated
-     accent ground with text on it passed on paper (5.89:1 dark, 5.48:1 light)
-     and failed in use: an 85% meta line fell to 4.31:1 and the mark to 4.45:1,
-     and near-black on the vivid accent vibrates. Measured 2026-09-26 after
-     a review flagged it. The accent now carries a rule and the mark, never text. */
+  
   --pcard-ground: var(--color-surface);
   --tile-ink: var(--color-text);
   padding: 0;

@@ -120,9 +120,7 @@
 html{-webkit-text-size-adjust:100%}
 
 :root{
-  /* ── palette. green and yellow only. rust and peach are gone. ──────────────
-     butter is 1.12:1 on cream, so it is a dark-panel colour only. gold is the
-     yellow that survives on cream at 6.67:1. */
+  
   --cream:#ece5d6; --cream-2:#e3dccb; --cream-3:#d8d1bf;
   --ink:#1a1a1a; --ink-soft:#4a4439; --ink-softer:#5c5648;
   --green:#2d5a3f; --green-deep:#0f2a1c; --green-mid:#1e4630; --green-light:#4a8a62; --green-night:#04110b;
@@ -132,27 +130,22 @@ html{-webkit-text-size-adjust:100%}
   --on-dark:#ece5d6; --on-dark-soft:#c6bfae;
   --edge:rgba(26,26,26,.13); --edge-dark:rgba(236,229,214,.2);
 
-  /* ── one type scale ─────────────────────────────────────────────────────── */
+  
   --t-micro:.68rem; --t-mono:.74rem; --t-xs:.82rem; --t-sm:.92rem;
   --t-base:1rem; --t-md:1.1rem; --t-lg:1.3rem;
   --t-xl:clamp(1.45rem,1.1rem + 1.6vw,1.95rem);
   --t-2xl:clamp(1.9rem,1.35rem + 2.6vw,2.9rem);
   --t-3xl:clamp(2.5rem,1.6rem + 4.4vw,4.3rem);
 
-  /* ── one spacing scale, 4px base ────────────────────────────────────────── */
+  
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --s7:48px; --s8:64px; --s9:96px; --s10:120px;
 
-  /* ── one container, one measure ─────────────────────────────────────────── */
+  
   --shell:1080px; --measure:62ch; --radius:10px;
 
-  /* ── one card ───────────────────────────────────────────────────────────── */
-  /* Before these existed the page carried three card classes with three
-     paddings, three border treatments and two shadow rules, and .ev-card's
-     padding came from a descendant selector that silently outranked the
-     class. A card now varies by --card-accent, which colours its top rule.
-     A host on a dark panel restates a token; it does not reach into the
-     component. Registered as Card v1.0 in Cuts/_components/card.html. */
+  
+  
   --card-pad:var(--s5);
   --card-border:2px;
   --card-rule:6px;
@@ -162,9 +155,7 @@ html{-webkit-text-size-adjust:100%}
   --card-shadow:4px 4px 0 var(--ink);
   --card-accent:var(--green);
 
-  /* the topbar is sticky at top:0, so anything else that sticks has to clear
-     it or it parks its own content underneath. 56px from .topbar-in's
-     min-height plus its 1px bottom border, measured at 57px. */
+  
   --topbar-h:89px;
 
   --display:'DM Serif Display',Georgia,serif;
@@ -173,13 +164,7 @@ html{-webkit-text-size-adjust:100%}
   --script:'Caveat',cursive;
   --alt:'Space Grotesk',system-ui,sans-serif;
 
-  /* ── button tokens. vendor/button/component.css reads these. ─────────────────────
-     Two greens carry the brand into the controls. The brand green fills the
-     hover state, with ink on it (6.31:1). The deep brand green fills the lead
-     action, with a cream label (5.80:1), and is the text and edge colour of the
-     outline and clear buttons: the brand green as a fill on cream is 2.20:1, too
-     weak to be the shape at rest. Everything else on the page keeps its own
-     palette and type. */
+  
   --brand-green:#00b183; --brand-green-deep:#01634a;
   --color-focus:var(--green);
   --field-ink:var(--on-dark);
@@ -203,7 +188,7 @@ html{-webkit-text-size-adjust:100%}
   --btn-clear-text:var(--brand-green-deep);
   --btn-clear-rule:var(--brand-green);
 
-  /* on a dark band: brand green fill with deep-green ink (5.57:1) */
+  
   --btn-default-fill-inverse:var(--brand-green);
   --btn-default-text-inverse:var(--green-deep);
   --btn-default-fill-hover-inverse:var(--cream);
@@ -221,13 +206,7 @@ html{-webkit-text-size-adjust:100%}
     transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 
-/* TRIED AND BACKED OUT 2026-08-28: scroll-snap for a hard stop per era.
-   The snap points were placed correctly, measured at 2094 / 2589 / 3084 /
-   3579 / 4074, and scrolling was still erratic: three of five programmatic
-   scrolls into the middle of the track were yanked past the entire timeline
-   to the section after it. A sticky stage inside a snap container and the
-   snap algorithm fight each other. It made the exact complaint it was meant
-   to fix worse, so it is out rather than shipped. */
+
 html{scroll-behavior:auto}
 body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:var(--t-base);
   line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -243,12 +222,12 @@ img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--green-light);outline-offset:3px;border-radius:2px}
 .panel-dark :focus-visible{outline-color:var(--butter)}
 
-/* ── shell: the one container width, used by every section ────────────────── */
+
 .shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--s5)}
 @media (min-width:720px){.shell{padding-inline:var(--s6)}}
 .measure{max-width:var(--measure)}
 
-/* ── sections ─────────────────────────────────────────────────────────────── */
+
 .panel{padding-block:var(--s9);position:relative}
 .panel-dark{background:var(--green-deep);color:var(--on-dark)}
 .panel-tint{background:var(--cream-2)}
@@ -269,48 +248,39 @@ h3{font-size:var(--t-lg)}
 p+p{margin-top:var(--s4)}
 strong{font-weight:800}
 
-/* ── buttons: vendor/button/component.css owns .btn, .btn--outline, .btn--clear.
-   The tokens are in :root above. .btn-row keeps the page's own spacing. ─────── */
+
 .btn-row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
 
 @media (max-width:900px){:root{--topbar-h:0px}}
 html{scroll-padding-top:var(--topbar-h)}
 
-/* ── progress dots ────────────────────────────────────────────────────────── */
+
 .pdots{position:fixed;right:var(--s4);top:50%;transform:translateY(-50%);z-index:50;
   display:none;flex-direction:column;gap:var(--s4);list-style:none}
 @media (min-width:1180px){.pdots{display:flex}}
 .pdots button{position:relative;width:9px;height:9px;padding:0;border-radius:50%;border:1.5px solid var(--green);
   background:transparent;cursor:pointer;transition:background .25s ease,transform .25s ease}
-/* the dot stays 9px; its click and tap area is 26px, WCAG 2.2 target size (2.5.8, 24px). The 16px gap keeps the areas from overlapping. */
+
 .pdots button::after{content:"";position:absolute;inset:-10px}
 .pdots button[aria-current=true]{background:var(--green);transform:scale(1.35)}
 
-/* ── hero ─────────────────────────────────────────────────────────────────── */
+
 .hero{padding-block:var(--s10) var(--s9);text-align:center;overflow:hidden}
-/* two ink drawings bleed off the page edges. They are pre-cropped to the edge and have
-   a white ground, so multiply lets the cream show through. Decorative; gone below
-   1180px where the gutter is too narrow to show more than a sliver. */
+
 .hero-art{position:absolute;top:0;height:100%;max-width:none;object-fit:cover;pointer-events:none;
   mix-blend-mode:multiply;z-index:0;
-  /* each drawing takes only the gutter the headline leaves: the longest line runs about 13.1 times the
-     headline size, so the gutter is half of what is left of the viewport, less a 16px margin of air.
-     On a wide screen the headline is at full size and the drawings stay out of it instead of growing under it. */
+  
   width:clamp(0px,calc((100vw - 13.8 * var(--t-3xl)) / 2 - 16px),280px)}
 .hero-art-l{left:0;object-position:left center}.hero-art-r{right:0;object-position:right center}
 .hero > .shell{position:relative;z-index:1}
-/* Megan, 2026-11-11: "this flower looks awful. If you have the sunflower on the left tulip on the right graphic that should be
-   what's on the bottom and I hate that you made it so transparent I do not want any flowers up on the top or the left or the
-   right. Just on the bottom better composition". Both drawings stand on the bottom edge of the hero at full strength: the
-   sunflower in the bottom left corner, the daffodil in the bottom right, each with its cut edge against the page edge. On
-   narrower screens the hero gets room under the buttons so the drawings never sit behind the words. */
+
 .hero-art{top:auto;bottom:0;height:auto;object-fit:contain;opacity:1;transform:none;width:180px}
 .hero{padding-bottom:250px}
 .hero-art-l{left:0}.hero-art-r{right:0}
 @media (max-width:1179px){.hero{padding-bottom:330px}.hero-art{width:170px}}
 @media (max-width:699px){.hero{padding-block:72px 250px}.hero-art{width:132px}}
 .hero > .field{opacity:.55;z-index:0}
-/* Events heading on the dark field band (Megan, 2026-11-11); Past events card after the event cards. */
+
 .ev-band{text-align:center;position:relative;z-index:1;padding-block:var(--s6)}
 .ev-band .ev-title{font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;color:#f3d88b;margin:0 0 var(--s3)}
 .ev-band .ev-lede{color:var(--on-dark,#faf8f3);margin:0 auto;max-width:36rem}
@@ -320,10 +290,7 @@ html{scroll-padding-top:var(--topbar-h)}
   font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   border:2px solid currentColor;white-space:nowrap}.cls-import .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.cls-import .badge.run{color:var(--run)}.cls-import .badge.build{color:var(--build)}.cls-import .badge.design{color:var(--design)}.cls-import .badge.design::before{background:transparent;border:1.5px solid currentColor;width:8px;height:8px}.cls-import .status-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}.cls-import .svg-figure{margin:26px 0 6px}.cls-import .svg-figure svg{width:100%;height:auto;display:block;cursor:zoom-in;
   background:var(--surface);border:0;border-radius:14px;padding:14px}
-/* The status items were nine separate cards across three sections, which made
-   the page read as one long card stack and hid the status column. As a table
-   the statuses line up and can be read down. Typography is lifted from the
-   .act rules above, because those are scoped to .act and no longer apply. */
+
 .cls-import .acts-tbl{width:100%;border-collapse:collapse;margin:14px 0 0;text-align:left}
 .cls-import .acts-tbl th{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--ink-soft);font-weight:500;padding:0 0 8px;
@@ -348,13 +315,7 @@ html{scroll-padding-top:var(--topbar-h)}
   .cls-import .panel.deep .acts-tbl tr{border-bottom-color:var(--deep-rule)}
 }
 .cls-import .panel.deep .svg-figure svg{background:rgba(255,255,255,.05);border-color:var(--deep-rule)}.cls-import .diagram-note{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin:8px 2px 0;letter-spacing:.01em}.cls-import .panel.deep .card h3{color:var(--deep-ink)}.cls-import .panel.deep .card p{color:var(--deep-soft)}.cls-import .acts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}.cls-import .act{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
-  background:var(--surface);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}.cls-import .panel.deep .act{background:rgba(255,255,255,.04);border-color:var(--deep-rule);box-shadow:3px 3px 0 rgba(0,0,0,.35)}.cls-import .act{grid-template-columns:1fr;justify-items:start;gap:9px}.cls-import .act .actbadge{margin-top:0}.cls-import .actlink{margin:7px 0 0;font-size:.9rem}.cls-import .actlink a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:1px}.cls-import .panel.deep .actlink a{color:var(--butter);border-bottom-color:var(--butter)}/* ── template and paper shelves ───────────────────────────────────────────────
-   vendor/tool-list/component.css, shelf variant: an icon tile, the name with a
-   dot kind, the summary and a pill verb, two columns on a tinted panel. It
-   reads design-system tokens, and this page has its own palette, so the
-   mapping is written here once, scoped to the shelf: each contract token
-   points at the page's own colour or scale step. Nothing about the page's
-   palette or type changes. The horizon sections are all light. ─────────── */
+  background:var(--surface);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}.cls-import .panel.deep .act{background:rgba(255,255,255,.04);border-color:var(--deep-rule);box-shadow:3px 3px 0 rgba(0,0,0,.35)}.cls-import .act{grid-template-columns:1fr;justify-items:start;gap:9px}.cls-import .act .actbadge{margin-top:0}.cls-import .actlink{margin:7px 0 0;font-size:.9rem}.cls-import .actlink a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:1px}.cls-import .panel.deep .actlink a{color:var(--butter);border-bottom-color:var(--butter)}
 .cls-import .tool-list{
   --color-surface:var(--cream);--color-surface-alt:var(--cream-2);
   --color-text:var(--ink);--color-text-muted:var(--ink-soft);--color-text-inverse:var(--cream);
@@ -369,7 +330,7 @@ html{scroll-padding-top:var(--topbar-h)}
   --text-body:var(--t-base);--text-body-sm:var(--t-sm);--text-body-lg:var(--t-md);--text-caption:var(--t-xs);
   --dur-fast:150ms;--dur-base:220ms;--ease:cubic-bezier(.2,.7,.2,1);
   margin:0 0 var(--s2)}
-/* a row with no link, for a thing that is not out yet, does not invite a click */
+
 .cls-import .tool-list[data-variant="shelf"] [data-slot="row"][data-static]:hover{background:transparent}
 .cls-import .tool-list[data-variant="shelf"] [data-slot="row"][data-static]:hover [data-slot="icon"]{transform:none;background:var(--tools-tile);color:var(--tools-icon)}
 .cls-import .tool-list[data-variant="shelf"] [data-slot="row"][data-static]:hover span[data-slot="go"]{border-color:var(--tools-rule)}
@@ -381,33 +342,25 @@ html{scroll-padding-top:var(--topbar-h)}
 .hero .btn-row{justify-content:center;margin-top:var(--s6)}
 
 
-/* ── scoreboard band (Houston) ────────────────────────────────────────────────
-   claim and voice on the left, the figures as a ledger on the right. the figures
-   are a table, so they are set as one, not as four little essays. */
+
 .board{display:grid;gap:var(--s7)}
 @media (min-width:860px){.board{grid-template-columns:1.05fr 1fr;gap:var(--s9);align-items:start}}
 .board-label{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.16em;
   text-transform:uppercase;color:var(--butter);padding-bottom:var(--s3);
   border-bottom:2px solid var(--butter)}
 
-/* the spec heading is the same control as the one in the hero: a button that
-   opens the panel, wearing link styling. no rule under it, because the
-   underline is now doing that job and two lines would read as two devices. */
+
 .spec-line{text-align:center;margin-bottom:var(--s5)}
 .spec-link{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.16em;
   text-transform:uppercase;color:var(--butter);background:none;border:0;padding:0;cursor:pointer;
   text-decoration:underline;text-decoration-color:var(--butter);text-underline-offset:.18em;
   text-decoration-thickness:2px;transition:color .2s ease,text-decoration-color .2s ease}
 .spec-link:hover{color:var(--butter-wash);text-decoration-color:var(--butter-wash)}
-/* ── the loop ─────────────────────────────────────────────────────────────────
-   four moves in a 2x2, not a numbered onboarding list. the sequence repeats and
-   it has to survive the input changing: a survey today, an RSS feed at a
-   training, something else next year. so it describes the loop, not the errand. */
+
 .loop-wrap{container-type:inline-size}
 .loop{list-style:none;display:grid;gap:1px;background:var(--edge-dark);
   border:1px solid var(--edge-dark);margin-top:var(--s4)}
-/* the loop pairs up on its own width, not the viewport's. at 860 the right
-   column is 334px, so a viewport breakpoint gave 166px cells. */
+
 @container (min-width:430px){.loop{grid-template-columns:1fr 1fr}}
 .loop li{background:var(--green-deep);padding:var(--s5)}
 .loop-n{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.1em;color:var(--butter)}
@@ -421,21 +374,16 @@ html{scroll-padding-top:var(--topbar-h)}
 .attrib{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;
   color:var(--on-dark-soft);margin-top:var(--s3)}
 
-/* ── spec row ─────────────────────────────────────────────────────────────── */
+
 .spec{display:grid;gap:var(--s4);margin-top:var(--s6);text-align:left}
 @media (min-width:760px){.spec{grid-template-columns:repeat(3,1fr)}}
 .spec div{border-top:2px solid var(--butter);padding-top:var(--s3)}
 .spec dt{font-family:var(--sans);font-weight:800;font-size:var(--t-sm);color:var(--on-dark)}
 .spec dd{font-size:var(--t-xs);color:var(--on-dark-soft);margin-top:var(--s1)}
 
-/* the three-horizon card row was removed 2026-08-28; its CSS went with it.
-   markup and styles are preserved in build_landing (pre-horizon1 2026-08-28).py */
 
-/* ── horizons ─────────────────────────────────────────────────────────────
-   Restored 2026-08-28. Removed as dead when the Horizon 1 depth section took
-   the card row's place, which also removed the only place the page said what
-   the three horizons are. A section badged Horizon 1 with no horizons on the
-   page is a chapter with no book, and the strip's See how link points here. */
+
+
 .hz{display:grid;gap:var(--s4);margin-top:var(--s6)}
 @media (min-width:760px){.hz{grid-template-columns:repeat(3,1fr)}}
 .hz-card{--card-accent:var(--hz-c,var(--green));
@@ -444,8 +392,7 @@ html{scroll-padding-top:var(--topbar-h)}
   border-top:var(--card-rule) solid var(--card-accent);
   padding:var(--card-pad);border-radius:0 0 var(--card-radius) var(--card-radius);
   box-shadow:var(--card-shadow)}
-/* The pill is an index, not a status, so all three read the same and take the
-   horizon's own colour. The status is already stated in the card's sentence. */
+
 .hz-1{--hz-c:var(--green-deep)}
 .hz-2{--hz-c:var(--green)}
 .hz-3{--hz-c:var(--gold)}
@@ -460,21 +407,10 @@ html{scroll-padding-top:var(--topbar-h)}
 .hz-t{font-family:var(--sans);font-weight:800;font-size:var(--t-md);color:var(--hz-c);margin-top:var(--s2)}
 .hz-d{font-size:var(--t-sm);color:var(--ink-soft);margin-top:var(--s2)}
 
-/* ── the strip ────────────────────────────────────────────────────────────── */
-/* Tried and removed 2026-08-28: pinning this figure for a beat so the reader
-   could not scroll past it. The banner is a wide 3.4:1 image, 423px tall at
-   1440, so a viewport-height stage framed it in half a screen of empty cream
-   above and below. The hold was worse than the problem it solved. */
-.strip{background:var(--cream-3);padding-block:0}
-/* The banner carries readable labels at 1920px, so above 680 it pans inside
-   its own scroller rather than shrinking, and the scroller clips so it can
-   never widen the document.
 
-   On a phone it fits instead. At 390 the pan showed 57% of the image and hid
-   290px of it, which is the entire right panel: the garden the picture is
-   arguing towards, reachable only by a sideways swipe inside a figure nobody
-   would think to swipe. Fitting costs the small labels and keeps the before
-   and after, which is the argument. The labels are all in the alt text. */
+
+.strip{background:var(--cream-3);padding-block:0}
+
 .strip-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .strip img{width:100%;min-width:680px}
 @media (max-width:680px){
@@ -487,29 +423,12 @@ html{scroll-padding-top:var(--topbar-h)}
   white-space:nowrap}
 .strip figcaption a:hover{text-decoration:underline}
 
-/* ── civilization phases ──────────────────────────────────────────────────────
-   The section is the EraSequence component, inlined from
-   _build/components.css. Everything here is host tokens: the contract is that
-   a host restates the palette and touches nothing else.
 
-   Measured against this panel, #0f2a1c:
-
-     --eseq-name-c     #ece5d6  12.24:1   the name the system used
-     --eseq-pct-c      #f3d88b  10.97:1   the share of history
-     --eseq-mothers-c  #ece5d6  12.24:1   the mothers line
-     --eseq-yrs-c      #c6bfae   8.38:1   the years
-     --eseq-desc-c     #c6bfae   8.38:1   the description
-
-   The name is not tinted with the era colour. The phase ramp bottoms out at
-   3.73:1 on this panel, which clears the 3:1 graphics threshold and fails the
-   4.5:1 one for text, so the colour is carried by the marker on the rail and
-   the name is written in the panel's own foreground. */
 #s-phases{
   position:relative;isolation:isolate;
   background-color:var(--green);
   background-image:linear-gradient(to bottom,var(--green) 0%,#1e4630 28%,#0f2a1c 60%,#071a11 82%,#04110b 100%);
-  /* the top of this gradient is the mid green, where the shared soft ink
-     is 4.33:1. Same override the garden panel carries, same reason. */
+  
   --on-dark-soft:#dbd5c8;
   --eseq-name-c:var(--on-dark);
   --eseq-pct-c:var(--butter);
@@ -522,10 +441,7 @@ html{scroll-padding-top:var(--topbar-h)}
   --eseq-name-size:clamp(1.5rem,1.2rem + 1.1vw,1.95rem);
   --eseq-mothers-size:1.2rem;
 }
-/* The stage. Gated on .swap-on, which the handler sets and nothing else
-   does, so every failure path renders the slides as a plain stacked list.
-   The topbar is sticky at top:0, so this has to start below it or it parks
-   its own content underneath. */
+
 #s-phases .tl-track{position:relative}
 #s-phases.swap-on .tl-track{height:var(--swap-h)}
 #s-phases.swap-on .tl-stage{position:sticky;top:var(--topbar-h);
@@ -535,14 +451,11 @@ html{scroll-padding-top:var(--topbar-h)}
 #s-phases.swap-on{padding-block:0}
 #s-phases.swap-on > .tl-track > .tl-stage > .shell{display:flex;flex-direction:column;flex:1}
 
-/* the pill holds its place at the top of the stage while the slides change
-   under it, and the closing statement centres with it when it arrives */
+
 #s-phases .tl-stage > .shell > .eyebrow{display:block;width:fit-content;margin-inline:auto}
 #s-phases .eseq{margin-top:var(--s8)}
 
-/* Specificity repair. `.panel-dark p` (0,1,1) outranked every .eseq-* rule
-   (0,1,0) and flattened the five declared colours to one. Restated here at
-   1,1,0 so the contract above is what actually paints. */
+
 #s-phases .eseq-turn{color:var(--butter)}
 #s-phases .eseq-name{color:var(--eseq-name-c)}
 #s-phases .eseq-pct{color:var(--eseq-pct-c)}
@@ -550,16 +463,7 @@ html{scroll-padding-top:var(--topbar-h)}
 #s-phases .eseq-yrs{color:var(--eseq-yrs-c)}
 #s-phases .eseq-desc{color:var(--eseq-desc-c)}
 
-/* ── type hierarchy of the era slides, 2026-09-30 ──────────────────────────────
-   Megan: improve the hierarchy. Type only: the stage, the pinning, the slide
-   timing and the markup are untouched. The four lines had four voices at nearly
-   one weight (serif title, yellow sans share, script mothers, tiny mono years),
-   so the eye had no order to follow. Now it reads in four steps:
-     1  the era name, the largest thing, display serif
-     2  the mothers line, the hook, sans 800 at about half the title
-     3  one mono meta row: share of history and years, small caps, a rule between
-     4  the description, 17px, the quietest colour but the longest read
-   Share and years sit on one row by grid placement, not by moving markup. */
+
 #s-phases{--eseq-name-size:clamp(2rem,1.45rem + 2.2vw,2.9rem);--eseq-mothers-size:clamp(1.35rem,1.1rem + 1vw,1.75rem);--eseq-desc-size:1.0625rem}
 #s-phases .eseq-slide:not(.eseq-opening):not(.eseq-turn-slide){display:grid;grid-template-columns:auto 1fr;justify-items:start;align-content:center}
 #s-phases .eseq-name{grid-area:1 / 1 / 2 / 3;line-height:1.04;letter-spacing:-.005em}
@@ -568,7 +472,7 @@ html{scroll-padding-top:var(--topbar-h)}
 #s-phases .eseq-yrs{grid-area:3 / 2;font-size:var(--t-xs,.82rem);letter-spacing:.12em;text-transform:uppercase;line-height:1.4;margin-top:var(--s3,12px);margin-left:var(--s3,12px);padding-left:var(--s3,12px);border-left:1px solid rgba(198,191,174,.5)}
 #s-phases .eseq-desc{grid-area:4 / 1 / 5 / 3;margin-top:var(--s4,16px);max-width:50ch}
 @media (max-width:520px){
-  /* one row would wrap mid-label on a phone, so the years drop under the share */
+  
   #s-phases .eseq-yrs{grid-area:4 / 1 / 5 / 3;margin:2px 0 0;padding-left:0;border-left:0}
   #s-phases .eseq-desc{grid-area:5 / 1 / 6 / 3}
 }
@@ -576,12 +480,9 @@ html{scroll-padding-top:var(--topbar-h)}
 
 #s-phases.swap-on .eseq{flex:1;align-content:center}
 
-/* ── centred section ──────────────────────────────────────────────────────────
-   Only the gardens panel uses this now. The rules that centred the phase cards
-   went with the cards. */
-/* ── the world view band, between the hero and the comparison ───────────────── */
-/* The field drifts in from the left and right edges and fades out before the headline. The ground is the darkest
-   green on the site, --green-night, the same one the phases gradient ends on, flat edge to edge (Megan, 2026-10-01). */
+
+
+
 .world-band{position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark);text-align:center;padding-block:var(--s6);
   background:var(--green-mid)}
 .world-band .field{-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.7) 20%,transparent 42%,transparent 58%,rgba(0,0,0,.7) 80%,#000 100%);
@@ -599,70 +500,36 @@ html{scroll-padding-top:var(--topbar-h)}
 .centered .lede{margin-inline:auto}
 .centered .btn-row{justify-content:center}
 
-/* ── comparison ───────────────────────────────────────────────────────────────
-   Four questions answered two ways, from Megan's own Gardens not Platforms
-   slide. A table, because it is a table: three columns, four rows, and the
-   middle column is the question both sides are answering. */
-/* The garden panel is the mid green, not the deep one: it pops 6.33x off the
-   cream hero while staying 1.93x apart from the history panel below, so the two
-   dark sections do not merge. --on-dark-soft is overridden because the shared
-   value is only 4.33:1 here, which fails AA for small text. */
+
+
 .panel-garden{background:var(--cream);position:relative;isolation:isolate;padding-top:var(--s6)}
 .panel-garden .cmp{margin-top:0}
-/* the field sits behind the content, never over it, and is decorative:
-   aria-hidden, no pointer events, and nothing depends on it painting. */
+
 .field{position:absolute;inset:0;width:100%;height:100%;display:block;
   pointer-events:none;z-index:-1}
 .panel-garden > .shell{position:relative;z-index:1}
-/* the deep field sticks to the viewport while the stage above it pins,
-   so the drift covers the whole scroll rather than one screen of it */
+
 #s-phases .tl-stage{position:relative}
 #s-phases .tl-track{z-index:1}
 
 .cmp{width:100%;max-width:820px;margin:var(--s7) auto 0;border-collapse:collapse;text-align:left}
 .cmp th,.cmp td{padding:var(--s4) var(--s3);border-bottom:1px solid var(--ink);
   vertical-align:baseline}
-/* The two heads name the sides, so they are the largest thing in the block.
-   They were --t-micro, 10.9px, which put them UNDER the 14.7px row labels
-   they head: the reader met the comparison before being told what the two
-   columns were. They read at --t-xl now, about 31px at 1440.
 
-   The two faces are the argument. Gardens is set in the display serif and
-   Platforms in the machine mono, so the split is legible before a word of
-   it is read. Measured on --green: butter 5.67:1, --on-dark 6.33:1, both
-   clear of 4.5:1 let alone the 3:1 these sizes would be held to. */
 .cmp thead th{border-bottom:2px solid var(--ink);padding-block:var(--s3);
   font-size:var(--t-xl);font-weight:400;letter-spacing:normal;text-transform:none;
   line-height:1.1;vertical-align:bottom}
 .cmp thead .cmp-g{font-family:var(--display);color:var(--green);text-align:left}
 .cmp thead .cmp-p{font-family:var(--mono);color:var(--ink);letter-spacing:.01em;text-align:right}
-/* The topic is the question both columns answer, so it is the most pronounced
-   thing in its row. It was --t-micro at 10.9px, under 14.7px answers and
-   under the column heads: the smallest text on screen was the one naming what
-   the row is about. --t-lg now, and the tracking comes in, because .12em at
-   twice the size reads as spaced-out rather than set. Kept in the mono and in
-   caps: it is the axis label, not a third voice.
 
-   --on-dark rather than --on-dark-soft, measured 6.33:1 on the garden panel.
-   It sits above the answers in the hierarchy, so it should not be the dimmer
-   of the two. */
-/* The four topics are set in the script face. Caps come off with it: Caveat has
-   no real capitals to speak of and uppercase in a hand face reads as shouting
-   rather than writing. Larger to compensate, since a script at 20px sits
-   visually smaller than a mono at the same size.
 
-   28.8px on --green measures 6.33:1, and at that size the threshold is 3:1
-   anyway, so it clears both. */
 .cmp-q{font-family:var(--script);font-size:1.8rem;letter-spacing:0;text-transform:none;
   color:var(--ink);font-weight:400;white-space:nowrap;text-align:center;width:1%;
   line-height:1.15}
-/* platforms is the left column now and gardens the right, so the alignment
-   swaps with them: each side still hugs its own outer edge. */
+
 .cmp-p{font-size:var(--t-sm);color:var(--ink);text-align:right}
 .cmp-g{font-family:var(--sans);font-weight:800;font-size:var(--t-sm);color:var(--green);text-align:left}
-/* On the green World view band (Megan, 2026-10-05): the table moved off the cream panel, so its
-   type takes the band's colours. Gardens stays butter like the headline's Gardens, Platforms and
-   the topics take the on-dark ink, and the rules turn light. */
+
 .world-band .cmp{margin-top:var(--s5)}
 .world-band .cmp th,.world-band .cmp td,.world-band .cmp thead th{border-bottom-color:var(--on-dark)}
 .world-band .cmp-g,.world-band .cmp thead .cmp-g{color:var(--butter)}
@@ -675,26 +542,13 @@ html{scroll-padding-top:var(--topbar-h)}
 @media (max-width:600px){
   .cmp,.cmp tbody{display:block}
   .cmp thead{display:none}
-  /* Still a comparison on a phone, so it keeps two columns rather than
-     collapsing to one. The row is a grid: the question spans both and heads
-     them, then Gardens and Platforms sit side by side with their own label
-     over each answer. The two sides stay opposed, left and right, which is
-     what the desktop table does and what the argument is.
-
-     It was display:block with order:-1 on the question, and order is inert on
-     a block container, so the label sat between the sides it heads. */
-  /* The two answer columns get every pixel the shell can spare. At 390 they
-     were 163px each and Community owns access needs about 165, so nearly
-     every row broke a line early. A narrower gutter and a narrower section
-     inset buy about 24px a column, which is the difference. */
+  
+  
   .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s2);
     border-bottom:1px solid var(--ink);padding-block:var(--s5)}
   .cmp th,.cmp td{border:0;padding:0}
-  /* rows are explicit. With only the columns set, auto-placement kept source
-     order and gave each cell its own row, so the question landed between the
-     two answers again instead of above them. */
-  /* on a phone the column heads are hidden, so this is the only thing heading
-     the row and it carries the section on its own */
+  
+  
   .cmp-q{grid-row:1;grid-column:1 / -1;width:auto;text-align:center;
     margin-bottom:var(--s4);white-space:normal}
   .cmp-g{grid-row:2;grid-column:1;text-align:left}
@@ -708,35 +562,27 @@ html{scroll-padding-top:var(--topbar-h)}
 
 
 
-/* ── the turn ─────────────────────────────────────────────────────────────── */
 
 
-/* ── close ────────────────────────────────────────────────────────────────── */
+
+
 .close{text-align:center}
 .close .lede{margin-inline:auto}
 .close .btn-row{justify-content:center}
 
-/* ── events ───────────────────────────────────────────────────────────────── */
-/* ── featured event card ──────────────────────────────────────────────────────
-   The photo leads and the text sits on a dark fade, the arrangement of the
-   Founder's Couch card on the portfolio. It spans the whole row. The fade is
-   92% at the floor and 84% where the last line of text ends, so cream text
-   clears AA over the lightest wall in the photo. Measured in the page, not
-   assumed. */
-/* One container holds the feature and the subscribe strip: 1px ink edge, 18px
-   radius, clipped, with the gold rule across the top of the feature. */
+
+
+
 .ev-block{margin-top:60px;border:1px solid var(--ink);border-radius:18px;overflow:hidden;text-align:left;
   background:var(--paper)}
 .ev-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
   min-height:376px;color:var(--on-dark);background:var(--green-deep);
   border-top:var(--card-rule) solid var(--butter)}
-/* two photos side by side under the fade: the speaker left, the room right.
-   On a phone the room photo drops and the speaker fills the card. */
+
 .ev-photos{position:absolute;inset:0;display:grid;grid-template-columns:1fr;z-index:-2}
 .ev-photos{overflow:hidden;grid-template-rows:100%}
 .ev-photos img{width:100%;height:100%;object-fit:cover;display:block}
-/* room shot, Founder's Couch Episode 3. Wide card: crop from the top so the circle of people sits in
-   frame. Narrow card: crop sideways and pin right so the host in the end armchair stays in frame. */
+
 .ev-photos img:first-child{object-position:50% 62%}
 @media (max-width:819px){.ev-photos img:first-child{object-position:84% 50%}}
 .ev-feature::before{content:"";position:absolute;inset:0;z-index:-1;
@@ -746,17 +592,14 @@ html{scroll-padding-top:var(--topbar-h)}
 .ev-feature .ev-state{border:1px solid var(--butter);background:var(--butter);color:var(--ink);display:inline-flex;align-items:center;line-height:1.35}
 .ev-feature h3{font-size:var(--t-2xl);color:var(--on-dark)}
 @media (max-width:819px){.ev-feature{min-height:440px}}
-/* the events now follow the platforms table, and the hero's See the events button lands on them */
+
 #events{scroll-margin-top:calc(var(--topbar-h) + var(--s5))}
 .ev-eps{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s4)}
 .ev-feature-desc{max-width:52ch;font-size:var(--t-sm);line-height:1.5;color:var(--on-dark)}
 .ev-eps>span{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-soft)}
 
-/* ── the subscribe strip under the cards. A cream card on the dark panel, so
-   the buttons here take their light-ground colours: the panel's inverse tone
-   is restated as the default for this strip. ───────────────────────────────── */
-/* the next event: a square cover and its details, one row on top of the events block. It leaves the page by
-   itself once its data-ends time passes (site.js). */
+
+
 .ev-upcoming{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:var(--s4);align-items:center;padding:var(--card-pad);background:var(--cream);border-bottom:1px solid var(--ink)}
 .ev-upcoming img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:12px}
 .ev-upcoming-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
@@ -771,7 +614,7 @@ html{scroll-padding-top:var(--topbar-h)}
   margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6);
   background:var(--paper);color:var(--ink);padding:var(--card-pad);text-align:left}
 .ev-subscribe h3{font-size:var(--t-lg);color:var(--ink)}
-/* .panel-dark p paints paragraphs cream, and this strip is a cream card inside that panel */
+
 .ev-subscribe p{font-size:var(--t-sm);color:var(--ink-soft);margin-top:var(--s1)}
 .ev-kicker{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-softer)}
@@ -795,7 +638,7 @@ html{scroll-padding-top:var(--topbar-h)}
 .pair dd{font-size:var(--t-sm);color:var(--ink-soft);margin-top:var(--s1)}
 .pair a{color:var(--green);font-weight:800}
 
-/* ── footer ───────────────────────────────────────────────────────────────── */
+
 .foot{background:var(--green-deep);color:var(--on-dark);padding-block:var(--s8)}
 .foot h2{margin-bottom:var(--s2)}
 .foot .lede{color:var(--on-dark-soft)}
@@ -804,11 +647,8 @@ html{scroll-padding-top:var(--topbar-h)}
   border:1px solid var(--edge-dark);color:var(--on-dark);transition:background .2s ease,color .2s ease}
 .chan a:hover{background:var(--butter);color:var(--green-deep);border-color:var(--butter)}
 .chan svg{width:19px;height:19px}
-/* the two published papers. Titles, the one-line summaries and both DOIs are
-   quoted from Megan's own README in the live repo rather than restated. */
-/* left edge shared with the heading, the lede and the fine print above and
-   below it. margin-inline:auto centred the block inside the shell and put
-   its left edge 190px in from everything else in the footer. */
+
+
 .papers{margin-top:var(--s7);text-align:left;max-width:640px}
 .papers-h{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.14em;
   text-transform:uppercase;color:var(--on-dark-soft);margin-bottom:var(--s3)}
@@ -819,9 +659,7 @@ html{scroll-padding-top:var(--topbar-h)}
 .fine{font-size:var(--t-xs);color:var(--on-dark-soft);margin-top:var(--s6);max-width:var(--measure)}
 .fine a{color:var(--butter)}
 
-/* ── inline link that opens the panel ─────────────────────────────────────────
-   A button, because it opens a dialog rather than navigating, styled as a link
-   because that is what a reader expects to be clickable inside a sentence. */
+
 .inline-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
   text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:.18em;
   text-decoration-thickness:2px;transition:color .2s ease,text-decoration-color .2s ease}
@@ -829,10 +667,7 @@ html{scroll-padding-top:var(--topbar-h)}
 .panel-dark .inline-link{text-decoration-color:var(--butter)}
 .panel-dark .inline-link:hover{color:var(--butter)}
 
-/* ── Cuts Side Panel v1.0 ─────────────────────────────────────────────────────
-   Component from Cuts/_components/side-panel.html. The block below only maps
-   this page's tokens onto the component's var() chain; the component's own
-   rules are unchanged, so it stays swappable. */
+
 .side-panel,.panel-scrim{
   --sp-surface:var(--cream);--sp-border:var(--edge);--sp-divider:var(--edge);
   --sp-scrim:rgba(15,42,28,.62);
@@ -877,14 +712,12 @@ html{scroll-padding-top:var(--topbar-h)}
 .sp-papers a{font-weight:800;color:var(--green)}
 .sp-papers span{display:block;font-family:var(--mono);font-size:var(--t-micro);color:var(--ink-softer)}
 
-/* ── reveal ───────────────────────────────────────────────────────────────────
-   Only hidden when scripting is available to reveal it. Without the .js guard a
-   failed script leaves whole sections at opacity 0 with no way back. */
+
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 
-/* ── horizon 1, restored from v7 2026-08-28 ────────────────── */
+
 .section-num {font-family: var(--mono);
   font-size: 0.78rem;
   letter-spacing: 0.18em;
@@ -915,19 +748,17 @@ html{scroll-padding-top:var(--topbar-h)}
 .impl-body {max-height: 0; overflow: hidden; transition: max-height 0.55s cubic-bezier(0.22,1,0.36,1);}
 .impl.open .impl-body {max-height: 1600px;}
 .impl-body-inner {padding: 16px 2px 4px;}
-/* body prose, so it is set at the page's body size. It ran at 0.9rem against a
-   16px page, which is what made this section read as small print. */
+
 .impl-body-inner p {font-size: var(--t-base); color: var(--ink-soft); line-height: 1.62; margin-bottom: 12px;}
 .impl-body-inner p strong {color: var(--ink);}
 .impl-body-inner .k {font-family: var(--mono); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em; text-transform: uppercase;}
 .mono-list {font-family: var(--mono); font-size: 0.82rem; line-height: 1.8; color: var(--ink-soft); padding: 12px 16px; background: rgba(26,26,26,0.04); border-radius: 6px; margin: 8px 0;}
 
 
-/* ── EraSequence v1.0, from _build/components.css ──────────────────────── */
+
 .eseq { position: relative; padding-left: var(--eseq-rail-gap, 46px); }
 
-/* the rail. Dotted for its whole length with a solid fill to the marker, so
-   the reader can see both how far the sequence runs and where they are. */
+
 .eseq::before, .eseq::after {
   content: ""; position: absolute; left: 0; width: 2px; border-radius: 2px;
 }
@@ -949,7 +780,7 @@ html{scroll-padding-top:var(--topbar-h)}
   transition: border-color .3s ease;
 }
 
-/* slides share one cell, so the frame does not resize as they take turns */
+
 .eseq[data-seq] { display: grid; align-items: center; }
 .eseq[data-seq] .eseq-slide {
   grid-area: 1 / 1; opacity: 0; pointer-events: none;
@@ -971,8 +802,7 @@ html{scroll-padding-top:var(--topbar-h)}
 .eseq-desc { font-size: var(--eseq-desc-size, .95rem); line-height: 1.6;
   color: var(--eseq-desc-c, var(--ink-soft)); margin-top: var(--s4, 16px); max-width: 46ch; }
 
-/* the closing slide. Not an era: no figures, just the line the sequence was
-   making the case for. */
+
 .eseq-opening .eseq-statement, .eseq-final .eseq-statement { font-family: var(--display);
   font-size: var(--eseq-final-size, clamp(1.9rem, 1.35rem + 2.6vw, 2.9rem));
   line-height: 1.12; color: var(--eseq-name-c, var(--ink)); max-width: 18ch; }
@@ -981,15 +811,9 @@ html{scroll-padding-top:var(--topbar-h)}
   .eseq[data-seq] .eseq-slide { transition: none; }
 }
 
-/* ---- site notes, 2026-10-01 -------------------------------------------------------------------------
-   2: the era's technology leads its description, in butter, and the share of history sits under the years.
-   3: the closing line is set larger.
-   16: the rail marker wears the era's own drawing (Cuts/_assets/svg/20261001_houston-bloom_era-*.svg).
-   14: the next-event card runs its picture edge to edge like the Speaking Series card, on the white paper,
-       with the eyebrow as plain green text instead of a filled pill.
-   15: every feature card fades into the darkest green, and its talk links stack under the eyebrow. */
+
 #s-phases .eseq-tech{font-weight:600;color:var(--butter)}
-/* years, then the share of history, on one line (Megan, 2026-10-01) */
+
 #s-phases .eseq-pct{grid-area:3 / 1;margin:var(--s3,12px) 0 0;padding-left:0;border-left:0}
 #s-phases .eseq-yrs{grid-area:3 / 2;margin:var(--s3,12px) 0 0 var(--s3,12px);padding-left:var(--s3,12px);border-left:1px solid rgba(198,191,174,.5);white-space:nowrap}
 #s-phases .eseq-desc{grid-area:4 / 1 / 5 / 3}
@@ -1007,26 +831,24 @@ html{scroll-padding-top:var(--topbar-h)}
 .ev-eps>span{flex-basis:100%}
 .ev-eps .btn{min-height:32px;padding-block:4px}
 
-/* type pass, 2026-10-01 (scaled down one step the same day, Megan: the sizes read too big): the old hand-set scale reads the bloom style's tokens, so the pages share one set of
-   sizes with the design system. Names on the left are the page's own; values come from vendor/styles.css. */
+
 html[data-style="bloom"]{--t-micro:var(--text-eyebrow);--t-xs:var(--text-caption);--t-mono:var(--text-caption);--t-sm:var(--text-body-sm);--t-base:var(--text-body);--t-md:var(--text-body-lg);--t-lg:var(--text-body-lg);--t-xl:var(--text-card);--t-2xl:var(--text-heading-md);--t-3xl:var(--text-heading-xl)}
 html[data-style="bloom"] body{font-size:var(--text-body);line-height:var(--leading-body)}
 
-/* the page's own values win over the bloom style's for everything but type (Megan: "i hate it", the bright buttons, 2026-10-01) */
+
 html[data-style="bloom"]{--color-focus:var(--green);--field-ink:var(--on-dark);--btn-weight:800;--btn-default-fill:var(--brand-green-deep);--btn-default-text:var(--cream);--btn-default-fill-hover:var(--brand-green);--btn-default-text-hover:var(--ink);--btn-default-fill-inverse:var(--brand-green);--btn-default-text-inverse:var(--green-deep);--btn-default-fill-hover-inverse:var(--cream);--btn-default-text-hover-inverse:var(--green-deep)}
 
 
-/* the spec map on the landing page (2026-10-01): the window's height under the header, as on the portfolio */
+
 .home-map-sec{background:var(--green-night);scroll-margin-top:var(--topbar-h,89px)}
 .home-map{height:calc(100dvh - var(--topbar-h,89px));min-height:560px}
 .home-map .tpl--activity-map{height:100%}
 .home-map .am-head:empty{height:0;padding:0;margin:0;overflow:hidden}
 html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) body{height:auto;overflow:visible}
-/* phones keep Orbit and Graph and drop the filters, as on the spec page */
+
 @media (max-width:879px){.home-map .am-rail :is(.category-list,.am-subhead){display:none}.home-map{height:calc(100dvh - var(--topbar-h,89px));min-height:640px}}
 
-/* Some perspective, 2026-10-01: a large era drawing beside the era (above it on a phone), "mothers ago" and the
-   era's technology in the era colour, the share of history in the quiet ink. */
+
 #s-phases .eseq-slide.eseq-has-big{display:flex !important;align-items:center;gap:var(--s7,48px)}
 #s-phases .eseq-text{display:grid;grid-template-columns:auto 1fr;justify-items:start;align-content:center;min-width:0}
 #s-phases .eseq-big{flex:0 0 auto;display:grid;place-items:center;width:clamp(96px,11vw,148px);height:clamp(96px,11vw,148px);border-radius:50%;color:var(--eseq-live-c);background:color-mix(in oklch,var(--eseq-live-c) 12%,transparent);border:2px solid color-mix(in oklch,var(--eseq-live-c) 55%,transparent)}
@@ -1036,7 +858,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 #s-phases .eseq-pct{color:var(--on-dark-soft)}
 @media (max-width:640px){#s-phases .eseq-slide.eseq-has-big{flex-direction:column;align-items:flex-start;gap:var(--s4,16px)}#s-phases .eseq-big{width:80px;height:80px}}
 
-/* the rail marker as a solid disc in the era colour, joined to the large drawing by animated dotted strands */
+
 #s-phases .eseq-mark{width:44px;height:44px;border:0;background:var(--eseq-live,var(--green));transition:background-color .3s ease}
 #s-phases .eseq-mark svg{display:none}
 #s-phases .eseq-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;transition:opacity .3s ease}
@@ -1049,29 +871,29 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 @keyframes eseq-flow{to{stroke-dashoffset:-34}}
 @media (prefers-reduced-motion:reduce){#s-phases .eseq-strand{animation:none}}
 #s-phases .eseq-has-big .eseq-big{margin-left:clamp(48px,7vw,104px)}
-/* the closing question stands alone (Megan, 2026-10-02: "no icon or line for this view"): no drawing, no strands, and the rail and its marker fade out while it is on screen */
+
 #s-phases .eseq::before,#s-phases .eseq::after,#s-phases .eseq-mark{transition:opacity .3s ease}
 #s-phases .eseq:has(.eseq-ask-slide.current)::before,#s-phases .eseq:has(.eseq-ask-slide.current)::after,#s-phases .eseq:has(.eseq-ask-slide.current) .eseq-mark{opacity:0}
 @media (max-width:640px){#s-phases .eseq-mark{width:28px;height:28px}#s-phases .eseq-has-big .eseq-big{margin-left:var(--s5,24px)}}
 
-/* events, 2026-10-01: two cards side by side with a gap, the subscribe strip a third card under both */
+
 .ev-block{border:0;border-radius:0;overflow:visible;background:transparent;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
 .ev-block > :is(.ev-upcoming,.ev-feature,.ev-subscribe){border:1px solid var(--ink);border-radius:18px;overflow:hidden}
 .ev-block > .ev-subscribe{grid-column:1 / -1}
 .ev-block > .ev-feature{border-top:var(--card-rule) solid var(--butter);grid-column:1 / -1;margin-bottom:var(--s5)}
-/* Megan, 2026-12-02: "light green backgorund or yellow.. also fix text issue". The line under the heading was cream on cream. */.world-band .ev-subscribe{background:#e6f4ef;border-color:#0c2a21}.world-band .ev-subscribe h3{color:#102a1c}.world-band .ev-subscribe p{color:#3d4a42}.world-band .ev-block{width:100%;margin-top:var(--s5);text-align:left}.world-band .ev-block .hz-events{margin-bottom:0}.ev-past-title{font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;color:var(--brand-green-deep,#01634a);text-align:center;margin:0 0 var(--s5)}.ev-block-past .hz-events--past{margin-top:0}
+.world-band .ev-subscribe{background:#e6f4ef;border-color:#0c2a21}.world-band .ev-subscribe h3{color:#102a1c}.world-band .ev-subscribe p{color:#3d4a42}.world-band .ev-block{width:100%;margin-top:var(--s5);text-align:left}.world-band .ev-block .hz-events{margin-bottom:0}.ev-past-title{font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;color:var(--brand-green-deep,#01634a);text-align:center;margin:0 0 var(--s5)}.ev-block-past .hz-events--past{margin-top:0}
 #s-past .ev-feature{margin-top:0}
 .btn-row--even .btn{min-width:13rem;justify-content:center}
-/* the Speaking Series card sits on the World view band under the table (Megan, 2026-10-05), as wide as the table */
+
 .world-band .ev-feature{width:100%;max-width:820px;margin-top:var(--s5);border:1px solid var(--ink);border-top:var(--card-rule) solid var(--butter);border-radius:18px;text-align:left}
-/* the next event in the Speaking Series shape: the picture across the top, no fade over it, the details below */
+
 .ev-upcoming{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:var(--paper);border-bottom:1px solid var(--ink)}
 .ev-upcoming img{width:100%;height:240px;aspect-ratio:auto;min-height:0;max-width:none;object-fit:cover;object-position:50% 40%;border-radius:0}
 .ev-upcoming-body{padding:var(--card-pad);justify-content:flex-start;flex:1}
-/* a lighter fade on the Speaking Series that starts lower, so more of the room shows */
+
 .ev-feature::before{background:linear-gradient(to top,color-mix(in oklch,var(--green-night) 82%,transparent) 0%,color-mix(in oklch,var(--green-night) 55%,transparent) 30%,transparent 58%)}
 @media (max-width:819px){.ev-block{grid-template-columns:1fr}}
-/* events board: design-system events-board (vendor/events-board) across the full width of the events block */
+
 .ev-block > .events-board{grid-column:1 / -1} .events-board{--font-hand:var(--script)}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -1095,7 +917,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!--hb-header-->
+
 <header class="nav-bar" data-style="editorial" data-component="nav-bar"><div class="inner">
     <a class="brand" href="index.html" aria-label="Houston Bloom, home"><span class="brand-logo" aria-hidden="true" style="width:auto;height:34px"><img style="display:block;height:100%;width:auto" src="_assets/houston-bloom-wordmark-accent.png" width="369" height="71" alt=""></span></a>
     <nav aria-label="Main">
@@ -1117,13 +939,13 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
       </div>
     </div>
   </div></header>
-<!--/hb-header-->
+
 
 <ul class="pdots" id="pdots" aria-label="Section navigation"></ul>
 
 <main id="main">
 
-<!-- ─── 1 · hero ─────────────────────────────────────────────────────────── -->
+
 <section class="panel hero" id="s-hero" data-dot="Opening">
   <canvas class="field" data-field data-density="2" aria-hidden="true"></canvas>
   <img class="hero-art hero-art-l" src="_assets/hb-hero-sunflower.png" width="280" height="502" alt="" aria-hidden="true">
@@ -1141,20 +963,20 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 </section>
 <section class="panel-dark world-band" id="s-past" aria-label="Events">
   <canvas class="field" data-field data-density="6" aria-hidden="true"></canvas>
-  <!-- Megan, 2026-11-11: the Events heading and its line on the dark field band; the cards follow, Past events last. -->
+  
   <div class="shell ev-band">
     <h2 class="ev-title">Events</h2>
     <p class="lede ev-lede">How to use technology to cultivate connections, relate to community, and end data extraction and exploitation.</p>
-    <!-- Megan, 2026-12-02: "move events into the green section ... put banner in there too so it is last thing in that section". -->
+    
     <div class="ev-block" id="events">
-      <!--hb-events-->
+      
 <link rel="stylesheet" href="vendor/project-card/component.css">
 <style>
 .cls-part pre.cls-code { margin: var(--space-sm) 0 0; padding: var(--space-sm) var(--space-md); overflow-x: auto; max-width: 100%; background: var(--color-surface-alt); border: var(--border-width) var(--border-style) var(--color-border); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: var(--text-caption); line-height: 1.5; white-space: pre; }
 .cls-part .def dt code { overflow-wrap: anywhere; }
 .cls-part .cls-prompt pre.cls-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-body-sm); }
 .cls-part .cls-copy { margin-top: var(--space-sm); }
-/* flow: numbered project-cards read top to bottom, a rule with an arrowhead between each step */
+
 .cls-flow { --flow-n: calc(var(--space-lg) + var(--space-xs)); --flow-gap: var(--space-sm); --flow-rule: var(--color-border-strong); --flow-mark: var(--color-accent-deep);
   list-style: none; margin: var(--space-base) 0 0; padding: 0; display: grid; gap: var(--flow-gap); }
 .cls-flow-step { position: relative; display: grid; grid-template-columns: var(--flow-n) minmax(0, 1fr); gap: var(--space-sm); align-items: center; }
@@ -1206,7 +1028,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .cls-part-thumbs .cls-part-fig--thumb figcaption { margin-top: var(--space-xs); font-size: var(--text-caption); }
 .cls-part-thumbs .cls-zoom-hint { display: none; }
 .cls-part .def dd { min-width: 0; }
-/* the horizon chip: same shape as kind-label, the horizon's number carried in text, not colour alone */
+
 .cls-role { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 .cls-hzchip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full); border: var(--border-width) var(--border-style) var(--color-accent-deep); background: var(--color-accent-soft); color: var(--color-accent-text, var(--color-accent-deep)); font-family: var(--font-mono, var(--font-body)); font-size: var(--text-caption); letter-spacing: 0.04em; line-height: 1.4; white-space: nowrap; }
 .cls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1214,14 +1036,14 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .cls-art::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background: radial-gradient(circle at 30% 20%, color-mix(in oklch, var(--palette-brand) 18%, transparent), transparent 60%); }
 .cls-art-tile { display: grid; place-items: center; width: 44%; aspect-ratio: 1.35; border-radius: var(--radius-lg); background: color-mix(in oklch, var(--palette-paper) 7%, transparent); border: var(--border-width) solid color-mix(in oklch, var(--palette-paper) 18%, transparent); color: var(--palette-brand); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .cls-art-tile svg { display: block; width: 58%; height: auto; }
-/* project-card paints its media slot with --color-surface-media; the art keeps the dark band */
+
 .project-card[data-variant="media"] > .cls-art { background: var(--cls-art-ground); }
 .cls-cards { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: stretch; }
 .cls-pcard[hidden] { display: none; }
-/* text first, art pinned to the foot so the art bands line up across a row */
+
 .cls-pcard { display: flex; flex-direction: column; }
 .cls-pcard > [data-slot="media"] { flex: none; }
-/* the art band at the foot is shorter than the old 16:9 top band, matched to Megan's reference card (2026-10-05) */
+
 .project-card.cls-pcard > .cls-art { aspect-ratio: 43 / 20; }
 .project-card.cls-pcard > [data-slot="media"] { margin-top: auto; }
 .cls-pcard [data-slot="role"] { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
@@ -1231,9 +1053,11 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .cls-pcard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .ev-kiwi-tile{display:grid;place-items:center;color:#e3f1e7}.ev-kiwi-tile svg{width:40%;height:auto;fill:none!important;stroke:currentColor!important}.ev-kiwi-tile svg *{fill:none!important}
-.hz-events{margin:0 0 var(--s6);text-align:left}.hz-events .ev-title{color:var(--brand-green-deep);font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;text-align:center;margin:0 0 var(--s3)}.hz-events .ev-lede{text-align:center;margin:0 auto var(--s6)}.ev-pcard-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0}/* Megan, 2026-11-12: "update all those cards so that the image goes on top" */.hz-events .cls-pcard [data-slot=media]{order:-1;margin-top:0}/* Megan, 2026-11-12: the script line over each card title, in the brand green */.hz-events .ev-script{display:block;font-family:var(--script);font-weight:700;color:var(--brand-green-deep,#01634a);font-size:1.15em;line-height:1}/* Megan, 2026-11-12: four event cards sit two by two */@media (min-width:700px){.hz-events .cls-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=body]{flex:1;display:flex;flex-direction:column}.hz-events .cls-pcard .ev-pcard-actions{margin-top:auto;padding-top:var(--s3)}.hz-events .ev-hill{padding:0!important;background:#eaf3f4;overflow:hidden;align-self:stretch;aspect-ratio:2/1;height:auto!important;min-height:0!important}.hz-events .ev-hill .ev-hill-tile{display:block;width:100%;height:100%;max-width:none;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;aspect-ratio:auto}.hz-events .ev-hill .ev-hill-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}.ev-block>.hz-events{grid-column:1/-1}.hz-events h3{margin:0 0 var(--s4)}.hz-events .cls-pcard{--pcard-bg:var(--paper)}.hz-events .cls-pcard [data-slot=title]{font-family:var(--display)}/* Megan, 2026-12-02: "cards look kinda huge". At her 1280px view each card was 496 by 508, most of the screen. Three across from 1000px, title down to the --t-xl step */@media (min-width:1000px){.hz-events .cls-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=title]{font-size:var(--t-xl)}
+.hz-events{margin:0 0 var(--s6);text-align:left}.ev-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s5) var(--s4);background:#dff2e4;border:1px solid rgba(1,99,74,.25);border-radius:16px;text-decoration:none;color:var(--brand-green-deep,#01634a);text-align:center;transition:transform .15s,box-shadow .15s}.ev-cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(1,99,74,.18)}.ev-cta:focus-visible{outline:3px solid var(--brand-green-deep,#01634a);outline-offset:3px}.ev-cta-script{font-family:var(--script);font-weight:700;font-size:2.4rem;line-height:1}.ev-cta-art{width:min(62%,220px);height:auto;border-radius:24px}.ev-cta-note{display:flex;align-items:flex-end;gap:6px;font-family:var(--script);font-size:1.5rem;line-height:1.1}.ev-cta-arrow{width:44px;height:36px;flex:none;transform:translateY(-6px)}.hz-events .ev-title{color:var(--brand-green-deep);font-family:var(--script);font-weight:700;font-size:clamp(3rem,7vw,4.75rem);line-height:1;text-align:center;margin:0 0 var(--s3)}.hz-events .ev-lede{text-align:center;margin:0 auto var(--s6)}.ev-pcard-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0}.hz-events .cls-pcard [data-slot=media]{order:-1;margin-top:0}.hz-events .ev-script{display:block;font-family:var(--script);font-weight:700;color:var(--brand-green-deep,#01634a);font-size:1.15em;line-height:1}@media (min-width:700px){.hz-events .cls-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=body]{flex:1;display:flex;flex-direction:column}.hz-events .cls-pcard .ev-pcard-actions{margin-top:auto;padding-top:var(--s3)}.hz-events .ev-hill{padding:0!important;background:#eaf3f4;overflow:hidden;align-self:stretch;aspect-ratio:2/1;height:auto!important;min-height:0!important}.hz-events .ev-hill .ev-hill-tile{display:block;width:100%;height:100%;max-width:none;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;aspect-ratio:auto}.hz-events .ev-hill .ev-hill-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}.ev-block>.hz-events{grid-column:1/-1}.hz-events h3{margin:0 0 var(--s4)}.hz-events .cls-pcard{--pcard-bg:var(--paper)}.hz-events .cls-pcard [data-slot=title]{font-family:var(--display)}@media (min-width:1000px){.hz-events .cls-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.hz-events .cls-pcard [data-slot=title]{font-size:var(--t-xl)}.hz-events .ev-feature::before{display:none}
+.hz-events .cls-cards > .ev-subscribe{grid-column:1 / -1;border:1px solid #0c2a21;border-radius:18px;overflow:hidden}@media (min-width:760px){.hz-events .ev-feature{grid-column:1/-1;max-width:none!important;width:100%;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}.hz-events .ev-feature [data-slot=media]{grid-column:1;grid-row:1;aspect-ratio:2/1!important;height:auto!important;min-height:0!important;align-self:center}.hz-events .ev-feature [data-slot=body]{grid-column:2;grid-row:1;justify-content:center;padding:var(--s5) var(--s5)}.hz-events .ev-feature .ev-pcard-actions{margin-top:var(--s2)!important}.hz-events .ev-feature .ev-hill-tile img{object-position:center}}
 .slides-lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);overflow:hidden}
 .slides-lb::backdrop{background:var(--ink)}
+@media (max-width:640px){.slides-lb{width:calc(100vw - 24px);height:calc(100dvh - 48px);margin:auto;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}.slides-lb::backdrop{background:rgba(12,20,16,.6)}}
 .slides-lb[open]{display:flex;flex-direction:column}
 .slides-lb iframe{display:block;width:100%;flex:1;min-height:0;border:0}
 .slides-lb-bar{flex:none;display:flex;justify-content:flex-end;gap:var(--s2);align-items:center;padding:var(--s2) var(--s3)}
@@ -1242,20 +1066,20 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 .slides-lb-btn[hidden]{display:none}
 .slides-lb-logo{margin-right:auto;display:flex;align-items:center}.slides-lb-logo img{display:block;height:24px;width:auto}
 .slides-lb-btn:hover{opacity:1;background:color-mix(in oklch,var(--paper) 12%,transparent)}
-/* Megan, 2026-11-11: "The register button should be a primary button that stands out". The site default button fill. */
+
 .slides-lb-register{opacity:1;background:var(--btn-default-fill,var(--color-accent));border-color:var(--btn-default-fill,var(--color-accent));color:var(--btn-default-text,var(--color-text-inverse,#fff))}
 .slides-lb-register:hover{background:var(--btn-default-fill-hover-inverse,var(--cream));border-color:var(--btn-default-fill-hover-inverse,var(--cream));color:var(--ink)}
 .slides-lb-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media (max-width:600px){.slides-lb-bar{padding:var(--s2)}.slides-lb-btn{padding:0 var(--s3)}}</style>
-<div class="hz-events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard" data-component="project-card" data-variant="media" data-ends="2027-01-12T13:30:00-06:00" aria-labelledby="ev-ignite-ai-automation-workshop">
+<div class="hz-events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard ev-feature" data-component="project-card" data-variant="media" data-ends="2027-01-12T13:30:00-06:00" aria-labelledby="ev-ignite-ai-automation-workshop">
         <div data-slot="body">
-          <p data-slot="role" class="cls-role">Tue 12 Jan 2027 · Ignite Business Lounge, Sugar Land</p>
+          
           <h3 data-slot="title" id="ev-ignite-ai-automation-workshop"><span class="ev-script">AI Automation Workshop</span> Hand Off Repetitive Tasks</h3>
           <p data-slot="summary">Your AI agent can take it off your hands if you give it the right tools. Come and get help setting up AI automations tailored to your workflows.</p>
           <p class="ev-pcard-actions"><a class="btn" data-component="button" href="programs/ignite-ai-automation-workshop.html" data-slides="programs/ignite-ai-automation-workshop.html?embed" data-slides-title="AI Automation Workshop: Hand Off Repetitive Tasks" data-slides-id="ignite-ai-automation-workshop">About event</a></p>
         </div>
-        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-ignite.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
-      </div>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-ignite-banner-address.webp" alt="" width="1080" height="539" loading="lazy"></span></figure>
+      </div><div class="ev-subscribe"><div><h3>Get future events in your inbox.</h3><p>New talks, workshops and tools, as they are announced.</p></div><a class="btn" data-component="button" href="https://luma.com/houstonbloom" target="_blank" rel="noopener">Subscribe to the Newsletter</a></div>
 <div class="project-card cls-pcard ev-pcard" data-component="project-card" data-variant="media" id="sys-icp-workshop" data-kind="program" data-hz="community">
   <div data-slot="body">
     <p data-slot="role" class="cls-role"><span class="cls-hzchip">Coming soon</span></p>
@@ -1271,7 +1095,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
           <p data-slot="summary">From the individual's calendar to the community data commons and back again.</p>
           <p class="ev-pcard-actions"><a class="btn btn--outline" data-component="button" href="programs/event-data-sharing-slides.html" data-slides="programs/event-data-sharing-slides.html" data-slides-title="Event data sharing" data-slides-id="event-data-sharing">About event</a></p>
         </div>
-        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><!-- Megan, 2026-11-12: her Event data sharing graphic, the drawing cropped from it (Workflows/Event Capture/context/megan-graphics-2026-11-12/00_cover.png), filling the top of the card --><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-data-sharing.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-data-sharing.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
       </div><div class="project-card cls-pcard pitch-card ev-pcard" data-component="project-card" data-variant="media">
         <div data-slot="body">
           <p data-slot="role" class="cls-role"><span class="cls-hzchip">Coming soon</span></p>
@@ -1279,7 +1103,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
           <p data-slot="summary">Read files on your phone or computer with no internet using Kiwix. Then set up Syncthing so you and someone else can send files to each other.</p>
           <p class="ev-pcard-actions"><a class="btn btn--outline" data-component="button" href="programs/offline-file-sharing-slides.html" data-slides="programs/offline-file-sharing-slides.html" data-slides-title="Offline file sharing" data-slides-id="offline-file-sharing">About event</a></p>
         </div>
-        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile ev-kiwi-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9.6C13.5 8 11.3 7 9 7 5.5 7 3 9.6 3 13s2.6 5.5 6 5.5c3.6 0 6.1-2 7-4.9"/><circle cx="16.9" cy="10.9" r="2.3"/><path d="M19 12c1.3 1.2 2.1 3 2.4 5.2"/><path d="M8 18.5V21M11.5 18.3V21M6.8 21h2.4M10.3 21h2.4"/><path d="M17.1 10.4h.01"/></svg></span></figure>
+        <figure data-slot="media" class="cls-art ev-hill" data-style="bloom" aria-hidden="true"><span class="cls-art-tile ev-hill-tile"><img src="_assets/ev-cover-offline-sharing.svg" alt="" width="1080" height="540" loading="lazy"></span></figure>
       </div></div></div>
 <dialog class="slides-lb" aria-label="Slides">
   <div class="slides-lb-bar">
@@ -1360,14 +1184,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
   addEventListener('hashchange', fromHash);
 })();
 </script>
-<!--/hb-events-->
-      <div class="ev-subscribe">
-        <div>
-          <h3>Get future events in your inbox.</h3>
-          <p>New talks, workshops and tools, as they are announced.</p>
-        </div>
-        <a class="btn" data-component="button" href="https://houstonbloom.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to the Newsletter</a>
-      </div>
+
     </div>
   </div>
 </section>
@@ -1375,10 +1192,10 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
   <div class="shell">
 
 
-    <!-- Megan, 2026-12-02: "add title past events to the next section" -->
+    
     <h2 class="ev-title ev-past-title">Past events</h2>
     <div class="ev-block ev-block-past">
-      <!--hb-past-->
+      
       <style>.ev-past-card .cls-role .cls-hzchip{margin:0 var(--s2,8px) var(--s1,4px) 0}.hz-events--past{margin-top:var(--s6)}.hz-events--past+.ev-feature-last{margin-top:0}@media (min-width:1000px){.hz-events--past .cls-cards{display:flex!important;flex-wrap:wrap;justify-content:center}.hz-events--past .cls-pcard{flex:0 0 calc((100% - 2 * var(--ev-gap,24px)) / 3)}}.ev-eps .ev-talk{flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding-block:6px;line-height:1.2}.ev-eps .ev-talk .ev-talk-where{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--butter);font-weight:500}</style>
       <div class="hz-events hz-events--past" aria-label="Past events"><div class="cls-cards"><div class="project-card cls-pcard pitch-card ev-pcard ev-past-card" data-component="project-card" data-variant="media" aria-labelledby="ev-future-economies-hub-launch">
         <div data-slot="body">
@@ -1411,7 +1228,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
           </p>
         </div>
       </article>
-      <!--/hb-past-->
+      
     </div>
 
   </div>
@@ -1422,9 +1239,7 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
     <span class="eyebrow">A World view</span>
     <h2 class="world-title" id="world-title"><span class="wb-g">Gardens</span> <span class="wb-n">not</span> <span class="wb-p">Platforms</span></h2>
 
-    <!-- Gardens left, platforms right. The markup runs in the same order as the eye,
-         so a screen reader and the tab order read it the way it is drawn. No lede:
-         the two column heads and the four topics carry the comparison. -->
+    
     <table class="cmp rv">
       <caption class="sr-only">Gardens compared with platforms on data, infrastructure, rules and exit</caption>
       <thead>
@@ -1449,12 +1264,12 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 
     
 
-<!-- ─── 2 · gardens, not platforms ───────────────────────────────────────── -->
 
-<!-- ─── 4 · the turn ─────────────────────────────────────────────────────── -->
 
-<!-- ─── 3 · civilization phases ──────────────────────────────────────────── -->
-<!-- visual-assets: reviewed (era marks persisted in Cuts/_assets/svg/20261001_houston-bloom_era-*.svg) -->
+
+
+
+
 <section data-tone="inverse" class="panel panel-dark" id="s-phases" data-dot="Some perspective">
   <div class="tl-track">
     <div class="tl-stage">
@@ -1602,30 +1417,26 @@ html:has(.home-map .tpl--activity-map),html:has(.home-map .tpl--activity-map) bo
 
 
 
-<!-- ─── 4 · the strip · surfaces as the stage above it unpins ────────────────────────────────────────────────────── -->
-
-<!-- ─── 6 · horizon 1 ───────────────────────────── -->
-<!-- ─── 6 · the three horizons ───────────────────────────────────────────── -->
 
 
-<!-- ─── 7 · close ────────────────────────────────────────────────────────── -->
+
+
+
+
+
 <section class="home-map-sec" id="s-map" data-dot="The map" aria-label="The Community Legibility Spec over time">
   <div class="cls-mapframe home-map" id="home-map"></div>
 </section>
 
 
-<!-- ─── 8 · events ───────────────────────────────────────────────────────── -->
+
 
 </main>
 
-<!-- ─── side panel ───────────────────────────────────────────────────────────
-     Cuts Side Panel v1.0, from Cuts/_components/side-panel.html. Unmodified
-     contract: [data-panel-open="id"] opens, [data-panel-close] and the scrim
-     close, Escape closes. Retheming is done by mapping this page's tokens onto
-     the component's var() chain in the CSS, not by editing the component. -->
 
 
-<!-- ─── footer ───────────────────────────────────────────────────────────── -->
+
+
 
 <footer data-tone="inverse" class="foot" id="s-foot" data-dot="Find us">
   <div class="shell">

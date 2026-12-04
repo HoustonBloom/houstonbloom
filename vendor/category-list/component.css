@@ -1,28 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   category-list · v1.0.0 · component
 
-   The rail of an activity-map: one row per category, its colour and shape,
-   its name, and a live count of what is in the set at the current position.
-   A row is a toggle: pressing it brings that category forward on the map and
-   rides in the URL as cat=. templates/activity-map.md: "Counts are live."
 
-   Markup (rendered by the activity-map runtime)
-     <ul class="category-list" data-component="category-list">
-       <li><button data-slot="row" data-cat="1" aria-pressed="false">
-         <svg data-slot="swatch">..</svg><span data-slot="label">Missions</span>
-         <span data-slot="count">3</span></button></li>
-     </ul>
-
-   Token surface: the swatch reads --map-cat-1..4 so it can never disagree
-   with the graph; rows read layer 2. Rows are 44px tall at every width.
-   Below 880px the list is a single scrolling row of chips.
-   ============================================================================ */
 
 .category-list {
   --clist-cat-1: var(--map-cat-1, var(--color-accent));
@@ -61,7 +39,7 @@
 .category-list [data-slot="row"][data-cat="2"] [data-slot="swatch"] { color: var(--clist-cat-2); }
 .category-list [data-slot="row"][data-cat="3"] [data-slot="swatch"] { color: var(--clist-cat-3); }
 .category-list [data-slot="row"][data-cat="4"] [data-slot="swatch"] { color: var(--clist-cat-4); }
-/* the node-graph's shapes: circle, square, triangle, star; stroke rounds the polygons */
+
 .category-list [data-slot="swatch"] * { fill: currentColor; stroke: currentColor; }
 .category-list [data-slot="count"] {
   min-width: 2.5ch;

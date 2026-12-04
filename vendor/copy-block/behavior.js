@@ -1,23 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/copy-block/behavior.js
-   version  0.0.0
-   refresh  node sync.mjs copy-block "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   copy-block · behaviour · v1.0.0
 
-   One document listener for every [data-copy] button on the page, including
-   ones rendered after load. A click copies the textContent of the element whose
-   id the button names, then shows the copied label for 1.4s. Labels come from
-   data-copy-label and data-copied-label, else "Copy" and "Copied".
 
-   Plain script, not a module, so a page that opens from disk can inline it.
-   Loading it twice is harmless. Where the clipboard is refused (some file://
-   pages), the button selects the text instead, so a keyboard copy still works.
-   ============================================================================ */
 (function () {
   if (window.__dsCopyBlock) return;
   window.__dsCopyBlock = true;

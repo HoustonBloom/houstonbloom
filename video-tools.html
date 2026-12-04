@@ -7,7 +7,7 @@
 <title>Video Editing Tools for Communities &#183; Bloom Studio</title>
 <meta name="description" content="Put a recording in your inbox folder and type /process to your AI. It writes one page showing who spoke, when, and which lines are worth cutting. From there, ask it for stills, clips or a posting plan.">
 <style id="faces-ember">
-/* Fonts inlined as base64. No network. */
+
 
 @font-face {
   font-family: 'Fraunces';
@@ -96,29 +96,22 @@
 
 </style>
 <style id="tokens">
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  0.6.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 
 
 [data-style="editorial"] {
   color-scheme: light;
-  /* category colours for maps and charts (terracotta, then a muted green, blue and ochre); 3:1 or better on --color-bg, measured 2026-09-29 */
+  
   --palette-cat-1:       #8C4A2C;
   --palette-cat-2:       #3D7A55;
   --palette-cat-3:       #2F5F8A;
   --palette-cat-4:       #8A6A1F;
   --palette-paper:        #FAF8F3;
-  /* GROUND SEPARATION 2026-09-30. The page ground sits below the card. Before this, bg and surface were both
-     --palette-paper, so every card matched the page and only a hairline held it up. */
+  
   --palette-ground:       #F1ECE0;
   --palette-card:         #FFFEFB;
-  /* The dark band behind the field atmosphere is dark in BOTH modes, so its ink is light in both. Until
-     2026-09-30 only the ground was set and the ink fell back to --color-text-inverse, which is dark in dark
-     mode: dark text on a near-black band. */
+  
   --palette-band:         #0B0D10;
   --palette-band-ink:     #F4EFE6;
   --palette-peach:        #F5E2D5;
@@ -131,19 +124,12 @@
   --palette-accent:       #8C4A2C;
   --palette-accent-deep:  #6E3A22;
   --palette-accent-soft:  #F5E9DF;
-  /* GATE CORRECTION 2026-09-21. DESIGN.md Part 2.2 proposed #FB7185 for the
-     focus ring. Measured against --color-bg it is 2.54:1 and the CONTRACT
-     requires 3:1, so the proposal is corrected to the nearest rose that
-     clears: #F43F5E at 3.46:1. The source site shipped no focus token, so
-     nothing live changed colour. */
+  
   --palette-rose:         #F43F5E;
-  --palette-shadow:       #1A1A1A;   /* shadows mix from this, never from ink, which flips */
+  --palette-shadow:       #1A1A1A;   
 }
 
-/* ---- TOKEN SET 2 · primitives, dark ----------------------------------------
-   The same names as set 1. The page writes data-theme on <html> before first
-   paint. Measured on --color-bg #17150F: text 15.94:1, muted 11.37, faint
-   6.98, accent 6.52, accent-deep 8.96, focus 6.78; paper on accent 6.52. */
+
 [data-style="editorial"][data-theme="dark"] {
   color-scheme: dark;
   --palette-cat-1:       #D08A64;
@@ -152,7 +138,7 @@
   --palette-cat-4:       #E3C27A;
   --palette-paper:        #17150F;
   --palette-ground:       #17150F;
-  --palette-card:         #221F18;   /* lifts off the ground, as elevation does in the dark */
+  --palette-card:         #221F18;   
   --palette-band:         #0B0D10;
   --palette-band-ink:     #F4EFE6;
   --palette-peach:        #241E18;
@@ -163,15 +149,15 @@
   --palette-line:         #2F2A23;
   --palette-line-deep:    #4A4238;
   --palette-accent:       #D08A64;
-  --palette-accent-deep:  #E6A886;   /* the higher-contrast step, so lighter here */
+  --palette-accent-deep:  #E6A886;   
   --palette-accent-soft:  #2B2019;
   --palette-rose:         #FB7185;
   --palette-shadow:       #000000;
 }
 
-/* ---- TOKEN SET 3 · semantic, written once for both modes ------------------ */
+
 [data-style="editorial"] {
-  /* ---- layer 2 · surface and text -------------------------------------- */
+  
   --color-bg:            var(--palette-ground);
   --color-surface:       var(--palette-card);
   --color-surface-alt:   var(--palette-peach);
@@ -187,39 +173,33 @@
   --color-border-strong: var(--palette-line-deep);
   --color-focus:         var(--palette-rose);
 
-  /* ---- layer 2 · type --------------------------------------------------- */
+  
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body:    "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
   --font-hand:    "Caveat", "Bradley Hand", cursive;
   --display-axes: "opsz" 144, "SOFT" 0, "WONK" 0;
 
-  /* TYPE SCALE, regenerated 2026-09-21 per styles/CONTRACT.md.
-     base 16px at 375 and 17px at 1440 · ratio 1.18 small, 1.26 large
-     anchors 375px and 1440px · every fluid step is a linear interpolation
-     between them, so the ladder cannot cross at any width.
-     The values DESIGN.md 2.2 recorded were not a scale: their step ratios ran
-     1.70, 1.14, 1.47, 1.25, 1.34, and --text-body-lg collapsed into
-     --text-body at 375px. Display topped out at 92px; it now tops out at 68. */
-  --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);  /* 43.2 to 68.0 */
-  --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);  /* 36.6 to 54.0 */
-  --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);  /* 31.0 to 42.8 */
-  --text-heading-md: clamp(1.643rem, 1.473rem + 0.7247vw, 2.125rem);  /* 26.3 to 34.0 */
-  --text-card:       clamp(1.392rem, 1.289rem + 0.4423vw, 1.687rem);  /* 22.3 to 27.0 */
-  --text-body-lg:    clamp(1.18rem,  1.124rem + 0.2385vw, 1.339rem);  /* 18.9 to 21.4 */
-  --text-body:       16px;   /* fixed: base */
-  --text-body-sm:    14px;   /* fixed */
-  --text-caption:    12px;   /* fixed */
-  --text-eyebrow:    11px;   /* fixed */
+  
+  --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);  
+  --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);  
+  --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);  
+  --text-heading-md: clamp(1.643rem, 1.473rem + 0.7247vw, 2.125rem);  
+  --text-card:       clamp(1.392rem, 1.289rem + 0.4423vw, 1.687rem);  
+  --text-body-lg:    clamp(1.18rem,  1.124rem + 0.2385vw, 1.339rem);  
+  --text-body:       16px;   
+  --text-body-sm:    14px;   
+  --text-caption:    12px;   
+  --text-eyebrow:    11px;   
 
   --leading-display:  1.05;
   --leading-body:     1.6;
   --tracking-display: -0.02em;
   --tracking-body:    0em;
   --tracking-eyebrow: 0.18em;
-  --eyebrow-case: uppercase;   /* the source site sets eyebrows uppercase */
+  --eyebrow-case: uppercase;   
 
-  /* ---- layer 2 · shape --------------------------------------------------- */
+  
   --radius-sm:    3px;
   --radius-md:    6px;
   --radius-lg:    10px;
@@ -228,39 +208,36 @@
   --border-width: 1px;
   --border-style: solid;
 
-  /* ---- layer 2 · depth --------------------------------------------------- */
+  
   --shadow-rest:  none;
   --shadow-raise: 0 10px 22px color-mix(in oklch, var(--palette-shadow) 12%, transparent);
   --shadow-high:  0 18px 36px color-mix(in oklch, var(--palette-shadow) 18%, transparent);
   --shadow-modal: 0 32px 64px color-mix(in oklch, var(--palette-shadow) 50%, transparent);
 
-  /* ---- layer 2 · rhythm -------------------------------------------------- */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
   --max:     1240px;
   --reading: 720px;
   --gutter:  24px;
 
-  /* ---- layer 2 · motion --------------------------------------------------- */
+  
   --dur-fast: 150ms;
   --dur-base: 220ms;
   --dur-slow: 320ms;
   --ease:     ease;
   --lift:     -3px;
 
-  /* ---- layer 2 · atmosphere ------------------------------------------------ */
+  
   --atmosphere:     field-v2;
   --field-bg:       var(--palette-band);
   --field-particle: var(--palette-rose);
   --field-ink:      var(--palette-band-ink);
 
-  /* ---- layer 3 · component bends ------------------------------------------- */
-  /* editorial bends nothing. Every component token falls back to its layer 2
-     default, which is what makes it the reference style. */
+  
+  
 
-  /* ---- layer 3 · component bends: category colours --------------------------
-     node-graph, time-scrubber and category-list read these; one ramp, so the
-     rail, the graph and the timeline can never disagree. */
+  
   --map-cat-1: var(--palette-cat-1);
   --map-cat-2: var(--palette-cat-2);
   --map-cat-3: var(--palette-cat-3);
@@ -268,30 +245,16 @@
 }
 
 [data-style="civic"] {
-  /* ---- layer 1 · palette primitives ------------------------------------ */
+  
   --palette-paper: #F2E8D4;
   --palette-cream: #FBF6EA;
   --palette-sage:  #A7B0A0;
   --palette-clay:  #C57B57;
-  --palette-clay-fill: #A65D39;   /* the clay that carries a cream label at 4.6:1. --palette-clay stays the vivid brand value */
+  --palette-clay-fill: #A65D39;   
   --palette-brass: #B08D4F;
   --palette-ink:   #23291F;
   --palette-line:  #D8C9AC;
-  /* GATE CORRECTION 2026-09-21, two steps.
-     The artifact's stone is #7A7166, which measures 3.94:1 against --color-bg,
-     below the AA 4.5:1 the CONTRACT requires of --color-text-muted. The toggle
-     frame is still shipping that failing value.
-     Darkening it alone was not enough. Option A carries one muted grey, and the
-     CONTRACT asks for three text levels (text, muted, faint) legible over three
-     surface levels (cream, paper, wheat). Read on the darkest of those, faint
-     came in at 4.20:1. Lightening the wheat instead would have fixed the text
-     and destroyed the panel, dropping it to 1.04:1 against bg.
-     So the ramp is rebuilt with two stops rather than one, keeping the hue and
-     the ladder order (muted more prominent than faint):
-       stone      #5F5649  muted, 5.93:1 on bg
-       stone-soft #665D51  faint, 5.31:1 on bg and 4.75:1 on wheat
-     This is the largest departure from the artifact in this file and the reason
-     is recorded here rather than buried. */
+  
   --palette-stone:      #5F5649;
   --palette-stone-soft: #665D51;
   --palette-clay-deep: #8A4A2B;
@@ -299,7 +262,7 @@
   --palette-wheat:     #E8DCC0;
   --palette-wheat-deep:#DCCDA9;
 
-  /* ---- layer 2 · surface and text -------------------------------------- */
+  
   --color-bg:            var(--palette-paper);
   --color-surface:       var(--palette-cream);
   --color-surface-alt:   var(--palette-wheat);
@@ -309,7 +272,7 @@
   --color-text-faint:    var(--palette-stone-soft);
   --color-text-inverse:  var(--palette-cream);
   --color-accent:        var(--palette-clay-fill);
-  --color-brand:         var(--palette-clay);   /* the vivid identity value, unchanged by the 2026-09-29 accent fix */
+  --color-brand:         var(--palette-clay);   
   --field-particle:      var(--palette-clay);
   --color-accent-deep:   var(--palette-clay-deep);
   --color-accent-soft:   var(--palette-clay-soft);
@@ -317,39 +280,33 @@
   --color-border-strong: var(--palette-sage);
   --color-focus:         var(--palette-clay-deep);
 
-  /* ---- layer 2 · type --------------------------------------------------- */
+  
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body:    "Manrope", system-ui, sans-serif;
   --font-eyebrow: "Manrope", system-ui, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
-  /* TYPE SCALE, regenerated 2026-09-21 per styles/CONTRACT.md.
-     base 17px at both anchors * ratio 1.16 small, 1.24 large
-     anchors 375px and 1440px * every fluid step is a linear interpolation
-     between them, so the ladder cannot cross at any width.
-     The toggle frame's values were not a scale: step ratios ran 1.52, 1.53,
-     1.25, 1.18, 1.07, and --text-card (20.8px) overtook --text-heading-md
-     (20px) at 375px, inverting the ladder. */
-  --text-display:    clamp(2.589rem, 2.14rem  + 1.914vw,  3.862rem);  /* 41.4 to 61.8 */
-  --text-heading-xl: clamp(2.232rem, 1.921rem + 1.327vw,  3.115rem);  /* 35.7 to 49.8 */
-  --text-heading-lg: clamp(1.924rem, 1.717rem + 0.8836vw, 2.512rem);  /* 30.8 to 40.2 */
-  --text-heading-md: clamp(1.658rem, 1.529rem + 0.5519vw, 2.026rem);  /* 26.5 to 32.4 */
-  --text-card:       clamp(1.43rem,  1.358rem + 0.3065vw, 1.634rem);  /* 22.9 to 26.1 */
-  --text-body-lg:    clamp(1.232rem, 1.203rem + 0.1277vw, 1.317rem);  /* 19.7 to 21.1 */
-  --text-body:       17px;   /* fixed: base */
-  --text-body-sm:    15px;   /* fixed */
-  --text-caption:    13px;   /* fixed */
-  --text-eyebrow:    12px;   /* fixed */
+  
+  --text-display:    clamp(2.589rem, 2.14rem  + 1.914vw,  3.862rem);  
+  --text-heading-xl: clamp(2.232rem, 1.921rem + 1.327vw,  3.115rem);  
+  --text-heading-lg: clamp(1.924rem, 1.717rem + 0.8836vw, 2.512rem);  
+  --text-heading-md: clamp(1.658rem, 1.529rem + 0.5519vw, 2.026rem);  
+  --text-card:       clamp(1.43rem,  1.358rem + 0.3065vw, 1.634rem);  
+  --text-body-lg:    clamp(1.232rem, 1.203rem + 0.1277vw, 1.317rem);  
+  --text-body:       17px;   
+  --text-body-sm:    15px;   
+  --text-caption:    13px;   
+  --text-eyebrow:    12px;   
 
   --leading-display:  1.06;
   --leading-body:     1.6;
   --tracking-display: 0em;
   --tracking-body:    0em;
-  --tracking-eyebrow: 0.12em;   /* 0.6.0: was 0.28em, set for Aldrich */
+  --tracking-eyebrow: 0.12em;   
 
-  --eyebrow-case: uppercase;   /* Option A sets eyebrows uppercase */
+  --eyebrow-case: uppercase;   
 
-  /* ---- layer 2 · shape --------------------------------------------------- */
+  
   --radius-sm:    4px;
   --radius-md:    8px;
   --radius-lg:    16px;
@@ -358,37 +315,35 @@
   --border-width: 1px;
   --border-style: solid;
 
-  /* ---- layer 2 · depth --------------------------------------------------- */
+  
   --shadow-rest:  none;
   --shadow-raise: 0 8px 20px color-mix(in oklch, var(--palette-ink) 10%, transparent);
   --shadow-high:  0 16px 34px color-mix(in oklch, var(--palette-ink) 16%, transparent);
   --shadow-modal: 0 30px 60px color-mix(in oklch, var(--palette-ink) 44%, transparent);
 
-  /* ---- layer 2 · rhythm -------------------------------------------------- */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
   --max:     1160px;
   --reading: 720px;
   --gutter:  clamp(1rem, 3.5vw, 4rem);
 
-  /* ---- layer 2 · motion --------------------------------------------------- */
+  
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 300ms;
   --ease:     ease;
   --lift:     0px;
 
-  /* ---- layer 2 · atmosphere ------------------------------------------------ */
+  
   --atmosphere: warm-radial;
   --atmosphere-layer:
     radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--palette-brass) 8%, transparent), transparent 60%),
     radial-gradient(100% 70% at 0% 100%, color-mix(in oklab, var(--palette-ink) 4%, transparent), transparent 55%);
 
-  /* ---- layer 3 · component bends ------------------------------------------- */
-  /* The artifact bent these with body[data-option="a"] selector overrides.
-     DESIGN.md Part 2.1 names that as its one flaw, so they move into tokens. */
-  --heading-weight:  700;            /* 0.6.0: Bricolage Grotesque at 700, as chosen;
-                                        400 was set for Gulax's one weight */
+  
+  
+  --heading-weight:  700;            
   --nav-bg:          color-mix(in oklab, var(--color-bg) 91%, transparent);
   --nav-blur:        8px;
   --nav-border:      var(--border-width) var(--border-style) var(--color-border);
@@ -408,7 +363,7 @@
 
 [data-style="grid"] {
   color-scheme: light;
-  /* category colours for maps and charts (navy and orange from the palette, green and teal from the hub hues); 3:1 or better on --color-bg, measured 2026-09-29 */
+  
   --palette-cat-1:       #2B3A8C;
   --palette-cat-2:       #3E8A50;
   --palette-cat-3:       #1F7F7A;
@@ -417,7 +372,7 @@
   --palette-surface: #FEFEFB;
   --palette-navy:    #2B3A8C;
   --palette-orange:  #E8743B;
-  --palette-orange-fill: #C55117;   /* the orange that carries a near-white label at 4.6:1. --palette-orange stays the vivid brand value */
+  --palette-orange-fill: #C55117;   
   --palette-ink:     #26262E;
   --palette-slate:   #5A5A66;
   --palette-slate-faint: #63636F;
@@ -426,11 +381,10 @@
   --palette-orange-soft: #FBE4D8;
   --palette-shell:       #EDE6D6;
   --palette-shell-deep:  #E0D7C2;
-  --palette-band:        #26262E;   /* the dark section; the ink it borrowed until 2026-09-29 */
+  --palette-band:        #26262E;   
   --palette-band-ink:    #FEFEFB;
 
-  /* the hub hues, carried because the artifact defines them and a later
-     component may need a categorical ramp */
+  
   --palette-hub-green:  #5BA86B;
   --palette-hub-teal:   #3FA6A0;
   --palette-hub-purple: #8A6FB0;
@@ -438,9 +392,7 @@
   --palette-hub-red:    #D9534F;
 }
 
-/* ---- TOKEN SET 2 · primitives, dark ----------------------------------------
-   The same names as set 1. Measured on --color-bg #13151F: text 15.14:1,
-   heading 7.42, muted 10.52, faint 6.88, accent 6.06, accent-deep 9.11. */
+
 [data-style="grid"][data-theme="dark"] {
   color-scheme: dark;
   --palette-cat-1:       #93A1EE;
@@ -449,24 +401,24 @@
   --palette-cat-4:       #F2C14E;
   --palette-cream:       #13151F;
   --palette-surface:     #1B1E2B;
-  --palette-navy:        #93A1EE;   /* periwinkle: headings, offsets and dots read on dark */
+  --palette-navy:        #93A1EE;   
   --palette-ink:         #EEEAE0;
   --palette-slate:       #C4C4CF;
   --palette-slate-faint: #9E9EAD;
   --palette-border:      #2F3448;
-  --palette-orange-deep: #F5A574;   /* the higher-contrast step, so lighter here */
-  --palette-orange-fill: #E8743B;   /* dark keeps the vivid orange: its label is the dark surface */
+  --palette-orange-deep: #F5A574;   
+  --palette-orange-fill: #E8743B;   
   --palette-orange-soft: #3A2418;
   --palette-shell:       #222637;
   --palette-shell-deep:  #2A2F45;
-  --palette-band:        #0C0E15;   /* stays darker than the page, so the band still reads as a band */
+  --palette-band:        #0C0E15;   
   --palette-band-ink:    #EEEAE0;
 }
 
-/* ---- TOKEN SET 3 · semantic, written once for both modes ------------------ */
+
 [data-style="grid"] {
 
-  /* ---- layer 2 · surface and text -------------------------------------- */
+  
   --color-bg:            var(--palette-cream);
   --color-surface:       var(--palette-surface);
   --color-surface-alt:   var(--palette-shell);
@@ -477,62 +429,47 @@
   --color-text-faint:    var(--palette-slate-faint);
   --color-text-inverse:  var(--palette-surface);
   --color-accent:        var(--palette-orange-fill);
-  --color-brand:         var(--palette-orange);   /* the vivid identity value, unchanged by the 2026-09-29 accent fix */
+  --color-brand:         var(--palette-orange);   
   --color-accent-deep:   var(--palette-orange-deep);
   --color-accent-soft:   var(--palette-orange-soft);
   --color-border:        var(--palette-border);
   --color-border-strong: var(--palette-navy);
   --color-focus:         var(--palette-orange-deep);
 
-  /* the dark band hosts paint behind featured work. Declared 2026-09-29: without
-     it a host fell back to --color-text, which turns cream in dark mode. */
+  
   --field-bg:       var(--palette-band);
   --field-ink:      var(--palette-band-ink);
   --field-particle: var(--palette-orange);
 
-  /* ---- layer 2 · type --------------------------------------------------- */
-  /* Option B's own type set, from applyPresetFonts() in the source frame.
-     The first extraction read the :root block and took the fonts declared
-     there, which are Option A's. The source applies each option's faces from
-     a JS preset at runtime, so the CSS alone shows one type system where the
-     artifact has two. Corrected 2026-09-21 after a review asked why grid was
-     using civic's typeface. */
+  
+  
   --font-display: "Outfit", system-ui, sans-serif;
   --font-body:    "DM Sans", system-ui, sans-serif;
   --font-eyebrow: "Familjen Grotesk", system-ui, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
-  /* TYPE SCALE, regenerated 2026-09-21 per styles/CONTRACT.md.
-     base 17px at both anchors * ratio 1.16 small, 1.24 large
-     anchors 375px and 1440px * every fluid step is a linear interpolation
-     between them, so the ladder cannot cross at any width.
-     The toggle frame's values were not a scale: step ratios ran 1.52, 1.53,
-     1.25, 1.18, 1.07, and --text-card (20.8px) overtook --text-heading-md
-     (20px) at 375px, inverting the ladder. */
-  --text-display:    clamp(2.589rem, 2.14rem  + 1.914vw,  3.862rem);  /* 41.4 to 61.8 */
-  --text-heading-xl: clamp(2.232rem, 1.921rem + 1.327vw,  3.115rem);  /* 35.7 to 49.8 */
-  --text-heading-lg: clamp(1.924rem, 1.717rem + 0.8836vw, 2.512rem);  /* 30.8 to 40.2 */
-  --text-heading-md: clamp(1.658rem, 1.529rem + 0.5519vw, 2.026rem);  /* 26.5 to 32.4 */
-  --text-card:       clamp(1.43rem,  1.358rem + 0.3065vw, 1.634rem);  /* 22.9 to 26.1 */
-  --text-body-lg:    clamp(1.232rem, 1.203rem + 0.1277vw, 1.317rem);  /* 19.7 to 21.1 */
-  --text-body:       17px;   /* fixed: base */
-  --text-body-sm:    15px;   /* fixed */
-  --text-caption:    13px;   /* fixed */
-  --text-eyebrow:    12px;   /* fixed */
+  
+  --text-display:    clamp(2.589rem, 2.14rem  + 1.914vw,  3.862rem);  
+  --text-heading-xl: clamp(2.232rem, 1.921rem + 1.327vw,  3.115rem);  
+  --text-heading-lg: clamp(1.924rem, 1.717rem + 0.8836vw, 2.512rem);  
+  --text-heading-md: clamp(1.658rem, 1.529rem + 0.5519vw, 2.026rem);  
+  --text-card:       clamp(1.43rem,  1.358rem + 0.3065vw, 1.634rem);  
+  --text-body-lg:    clamp(1.232rem, 1.203rem + 0.1277vw, 1.317rem);  
+  --text-body:       17px;   
+  --text-body-sm:    15px;   
+  --text-caption:    13px;   
+  --text-eyebrow:    12px;   
 
   --leading-display:  1.06;
   --leading-body:     1.6;
   --tracking-display: 0em;
   --tracking-body:    0em;
-  --tracking-eyebrow: 0.02em;   /* Option B, against civic's 0.28em */
+  --tracking-eyebrow: 0.02em;   
 
-  /* --eyebrow-case is not in styles/CONTRACT.md layer 2 and carries a real
-     difference: civic sets eyebrows uppercase, grid leaves them as written.
-     Flattening it was half of why the two styles looked alike. Reported in
-     FEEDBACK.md rather than hidden. */
+  
   --eyebrow-case: none;
 
-  /* ---- layer 2 · shape --------------------------------------------------- */
+  
   --radius-sm:    4px;
   --radius-md:    8px;
   --radius-lg:    16px;
@@ -541,44 +478,42 @@
   --border-width: 2px;
   --border-style: solid;
 
-  /* ---- layer 2 · depth, hard offset rather than ambient ------------------- */
+  
   --shadow-rest:  2px 2px 0 var(--palette-navy);
   --shadow-raise: 4px 4px 0 var(--palette-navy);
   --shadow-high:  6px 6px 0 var(--palette-navy);
   --shadow-modal: 10px 10px 0 var(--palette-navy);
 
-  /* ---- layer 2 · rhythm -------------------------------------------------- */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
   --max:     1160px;
   --reading: 720px;
   --gutter:  clamp(1rem, 3.5vw, 4rem);
 
-  /* ---- layer 2 · motion --------------------------------------------------- */
+  
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 300ms;
   --ease:     ease;
   --lift:     0px;
 
-  /* ---- layer 2 · atmosphere ------------------------------------------------ */
+  
   --atmosphere: dot-grid;
   --atmosphere-layer:
     radial-gradient(color-mix(in oklab, var(--palette-navy) 16%, transparent) 1.2px, transparent 1.3px);
   --atmosphere-size: 26px 26px;
   --atmosphere-position: -13px -13px;
 
-  /* ---- layer 3 · component bends ------------------------------------------- */
-  /* The artifact bent these with body[data-option="b"] selector overrides,
-     including the mono nav. DESIGN.md Part 2.1 names that as its one flaw, so
-     each one moves into a token here. */
+  
+  
   --heading-weight:  700;
   --nav-bg:          var(--color-surface);
   --nav-blur:        0px;
   --nav-border:      var(--border-width) var(--border-style) var(--color-heading);
   --nav-radius:      var(--radius-full);
   --nav-shadow:      var(--shadow-high);
-  --nav-link-font:   var(--font-mono);   /* the mono nav, as a token */
+  --nav-link-font:   var(--font-mono);   
   --card-radius:     var(--radius-md);
   --card-shadow:     var(--shadow-rest);
   --card-border:     var(--border-width) var(--border-style) var(--color-heading);
@@ -589,9 +524,7 @@
   --badge-font:      var(--font-mono);
   --badge-border:    var(--border-width) var(--border-style) var(--color-heading);
 
-  /* ---- layer 3 · component bends: category colours --------------------------
-     node-graph, time-scrubber and category-list read these; one ramp, so the
-     rail, the graph and the timeline can never disagree. */
+  
   --map-cat-1: var(--palette-cat-1);
   --map-cat-2: var(--palette-cat-2);
   --map-cat-3: var(--palette-cat-3);
@@ -600,12 +533,12 @@
 
 [data-style="ember"] {
   color-scheme: light;
-  /* category colours for maps and charts (the brand orange first, then green, blue and gold); 3:1 or better on --color-bg, measured 2026-09-29 */
+  
   --palette-cat-1:       #CA2901;
   --palette-cat-2:       #2F7D5B;
   --palette-cat-3:       #2C62B8;
   --palette-cat-4:       #8A5A00;
-  --palette-brand:        #FE6A45;   /* the mark. Fills and graphics, never text here */
+  --palette-brand:        #FE6A45;   
   --palette-paper:        #F2EAE2;
   --palette-card:         #FFFDFB;
   --palette-blush:        #FCEAE2;
@@ -614,18 +547,16 @@
   --palette-ink-soft:     #4B3F39;
   --palette-ink-faint:    #6B5D55;
   --palette-on-accent:    #FFFFFF;
-  --palette-ember:        #CA2901;   /* solved: 4.6:1 minimum on paper, card, blush, wash */
+  --palette-ember:        #CA2901;   
   --palette-ember-deep:   #A32000;
   --palette-wash:         #FFE6DD;
   --palette-line:         #EEE2D9;
   --palette-line-deep:    #D7C3B6;
-  --palette-band:         #141211;   /* near-neutral: a brown band under orange read as dusty */
+  --palette-band:         #141211;   
   --palette-band-ink:     #FBF1EC;
 }
 
-/* ---- TOKEN SET 2 · primitives, dark --------------------------------------
-   The same names as set 1, dark values. The page writes data-theme on <html>
-   before first paint: the visitor's stored choice, else their system setting. */
+
 [data-style="ember"][data-theme="dark"] {
   color-scheme: dark;
   --palette-cat-1:       #FE6A45;
@@ -649,12 +580,9 @@
   --palette-band-ink:     #F7EFEA;
 }
 
-/* ---- TOKEN SET 3 · semantic, one set for both themes ----------------------
-   Components read only these. Each points at a primitive by name, so the
-   same line resolves to the light value or the dark value depending on which
-   primitive set is active. Nothing below this line changes between themes. */
+
 [data-style="ember"] {
-  /* surface and text */
+  
   --color-bg:            var(--palette-paper);
   --color-surface:       var(--palette-card);
   --color-surface-alt:   var(--palette-blush);
@@ -665,21 +593,20 @@
   --color-text-inverse:  var(--palette-on-accent);
   --color-accent:        var(--palette-ember);
   --color-accent-deep:   var(--palette-ember-deep);
-  --color-accent-text:   var(--palette-ember);   /* accent text and the outline around it */
-  --color-brand:         var(--palette-brand);   /* the logo; equals the text orange in dark mode */
+  --color-accent-text:   var(--palette-ember);   
+  --color-brand:         var(--palette-brand);   
   --color-accent-soft:   var(--palette-wash);
   --color-border:        var(--palette-line);
   --color-border-strong: var(--palette-line-deep);
   --color-focus:         var(--palette-ember);
 
-  /* type */
+  
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body:    "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
   --display-axes: "opsz" 144, "SOFT" 0, "WONK" 0;
 
-  /* Same ladder as editorial (375px and 1440px anchors, 1.18 and 1.26), so
-     the type-scale gate holds by construction. Copied, not inherited. */
+  
   --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);
   --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);
   --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);
@@ -698,7 +625,7 @@
   --tracking-eyebrow: 0.14em;
   --eyebrow-case: uppercase;
 
-  /* shape */
+  
   --radius-sm:    4px;
   --radius-md:    8px;
   --radius-lg:    12px;
@@ -707,37 +634,33 @@
   --border-width: 1px;
   --border-style: solid;
 
-  /* depth. Shadows mix from the band colour, which stays dark in both modes,
-     so depth still reads on the dark paper. */
+  
   --shadow-rest:  none;
   --shadow-raise: 0 10px 22px color-mix(in oklch, var(--palette-band) 14%, transparent);
   --shadow-high:  0 18px 40px color-mix(in oklch, var(--palette-band) 22%, transparent);
   --shadow-modal: 0 32px 64px color-mix(in oklch, var(--palette-band) 55%, transparent);
 
-  /* rhythm */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
   --max:     1240px;
   --reading: 720px;
   --gutter:  24px;
 
-  /* motion */
+  
   --dur-fast: 150ms;
   --dur-base: 220ms;
   --dur-slow: 320ms;
   --ease:     cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift:     -4px;
 
-  /* atmosphere. The band is the dark section; it stays dark in both modes and
-     its particles are the brand orange, which clears 6.4:1 on it. */
+  
   --atmosphere:     field-v2;
   --field-bg:       var(--palette-band);
   --field-particle: var(--palette-brand);
   --field-ink:      var(--palette-band-ink);
 
-  /* ---- layer 3 · component bends: category colours --------------------------
-     node-graph, time-scrubber and category-list read these; one ramp, so the
-     rail, the graph and the timeline can never disagree. */
+  
   --map-cat-1: var(--palette-cat-1);
   --map-cat-2: var(--palette-cat-2);
   --map-cat-3: var(--palette-cat-3);
@@ -746,14 +669,14 @@
 
 [data-style="galaxy"] {
   color-scheme: light;
-  /* category colours for maps and charts (the source site's category hues: violet, sage, sky, butter); 3:1 or better on --color-bg, measured 2026-09-29 */
+  
   --palette-cat-1:       #6C5CE7;
   --palette-cat-2:       #3E8A56;
   --palette-cat-3:       #0277B6;
   --palette-cat-4:       #A86A0A;
-  --palette-violet:       #6C5CE7;   /* the brand. Fills and outlines here */
+  --palette-violet:       #6C5CE7;   
   --palette-violet-deep:  #5443C9;
-  --palette-violet-text:  #5443C9;   /* 4.5:1 or better on paper, card and lavender */
+  --palette-violet-text:  #5443C9;   
   --palette-lavender:     #C4B5FD;
   --palette-paper:        #EFEFF6;
   --palette-card:         #FFFFFF;
@@ -765,15 +688,13 @@
   --palette-on-accent:    #FFFFFF;
   --palette-line:         #E4E4E7;
   --palette-line-deep:    #C4B5FD;
-  --palette-star:         #6C5CE7;   /* stars on paper: violet, and mixed down hard below */
+  --palette-star:         #6C5CE7;   
   --palette-star-alpha:   22%;
-  --palette-space:        #0F0F23;   /* the dark band; stays deep space in both modes */
+  --palette-space:        #0F0F23;   
   --palette-space-ink:    #EDE9FE;
 }
 
-/* ---- TOKEN SET 2 · primitives, dark: the galaxy ----------------------------
-   Measured on --color-bg #0B0A18: text 17.85:1, muted 11.86, faint 7.83,
-   violet 6.93, inverse on violet 6.93, focus 6.93. */
+
 [data-style="galaxy"][data-theme="dark"] {
   color-scheme: dark;
   --palette-cat-1:       #9B8AFB;
@@ -781,9 +702,9 @@
   --palette-cat-3:       #7DD3FC;
   --palette-cat-4:       #F5D88E;
   --palette-violet:       #9B8AFB;
-  --palette-violet-deep:  #B9ADFF;   /* the higher-contrast step, so lighter here */
+  --palette-violet-deep:  #B9ADFF;   
   --palette-violet-text:  #9B8AFB;
-  --palette-lavender:     #C4B5FD;   /* same value: particles on the band in both modes */
+  --palette-lavender:     #C4B5FD;   
   --palette-paper:        #0B0A18;
   --palette-card:         #13122A;
   --palette-mist:         #1A1A2E;
@@ -800,9 +721,9 @@
   --palette-space-ink:    #EDE9FE;
 }
 
-/* ---- TOKEN SET 3 · semantic, written once for both modes ------------------ */
+
 [data-style="galaxy"] {
-  /* surface and text */
+  
   --color-bg:            var(--palette-paper);
   --color-surface:       var(--palette-card);
   --color-surface-alt:   var(--palette-mist);
@@ -813,21 +734,19 @@
   --color-text-inverse:  var(--palette-on-accent);
   --color-accent:        var(--palette-violet);
   --color-accent-deep:   var(--palette-violet-deep);
-  --color-accent-text:   var(--palette-violet-text);   /* violet text and the outline around it */
+  --color-accent-text:   var(--palette-violet-text);   
   --color-accent-soft:   var(--palette-mist);
   --color-border:        var(--palette-line);
   --color-border-strong: var(--palette-line-deep);
   --color-focus:         var(--palette-violet);
 
-  /* type. A heavy geometric sans for display, a grotesk for reading, and the
-     source's retro face for the small caps line above a title. */
+  
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-body:    "Space Grotesk", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-eyebrow: "Aldrich", "Space Grotesk", system-ui, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
-  /* Same ladder as editorial (375px and 1440px anchors, 1.18 and 1.26), so
-     the type-scale gate holds by construction. Copied, not inherited. */
+  
   --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);
   --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);
   --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);
@@ -846,7 +765,7 @@
   --tracking-eyebrow: 0.12em;
   --eyebrow-case: uppercase;
 
-  /* shape. Soft, rounder than ember: the source's pills and nodes. */
+  
   --radius-sm:    6px;
   --radius-md:    12px;
   --radius-lg:    16px;
@@ -855,8 +774,7 @@
   --border-width: 1px;
   --border-style: solid;
 
-  /* depth. Shadows mix from deep space, which stays dark in both modes; the
-     raised step adds a faint violet glow, the source's node halo. */
+  
   --shadow-rest:  none;
   --shadow-raise: 0 10px 24px color-mix(in oklch, var(--palette-space) 16%, transparent),
                   0 0 0 1px color-mix(in oklch, var(--palette-violet) 18%, transparent);
@@ -864,22 +782,21 @@
                   0 0 24px color-mix(in oklch, var(--palette-violet) 22%, transparent);
   --shadow-modal: 0 32px 64px color-mix(in oklch, var(--palette-space) 60%, transparent);
 
-  /* rhythm */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
   --max:     1240px;
   --reading: 720px;
   --gutter:  24px;
 
-  /* motion */
+  
   --dur-fast: 150ms;
   --dur-base: 240ms;
   --dur-slow: 360ms;
   --ease:     cubic-bezier(0.22, 0.8, 0.24, 1);
   --lift:     -3px;
 
-  /* atmosphere. A starfield: one 280px tile of scattered points at three
-     sizes, repeated. Violet and faint on paper, near-white on deep space. */
+  
   --atmosphere: starfield;
   --atmosphere-layer:
     radial-gradient(1.4px 1.4px at 22px 34px,  color-mix(in oklch, var(--palette-star) var(--palette-star-alpha), transparent) 50%, transparent 51%),
@@ -896,9 +813,7 @@
   --field-particle: var(--palette-lavender);
   --field-ink:      var(--palette-space-ink);
 
-  /* ---- layer 3 · component bends: category colours --------------------------
-     node-graph, time-scrubber and category-list read these; one ramp, so the
-     rail, the graph and the timeline can never disagree. */
+  
   --map-cat-1: var(--palette-cat-1);
   --map-cat-2: var(--palette-cat-2);
   --map-cat-3: var(--palette-cat-3);
@@ -907,41 +822,36 @@
 
 [data-style="bloom"] {
   color-scheme: light;
-  --palette-cream:        #ECE5D6;   /* --cream, the page ground */
-  --palette-cream-2:      #E3DCCB;   /* --cream-2, the tinted panel */
-  --palette-cream-3:      #D8D1BF;   /* --cream-3 */
-  --palette-paper:        #FAF8F3;   /* --paper, the lighter sheet */
-  --palette-ink:          #1A1A1A;   /* --ink */
-  --palette-ink-soft:     #4A4439;   /* --ink-soft */
-  --palette-ink-faint:    #5C5648;   /* --ink-softer */
-  --palette-green:        #2D5A3F;   /* --green, the brand word and the focus */
-  --palette-green-deep:   #0F2A1C;   /* --green-deep, the dark band */
-  --palette-green-mid:    #1E4630;   /* --green-mid */
-  --palette-green-light:  #4A8A62;   /* --green-light, the site's focus ring */
-  --palette-green-night:  #04110B;   /* --green-night, the feature band */
-  --palette-brand-green:  #00B183;   /* --brand-green, button hover fill */
-  --palette-brand-deep:   #01634A;   /* --brand-green-deep, the lead button */
-  --palette-gold:         #6B4613;   /* --gold, eyebrows on cream */
-  --palette-gold-bright:  #C8951F;   /* --gold-bright */
-  /* Butter is a dark-band colour only. The site's own comment: it fails as
-     text on cream. It reaches pages through --field-particle, never a text
-     token on paper. */
-  --palette-butter:       #F3D88B;   /* --butter */
-  --palette-butter-wash:  #F7ECC7;   /* --butter-wash */
-  --palette-on-dark:      #ECE5D6;   /* --on-dark, text on the dark band */
-  --palette-on-dark-soft: #C6BFAE;   /* --on-dark-soft */
+  --palette-cream:        #ECE5D6;   
+  --palette-cream-2:      #E3DCCB;   
+  --palette-cream-3:      #D8D1BF;   
+  --palette-paper:        #FAF8F3;   
+  --palette-ink:          #1A1A1A;   
+  --palette-ink-soft:     #4A4439;   
+  --palette-ink-faint:    #5C5648;   
+  --palette-green:        #2D5A3F;   
+  --palette-green-deep:   #0F2A1C;   
+  --palette-green-mid:    #1E4630;   
+  --palette-green-light:  #4A8A62;   
+  --palette-green-night:  #04110B;   
+  --palette-brand-green:  #00B183;   
+  --palette-brand-deep:   #01634A;   
+  --palette-gold:         #6B4613;   
+  --palette-gold-bright:  #C8951F;   
+  
+  --palette-butter:       #F3D88B;   
+  --palette-butter-wash:  #F7ECC7;   
+  --palette-on-dark:      #ECE5D6;   
+  --palette-on-dark-soft: #C6BFAE;   
 
-  /* PROPOSED 2026-10-13. The site draws hairlines as --edge, rgba(26,26,26,.13),
-     and tints with --green-wash, rgba(45,90,63,.08). An rgba over a ground
-     resolves differently on every surface and cannot be gated, so both are
-     flattened here against --palette-cream with the same alpha. */
+  
   --palette-line:         #D1CBBE;
   --palette-green-wash:   #DDDACA;
 }
 
-/* ---- TOKEN SET 2 · semantic ------------------------------------------------- */
+
 [data-style="bloom"] {
-  /* surface and text */
+  
   --color-bg:            var(--palette-cream);
   --color-surface:       var(--palette-paper);
   --color-surface-alt:   var(--palette-cream-2);
@@ -953,30 +863,25 @@
   --color-accent:        var(--palette-green);
   --color-accent-deep:   var(--palette-green-deep);
   --color-accent-soft:   var(--palette-green-wash);
-  /* The green clears AA as text on every surface, so per CONTRACT it carries
-     accent text itself rather than falling back to the near-black deep step. */
+  
   --color-accent-text:   var(--palette-green);
-  /* The brand word in the site's top bar is set in --green. */
+  
   --color-brand:         var(--palette-green);
   --color-border:        var(--palette-line);
-  /* The site's strong edge is ink: the 2px card edge and the shadow under it. */
+  
   --color-border-strong: var(--palette-ink);
-  /* The site declares --color-focus: var(--green). Its own :focus-visible ring
-     is --green-light; the declared token is the one used here. */
+  
   --color-focus:         var(--palette-green);
-  /* --color-heading unset: headings are ink, the same as body text. */
+  
 
-  /* type */
+  
   --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
   --font-body:    "Plus Jakarta Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-eyebrow: "JetBrains Mono", ui-monospace, monospace;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
   --font-hand:    "Caveat", "Bradley Hand", cursive;
 
-  /* TYPE SCALE, per styles/CONTRACT.md. base 16px, fixed. Ratio 1.18 at the
-     375px anchor and 1.26 at 1440px; every fluid step interpolates linearly
-     between them, so the ladder cannot cross. These are the sizes the site
-     renders today (see the header). */
+  
   --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);
   --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);
   --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);
@@ -988,58 +893,54 @@
   --text-caption:    12px;
   --text-eyebrow:    11px;
 
-  --leading-display:  1.08;     /* h1, h2, h3 */
-  --leading-body:     1.62;     /* body */
+  --leading-display:  1.08;     
+  --leading-body:     1.62;     
   --tracking-display: -0.01em;
   --tracking-body:    0em;
-  --tracking-eyebrow: 0.16em;   /* .eyebrow */
+  --tracking-eyebrow: 0.16em;   
   --eyebrow-case:     uppercase;
-  --heading-weight:   400;      /* DM Serif Display ships one weight */
+  --heading-weight:   400;      
 
-  /* shape. 10px is the radius the site gives cards and buttons. 3px, 6px and 18px
-     are the other radii its rules use. */
+  
   --radius-sm:    3px;
   --radius-md:    6px;
   --radius-lg:    10px;
   --radius-xl:    18px;
   --radius-full:  999px;
-  --border-width: 2px;          /* --card-border and --btn-border-width */
+  --border-width: 2px;          
   --border-style: solid;
 
-  /* depth. Hard offset in ink, no blur. 3px and 4px are the site's; 4px is
-     its --card-shadow. */
+  
   --shadow-rest:  none;
   --shadow-raise: 3px 3px 0 var(--palette-ink);
   --shadow-high:  4px 4px 0 var(--palette-ink);
-  /* PROPOSED 2026-10-13. The site has no modal. Its one blurred shadow sits on
-     a side drawer and points left; a centred dialog wants the offset family. */
+  
   --shadow-modal: 8px 8px 0 var(--palette-ink);
 
-  /* rhythm. The site's 4px scale, --s1 to --s8. */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
-  --max:     1080px;              /* --shell */
-  --reading: 62ch;                /* --measure */
-  --gutter:  24px;                /* .shell padding below 720px; 32px above */
+  --max:     1080px;              
+  --reading: 62ch;                
+  --gutter:  24px;                
 
-  /* motion */
-  /* PROPOSED 2026-10-13. The site sets 0.2s on buttons and links, 0.25s and
-     0.3s on dots and reveals, and has no 150ms step. */
+  
+  
   --dur-fast: 150ms;
   --dur-base: 200ms;
   --dur-slow: 300ms;
   --ease:     ease;
-  --lift:     0px;              /* the site's cards and buttons do not lift */
+  --lift:     0px;              
 
-  /* atmosphere. Flat cream; the dark bands carry the contrast. */
+  
   --atmosphere: none;
 
-  /* The dark band, .panel-dark on the site. */
+  
   --field-bg:       var(--palette-green-deep);
   --field-particle: var(--palette-butter);
   --field-ink:      var(--palette-on-dark);
 
-  /* ---- layer 3 · the button, the site's own token block, unchanged --------- */
+  
   --btn-radius:       var(--radius-lg);
   --btn-border-width: var(--border-width);
   --btn-weight:       800;
@@ -1060,7 +961,7 @@
   --btn-clear-text: var(--palette-brand-deep);
   --btn-clear-rule: var(--palette-brand-green);
 
-  /* on a dark band: brand green fill with deep-green ink */
+  
   --btn-default-fill-inverse:       var(--palette-brand-green);
   --btn-default-text-inverse:       var(--palette-green-deep);
   --btn-default-fill-hover-inverse: var(--palette-cream);
@@ -1075,13 +976,13 @@
 
 [data-style="couch"] {
   color-scheme: dark;
-  --palette-gold:         #F0C579;   /* the brand gold; text and fills */
-  --palette-gold-deep:    #F7D9A3;   /* hover and pressed, lighter on dark */
+  --palette-gold:         #F0C579;   
+  --palette-gold-deep:    #F7D9A3;   
   --palette-gold-wash:    #3A2C18;
-  --palette-night:        #17100B;   /* page */
-  --palette-bark:         #241912;   /* card, from the Figma gradient end */
-  --palette-umber:        #3A2A1D;   /* alt surface, from the Figma gradient start */
-  --palette-void:         #0F0A07;   /* media letterbox */
+  --palette-night:        #17100B;   
+  --palette-bark:         #241912;   
+  --palette-umber:        #3A2A1D;   
+  --palette-void:         #0F0A07;   
   --palette-white:        #FFFFFF;
   --palette-sand:         #DCCDB8;
   --palette-sand-faint:   #B3A28B;
@@ -1090,9 +991,9 @@
   --palette-on-gold:      #17100B;
 }
 
-/* ---- TOKEN SET 2 · semantic ----------------------------------------------- */
+
 [data-style="couch"] {
-  /* surface and text */
+  
   --color-bg:            var(--palette-night);
   --color-surface:       var(--palette-bark);
   --color-surface-alt:   var(--palette-umber);
@@ -1112,14 +1013,13 @@
   --color-heading:       var(--palette-white);
 
 
-  /* type */
+  
   --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
   --font-body:    "42dot Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-eyebrow: "42dot Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono:    ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  /* Same ladder as editorial (375px and 1440px anchors, 1.18 and 1.26), so
-     the type-scale gate holds by construction. Copied, not inherited. */
+  
   --text-display:    clamp(2.7rem,   2.153rem + 2.332vw,  4.252rem);
   --text-heading-xl: clamp(2.288rem, 1.905rem + 1.632vw,  3.374rem);
   --text-heading-lg: clamp(1.939rem, 1.678rem + 1.111vw,  2.678rem);
@@ -1138,7 +1038,7 @@
   --tracking-eyebrow: 0.12em;
   --eyebrow-case: uppercase;
 
-  /* shape */
+  
   --radius-sm:    3px;
   --radius-md:    6px;
   --radius-lg:    8px;
@@ -1147,27 +1047,27 @@
   --border-width: 1px;
   --border-style: solid;
 
-  /* depth. Black mixes read on a dark page where a brown would vanish. */
+  
   --shadow-rest:  none;
   --shadow-raise: 0 10px 22px color-mix(in oklch, black 45%, transparent);
   --shadow-high:  0 18px 40px color-mix(in oklch, black 55%, transparent);
   --shadow-modal: 0 32px 64px color-mix(in oklch, black 70%, transparent);
 
-  /* rhythm */
+  
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 12px; --space-base: 16px;
   --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
   --max:     1440px;
   --reading: 720px;
   --gutter:  clamp(16px, 4vw, 56px);
 
-  /* motion */
+  
   --dur-fast: 150ms;
   --dur-base: 220ms;
   --dur-slow: 320ms;
   --ease:     cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift:     -4px;
 
-  /* atmosphere: the page ground is the Figma gradient, brown to near black */
+  
   --atmosphere:          gradient;
   --atmosphere-layer:    linear-gradient(180deg, #241912 0%, #17100B 60%);
   --atmosphere-size:     auto;
@@ -1180,67 +1080,11 @@
 
 </style>
 <style id="design-system">
-/* design-system components and templates, vendored from Documents/design-system by sync.mjs */
-/* nav-bar */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.3.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   nav-bar · v1.3.0 · component
 
-   The header a site carries on every template: brand mark left, nav links
-   centred on the page, actions right. Built 2026-09-27 from the first consumer
-   site's header, which appeared on its website, links and slides views alike,
-   so it is a component and not a region of one template.
 
-   Markup
-     <header class="nav-bar site-header" data-component="nav-bar"><div class="inner">
-       <a class="brand" href="#/" aria-label="Home"><span class="brand-logo"> svg </span></a>
-       <nav aria-label="Main"><a class="active" href="#/">Work</a> <a href="#/about">About</a></nav>
-       <div class="header-actions"> theme toggle, template-menu, style control </div>
-     </div></header>
-   site-header is kept as a second class so a consumer that styled that name
-   keeps working while it moves over.
 
-   Three columns, so the nav centres on the page and not in the space the brand
-   leaves. The brand mark is inline SVG in currentColor, painted by
-   --color-brand, falling back to the accent. Inline, not a mask: a CSS mask
-   from a file is blocked on file://.
 
-   Token surface, falling back to layer 2:
-     --nav-bg          ground            --color-bg
-     --nav-blur        backdrop blur     0px
-     --nav-link-font   link face         --font-body
-
-     --navt-ink        menu button icon  --color-text
-     --navt-rule       menu button ring  --color-border-strong
-     --navt-bg         menu button fill  --color-surface
-
-   Sticky at the top on any screen at least 480px tall. Shorter than that
-   (a landscape phone, a desktop zoomed to 400%) it scrolls away, which is
-   WCAG technique C34 for 1.4.10 Reflow. A template that owns the viewport
-   (slides) sets position: static on it.
-
-   behavior.js is optional. Without it the header is the 1.1.0 header.
-   With it, DSNavBar.enhance() adds two things:
-     the menu button   below 480px the links fold behind a 44px button in
-                       the actions, and open as a panel over the page
-     partial sticking  below 600px the header slides away on a scroll down
-                       and back on a scroll up, never while it holds focus
-                       or its menu is open
-   Reasons and sources: _context/mobile-nav.md.
-
-   data-fold="wide" (1.3.0, 2026-10-01): the links fold behind the menu
-   button below 1120px instead of 480px, for a bar whose actions hold a
-   theme toggle, a style menu and a template menu beside four links. See
-   the block at the end of this file.
-
-   At 375px: one row, brand left and actions right, the links behind the
-   menu button. Without behavior.js the links take a second row.
-   ============================================================================ */
 
 .nav-bar, .nav-bar *, .nav-bar *::before, .nav-bar *::after { box-sizing: border-box; }
 .nav-bar {
@@ -1269,9 +1113,7 @@
   line-height: 1;
   text-decoration: none;
 }
-/* The brand mark is inline SVG in currentColor, painted by --color-brand. A
-   style with no brand colour falls back to its accent. Inline, not a mask: a
-   CSS mask from a file is blocked on file://. */
+
 .nav-bar .brand-logo {
   display: block;
   width: var(--space-2xl);
@@ -1302,11 +1144,7 @@
   .nav-bar .inner { padding: var(--space-md) var(--gutter); }
   .nav-bar nav { gap: var(--space-base); }
 }
-/* 1.1.0 (2026-09-29): below 480px the links take their own row under the
-   brand and the actions. Measured at 375 with a theme toggle and two menus:
-   brand, links and actions filled all 327px with no gap in any style, and
-   the links ran into the first action. A template that fixes the header
-   height (slides) hides the row instead; see its own stylesheet. */
+
 @media (max-width: 480px) {
   .nav-bar .inner {
     grid-template-columns: auto 1fr;
@@ -1318,11 +1156,7 @@
   .nav-bar nav { grid-area: links; justify-self: center; }
 }
 
-/* ---- 1.2.0 (2026-09-30): the menu button and partial sticking -----------
-   Both apply only once behavior.js has set data-nav-menu, so a page without
-   the script keeps the 1.1.0 header above. Measured before the change: at
-   375px the two-row header was 93 to 102px tall across the seven styles,
-   sticky, so it held 12% of an 812px screen. */
+
 .nav-bar .nav-toggle {
   --navt-ink: var(--color-text);
   --navt-rule: var(--color-border-strong);
@@ -1350,8 +1184,7 @@
   .nav-bar[data-nav-menu] .inner { grid-template-areas: "brand actions"; row-gap: 0; }
   .nav-bar[data-nav-menu] .nav-toggle { display: grid; }
   .nav-bar[data-nav-menu] nav { display: none; }
-  /* The open menu is an opaque panel over the page, so the header keeps its
-     height and a fixed-height template is not pushed down. */
+  
   .nav-bar[data-nav-menu][data-nav-open] nav {
     display: flex;
     flex-direction: column;
@@ -1360,7 +1193,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    justify-self: stretch;   /* 1.3.0: the grid centred it, so the open panel was 154px wide at 375 */
+    justify-self: stretch;   
     padding: 0 var(--gutter) var(--space-sm);
     background: var(--color-bg);
     border-bottom: var(--border-width) var(--border-style) var(--color-border);
@@ -1376,8 +1209,7 @@
   .nav-bar[data-nav-menu][data-nav-open] nav a:first-child { border-top: 0; }
 }
 
-/* Partial sticking, which NN/g calls a partially persistent header. The
-   transform only moves it; behavior.js decides when. */
+
 @media (max-width: 600px) and (min-height: 480px) {
   .nav-bar[data-nav-menu] { transition: transform var(--dur-base) var(--ease); }
   .nav-bar[data-nav-hidden]:not(:focus-within):not([data-nav-open]) { transform: translateY(-100%); }
@@ -1386,16 +1218,7 @@
   .nav-bar[data-nav-menu], .nav-bar .nav-toggle { transition: none; }
 }
 
-/* ---- 1.3.0 (2026-10-01): data-fold="wide" -------------------------------
-   Opt in on the bar: <header class="nav-bar" data-fold="wide">. Below 1120px
-   the links fold behind the menu button, as they do below 480px without it.
-   Measured on its first consumer, the video tools page: four links and three
-   actions (theme toggle, style menu, template menu). With the 480px fold the
-   links wrapped to two lines from 520 to 700px, overlapped the actions at
-   700px in grid, met them with 0px between at 1000px, and pushed the page
-   14 to 70px wider than a 520px screen. Nothing changes for a bar without
-   the attribute. Without behavior.js the links take their own row, as at
-   480px. */
+
 @media (max-width: 1120px) {
   .nav-bar[data-fold="wide"] .inner {
     grid-template-columns: auto 1fr;
@@ -1416,7 +1239,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    justify-self: stretch;   /* 1.3.0: the grid centred it, so the open panel was 154px wide at 375 */
+    justify-self: stretch;   
     padding: 0 var(--gutter) var(--space-sm);
     background: var(--color-bg);
     border-bottom: var(--border-width) var(--border-style) var(--color-border);
@@ -1432,64 +1255,14 @@
   .nav-bar[data-fold="wide"][data-nav-menu][data-nav-open] nav a:first-child { border-top: 0; }
 }
 
-/* template-menu */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   template-menu · v1.1.0 · component
 
-   Switches the page between the templates it can be read as: website, links,
-   slides. A menu button, not a set of tabs: the current template is the
-   button's label, the others open under it, because a reader picks a template
-   once and then reads, so the choice does not earn a permanent row.
 
-   From a design frame, 2026-09-24: an outlined pill in the accent with
-   an icon, an uppercase label and a solid caret, sitting top right of the
-   header, opening a column of the same pills. Built to that frame rather than
-   invented.
 
-   Markup
-     <div class="template-menu" data-component="template-menu">
-       <button type="button" data-slot="trigger" aria-haspopup="true"
-               aria-expanded="false" aria-controls="tm-list">
-         <svg data-slot="icon" ...></svg>
-         <span data-slot="label">Website</span>
-         <svg data-slot="caret" ...></svg>
-       </button>
-       <ul id="tm-list" data-slot="list" hidden>
-         <li><a href="#/" aria-current="page"><svg data-slot="icon" ...></svg>
-           <span data-slot="label">Website</span></a></li>
-         ...
-       </ul>
-     </div>
-   Behaviour ships in behavior.js (1.1.0, 2026-09-29): toggle aria-expanded
-   and [hidden] on click, close on a pick, on Escape and on a click outside,
-   return focus to the trigger. One listener serves every menu on the page.
-
-   Token surface, falling back to layer 2:
-     --tmenu-ink      label, icon, border     --color-accent-deep
-     --tmenu-rule     pill border             --tmenu-ink (one colour with the label)
-     --tmenu-bg       pill ground             --color-surface
-     --tmenu-hover    pill ground on hover    --color-accent-soft
-     --tmenu-radius                           --radius-full
-
-   Text sits on --color-accent-deep, not --color-accent, because in civic and
-   grid the accent fails AA as text (2.72:1 and 2.62:1, measured 2026-09-24).
-   The border reads the same token as the label (2026-09-26): two tokens with
-   one value drift apart the first time one changes.
-
-   At 375px: the trigger drops its label to an icon and a caret, and keeps an
-   aria-label naming the current template. The open list keeps its labels and
-   anchors to the right edge so it never leaves the viewport.
-   ============================================================================ */
 
 .template-menu {
   --tmenu-ink: var(--color-accent-text, var(--color-accent-deep, var(--color-accent)));
-  --tmenu-rule: var(--tmenu-ink);   /* one token for label and outline, 2026-09-26 */
+  --tmenu-rule: var(--tmenu-ink);   
   --tmenu-bg: var(--color-surface);
   --tmenu-hover: var(--color-accent-soft);
   --tmenu-radius: var(--radius-full);
@@ -1573,37 +1346,10 @@
   .template-menu [data-slot="list"] a { transition: none; }
 }
 
-/* style-menu */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.1
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   style-menu · v1.0.1 · component
 
-   1.0.1 (2026-10-09): the light and dark toggle, drawn beside the menu and
-   outside its root, carries data-owner="style-menu", so check-page.mjs
-   --render knows it is this component's control, not a hand-made button.
 
-   The look switcher: the light and dark toggle, and a menu of styles that is
-   a template-menu instance (its CSS and behaviour come from template-menu).
-   This file styles the toggle only. behavior.js renders both and switches
-   the page; its header documents the API.
 
-   Markup (rendered by DSStyleMenu.markup())
-     <button class="style-toggle" data-ds-theme-toggle aria-label="Switch to dark theme"> svg </button>
-     <div class="template-menu style-menu" data-component="style-menu"> ... </div>
-
-   Token surface, falling back to layer 2:
-     --stoggle-ink     icon                --color-text
-     --stoggle-rule    ring                --color-border-strong
-     --stoggle-bg      ground              --color-surface
-     --stoggle-hover   icon and ring       --color-accent-text
-
-   The toggle is 44px square at every width, including 375px.
-   ============================================================================ */
 
 .style-toggle {
   --stoggle-ink: var(--color-text);
@@ -1629,74 +1375,10 @@
 .style-menu [data-slot="icon"] { width: 16px; height: 16px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .style-toggle { transition: none; } }
 
-/* button */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   button · v1.0.0 · atom
 
-   The second member of the atom level, after action-link. Until 2026-09-29 the
-   button was a paragraph in DESIGN.md Part 2.4 and no file, so every consumer
-   hand-rolled it, and two of them shipped a filled control and an outlined one
-   with nothing between them and no way to say "a quiet action."
 
-   One control, three intents. The intents are structural and stay fixed. How each
-   one looks is a token.
 
-     default   the one action the block exists for. Filled.
-     outline   a real action that is not the lead. Edge and label, no fill at rest.
-     clear     an action that should read as a link with a button's tap target.
-               Label and a rule under it. No edge, no fill.
-
-   A block carries at most one default. Two defaults side by side are two leads,
-   and the reader cannot tell which one the block is asking for.
-
-   Markup
-     <a class="btn" data-component="button" href="...">
-       <span data-slot="label">Subscribe</span>
-     </a>
-     <a class="btn btn--outline" ...>...</a>
-     <a class="btn btn--clear"  ...>...</a>
-   A <button> takes the same classes. An arrow or other glyph goes in a
-   data-slot="glyph" span and is decorative (aria-hidden).
-
-   On a dark band set data-tone="inverse" on the button or on any ancestor. The
-   colours move to the inverse set. That is one token swap, not a second component.
-
-   Naming. Every token below is named for what the control does, never for the
-   colour it happens to be. --btn-default-fill is "the fill of the lead action";
-   it is a green in one style and an orange in another and the name is right in
-   both.
-
-   Token surface, every one falling back to layer 2:
-     shape        --btn-gap --btn-min-h --btn-pad-y --btn-pad-x --btn-radius
-                  --btn-border-width --btn-font --btn-size --btn-weight
-                  --btn-tracking --btn-transform --btn-shadow-rest
-                  --btn-shadow-hover --btn-lift --btn-dur
-     default      --btn-default-fill  --btn-default-text  --btn-default-edge
-                  --btn-default-fill-hover  --btn-default-text-hover
-     outline      --btn-outline-fill  --btn-outline-text  --btn-outline-edge
-                  --btn-outline-fill-hover  --btn-outline-text-hover
-     clear        --btn-clear-text  --btn-clear-rule  --btn-clear-wash-hover
-     icon         --btn-icon-size  --btn-icon-radius (a .btn--icon square that
-                  takes the default, outline or clear colours beside it)
-     inverse      the same names with -inverse before the state suffix, set on
-                  [data-tone="inverse"] from --field-ink and the accent
-
-   Contrast is the style's job, and check-tokens gates the pairs this component
-   reads: --color-text-inverse on --color-accent (the default hover), and
-   --color-accent-text on the ground (outline and clear). A style that bends the
-   default fill to a colour that fails white text must also bend
-   --btn-default-text, which is what a brand green at 2.7:1 on white does.
-
-   At 375px: a row of buttons wraps. Inside .btn-row, default and outline fill the
-   row width below 480px so the tap target is the whole line; clear stays its own
-   width. Labels wrap rather than truncate. Min height 48px, clear 44px.
-   ============================================================================ */
 
 .btn {
   --_edge-w: var(--btn-border-width, var(--border-width, 1px));
@@ -1737,7 +1419,7 @@
   outline-offset: 3px;
 }
 
-/* ---- default: the lead action --------------------------------------------- */
+
 .btn {
   background-color: var(--btn-default-fill, var(--color-accent));
   color: var(--btn-default-text, var(--color-text-inverse));
@@ -1749,7 +1431,7 @@
   border-color: var(--btn-default-fill-hover, var(--color-accent-deep));
 }
 
-/* ---- outline: a real action, not the lead --------------------------------- */
+
 .btn--outline {
   background-color: var(--btn-outline-fill, transparent);
   color: var(--btn-outline-text, var(--color-accent-text, var(--color-accent-deep)));
@@ -1761,7 +1443,7 @@
   border-color: var(--btn-outline-fill-hover, var(--color-accent-text, var(--color-accent-deep)));
 }
 
-/* ---- clear: a link with a button's tap target ------------------------------ */
+
 .btn--clear {
   min-height: 44px;
   padding-inline: var(--space-xs, 4px);
@@ -1772,8 +1454,7 @@
   box-shadow: none;
 }
 .btn--clear > [data-slot="label"] {
-  /* The rule is a background so it can thicken on hover without moving the
-     baseline. Same technique as action-link. */
+  
   background-image: linear-gradient(var(--btn-clear-rule, var(--color-accent)), var(--btn-clear-rule, var(--color-accent)));
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -1790,7 +1471,7 @@
 }
 .btn--clear:hover > [data-slot="label"] { background-size: 100% 2px; }
 
-/* ---- icon: a square control that carries a glyph only ---------------------- */
+
 .btn--icon {
   width: var(--btn-icon-size, 44px);
   height: var(--btn-icon-size, 44px);
@@ -1799,13 +1480,13 @@
   border-radius: var(--btn-icon-radius, 50%);
 }
 
-/* ---- glyph ---------------------------------------------------------------- */
+
 .btn > [data-slot="glyph"] {
   transition: transform var(--btn-dur, var(--dur-fast, 150ms)) var(--ease, ease);
 }
 .btn:hover > [data-slot="glyph"] { transform: translateX(3px); }
 
-/* ---- inverse tone, for a dark band ----------------------------------------- */
+
 [data-tone="inverse"] .btn, .btn[data-tone="inverse"] {
   background-color: var(--btn-default-fill-inverse, var(--color-brand, var(--color-accent-soft)));
   color: var(--btn-default-text-inverse, var(--color-text));
@@ -1843,7 +1524,7 @@
   outline-color: var(--field-ink, var(--color-text-inverse));
 }
 
-/* ---- a row of them ---------------------------------------------------------- */
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -1861,71 +1542,10 @@
   .btn:hover > [data-slot="glyph"] { transform: none; }
 }
 
-/* tool-list */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.4.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   tool-list · v1.4.0 · component
 
-   A set of tools, templates or repos, as rows on one surface. A set of items
-   wants a dense list, not a grid of cards: the reader is scanning for the one
-   they need, and every row answers the same three questions in the same
-   columns. What is it, what does it do, where do I get it.
 
-   Markup
-     <ul class="tool-list" data-component="tool-list">
-       <li data-slot="row">
-         <div data-slot="name"><span class="kind-label" data-kind="template">Template</span>
-           <h4>Node graph</h4></div>
-         <p data-slot="summary">One sentence.</p>
-         <div data-slot="action"> one or two action-link atoms </div>
-       </li>
-     </ul>
 
-   Token surface, falling back to layer 2:
-     --tools-bg       the panel                  --color-surface
-     --tools-rule     row dividers and edge      --color-border
-     --tools-hover    row fill on hover          --color-accent-soft
-     --tools-feature  featured row fill          --color-brand at 20%
-     --tools-radius                              --radius-md
-     --tools-pad                                 --space-lg
-
-   Variant shelf (v1.1.0, 2026-09-26, from a review's pick of the proposal
-   frame): an app shelf. Each row is one link with an icon tile, the name and
-   a dot kind, the summary, and a pill verb. Two columns on a tinted panel
-   above 720px, one below. The icon carries identity, so there is no host line.
-     <ul class="tool-list" data-component="tool-list" data-variant="shelf">
-       <li data-slot="row">
-         <span data-slot="icon"><svg aria-hidden="true">...</svg></span>
-         <span data-slot="text">
-           <a data-slot="name" href="...">Node graph <span data-slot="kind">Template</span></a>
-           <span data-slot="summary">One sentence.</span>
-         </span>
-         <span data-slot="actions"><span data-slot="go">View on GitHub</span> [<button data-slot="go">...</button>]</span>
-       </li>
-     </ul>
-   The name link is stretched over the whole row, so the row clicks through
-   to it. A second action (a <button> or <a> marked data-slot="go") sits above
-   the stretch and keeps its own click. A pill that is only a label for the
-   stretched link is a <span>.
-
-   Featured row (v1.3.0, 2026-09-29): data-featured on one row shows the
-   filled, tilted icon at rest on a 20% wash of the brand colour. Same size
-   as every other row, no outline (1.3.1, 2026-09-29: a review found the
-   full-width row with a two-rule ring too heavy). It replaced a separate
-   feature card a review rejected: the highlight comes from the row's own
-   hover language, not a second component. One per shelf.
-       <li data-slot="row" data-featured>...</li>
-
-   At every width the row is icon beside a stack: name, summary, then the
-   action under them (1.4.0, 2026-09-29). Until then the action sat in a third
-   column above 720px, which squeezed the summary to half the row and set the
-   pill beside the text it follows. Below 720px the icon steps down a size.
-   ============================================================================ */
 
 .tool-list {
   --tools-bg: var(--color-surface);
@@ -1998,7 +1618,7 @@
 }
 
 
-/* ---- shelf ------------------------------------------------------------- */
+
 .tool-list[data-variant="shelf"] {
   --tools-bg: var(--color-surface-alt);
   --tools-tile: var(--color-surface);
@@ -2050,7 +1670,7 @@
 .tool-list[data-variant="shelf"] [data-slot="row"][data-featured] {
   background: var(--tools-feature, color-mix(in oklch, var(--color-brand, var(--color-accent)) 20%, transparent));
 }
-/* the accent kind text measured 3.90:1 on the wash (ember light); muted ink clears. */
+
 .tool-list[data-variant="shelf"] [data-slot="row"][data-featured] [data-slot="kind"] { color: var(--color-text-muted); }
 .tool-list[data-variant="shelf"] [data-slot="row"][data-featured] [data-slot="icon"] {
   transform: rotate(-4deg) scale(1.06);
@@ -2133,37 +1753,10 @@
   .tool-list[data-variant="shelf"] [data-slot="row"]:hover [data-slot="icon"] { transform: none; }
 }
 
-/* kind-label */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   kind-label · v1.1.0 · atom
 
-   Says what kind of thing an item is: a show, a talk, a program, a template.
-   The convention: a neutral chip with a 6px dot,
-   low chroma, mono. Not a coloured pill ground; that pattern is retired.
 
-   Markup
-     <span class="kind-label" data-component="kind-label" data-kind="show">Show</span>
 
-   Token surface:
-     --kind-ink      text                   --color-text-muted
-     --kind-ground   chip fill              --color-surface
-     --kind-rule     chip border            --color-border-strong
-     --kind-dot      the dot                set per data-kind below
-
-   The dot colours come from layer 2 tokens that already exist. The contract
-   has no categorical palette, so four kinds reuse four existing tokens; a
-   fifth kind would need one. Recorded in consumers.json contract-gaps.
-
-   data-tone="inverse" is the same chip on a dark ground.
-
-   At 375px: unchanged. It is one line of one or two words.
-   ============================================================================ */
 
 .kind-label {
   --kind-ink: var(--color-text-muted);
@@ -2207,47 +1800,10 @@
   --kind-rule: color-mix(in oklch, var(--field-ink, var(--color-text-inverse)) 35%, transparent);
 }
 
-/* action-link */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   action-link · v1.1.0 · atom
 
-   The first member of the atom level. A link that says what happens when you
-   follow it and where it goes, instead of printing the URL as its label.
 
-   It replaces a card link that was an accent underline around
-   a raw URL. A URL is a destination,
-   not an action. The label names the verb ("Watch on Instagram"), and the host
-   rides beside it in mono at caption size, so the reader still sees where they
-   are going without the URL doing the talking.
 
-   Markup
-     <a class="action-link" data-component="action-link" href="..."
-        target="_blank" rel="noopener">
-       <span data-slot="label">Watch on Instagram</span>
-       <span data-slot="host">instagram.com</span>
-       <span data-slot="glyph" aria-hidden="true">&#8599;</span>
-     </a>
-   A <button> takes the same class and slots, for an action that opens in
-   place (a case study in a modal). Internal glyph is &#8594;, external &#8599;.
-
-   Token surface, all falling back to layer 2:
-     --link-ink     label colour               --color-text
-     --link-rule    the underline              --color-accent
-     --link-host    the host caption           --color-text-faint
-     --link-focus   focus ring                 --color-focus
-
-   On a dark ground, set data-tone="inverse" and the three colours move to the
-   inverse set. That is one token swap, not a second component.
-
-   At every width, including 375px: the host sits on its own line under the
-   label. The tap target stays at least 44px tall. Nothing truncates.
-   ============================================================================ */
 
 .action-link {
   --link-ink: var(--color-text);
@@ -2286,8 +1842,7 @@
   font-weight: 600;
   line-height: 1.3;
   color: var(--link-ink);
-  /* The rule is a background, not text-decoration, so it can thicken on
-     hover without shifting the baseline. */
+  
   background-image: linear-gradient(var(--link-rule), var(--link-rule));
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -2307,8 +1862,7 @@
 .action-link > [data-slot="glyph"] {
   font-family: var(--font-body);
   font-size: var(--text-body-sm);
-  /* The label colour, not the rule colour: the rule is accent, and in grid the
-     accent measured 2.97:1 on paper, under the 3:1 a glyph needs. 2026-09-24. */
+  
   color: var(--link-ink);
   transition: transform var(--dur-fast) var(--ease);
 }
@@ -2323,8 +1877,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* The host is order 3 on its own line, so the glyph stays attached to the
-   label it points from at every width. */
+
 .action-link > [data-slot="label"] { order: 1; }
 .action-link > [data-slot="glyph"] { order: 2; }
 .action-link > [data-slot="host"]  { order: 3; flex-basis: 100%; }
@@ -2334,95 +1887,14 @@
   .action-link > [data-slot="glyph"] { transition: none; }
 }
 
-/* modal */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   modal · v1.0.0 · component
 
-   A set of items to look through and set up, opened over the page, ending in
-   one action. Each item is a slide: its picture and storyboard on the left, a
-   card on the right with what it is and the few controls that decide what
-   happens to it. The slides sit side by side on one track that swipes, steps
-   with the arrow keys, and snaps. The last slide shows what the action will
-   produce, so the reader sees it before pressing Execute.
 
-   Built 2026-10-01 for the video-tools readthrough, where a run is checked and
-   configured before anything is made. Its precedents in this repository: the
-   lineup template's detail dialog and storyboard (.lu-dlg, .lu-board), which
-   open one item at a time, and the readthrough's send-back dock, whose count
-   phrase and Copy pill become the launcher below. The lineup dialog is a
-   candidate to move onto this component as a one-item modal.
 
-   Execute writes nothing and calls nothing. The consumer composes one piece
-   of text from the choices; the component copies it to the clipboard, and if
-   the clipboard refuses, opens the last slide with the text selected.
-
-   Markup (rendered by behavior.js from a plain object)
-     <dialog class="modal" data-component="modal" aria-labelledby="..">
-       <header data-slot="head"> kicker, <h2 data-slot="title">, close </header>
-       <div data-slot="track">
-         <section data-slot="slide" aria-roledescription="slide">
-           <div data-slot="media"> <button data-slot="image"><img></button>
-                                    <ol data-slot="strip"><li><button><img></button><span>0:42</span></li></ol> </div>
-           <div data-slot="card"> <p data-slot="count">3 of 19</p> <p data-slot="kicker"/> <h3 data-slot="item-title"/>
-                                   <p data-slot="meta"/> <p data-slot="body"/> <div data-slot="controls">..</div> </div>
-         </section>
-         ..
-         <section data-slot="slide" data-review> tallies, the text, Clear </section>
-       </div>
-       <footer data-slot="nav"> prev, readout, next, summary, Execute </footer>
-       <div data-slot="zoom" hidden> <img> caption, close </div>
-     </dialog>
-     <div class="modal-launch" data-slot="launch"> summary, Open, Execute </div>   optional
-
-   Controls, each a group with a label above it:
-     include   two pressed-state buttons, Include and Skip. A skipped item's
-               card rule goes neutral and its controls marked dims fold away.
-     choice    chips, one or many (aria-pressed). An option may draw a shape
-               (w, h) beside its label, for picture formats.
-     toggle    one chip that is on or off ("Right").
-     text      labelled inputs side by side.   note   a labelled textarea.
-     say       one line of help, written from the current state.
-
-   Uses the button component (components/button) for prev, next, open and
-   Execute, so a consumer vendors both.
-
-   Token surface, each falling back to layer 2:
-     --modal-ground       the dialog ground          --color-bg
-     --modal-card         the card ground            --color-surface
-     --modal-media        empty picture ground       --color-surface-media
-     --modal-ink          text                       --color-text
-     --modal-muted        secondary text             --color-text-muted
-     --modal-rule         hairlines                  --color-border
-     --modal-edge         control edges              --color-border-strong
-     --modal-card-rule    the card's top rule        --color-accent
-     --modal-on           a pressed chip ground      --color-text
-     --modal-on-ink       a pressed chip label       --color-bg
-     --modal-scrim        behind the dialog          black at 70%, as lineup's dialog
-     --modal-zoom-ground  behind a zoomed picture    black at 92%
-     --modal-radius       dialog and card corners    --radius-lg
-     --modal-media-w      picture column width       a layout default, not a style value
-   A pressed chip is ink on page ground, the house chip rule (Cuts Gallery),
-   so its contrast is the style's own text-on-ground pair, which every
-   registered style is gated on. Zoom captions sit on the card ground for the
-   same reason: the near-black behind them is never asked to carry text.
-
-   At 375px the dialog fills the screen with no corners, each slide stacks
-   (picture over card) and scrolls inside itself, the strip scrolls sideways,
-   and the footer puts Execute on its own full-width line under prev, count
-   and next. The launcher becomes a full-width bar at the bottom.
-   ============================================================================ */
 
 .modal, .modal *, .modal *::before, .modal *::after,
 .modal-launch, .modal-launch * { box-sizing: border-box; }
-/* A host page's reading measure on p and its heading margins do not reach in.
-   Found on the first consumer, whose p { max-width } wrapped the dialog's
-   kicker at 396px. */
+
 .modal :is(p, h2, h3, h4, ol, ul), .modal-launch p { max-width: none; margin: 0; }
 
 .modal, .modal-launch {
@@ -2442,7 +1914,7 @@
   --modal-media-w: minmax(260px, 5fr);
 }
 
-/* ---- the dialog ------------------------------------------------------------ */
+
 .modal {
   width: min(var(--max, 1240px), calc(100vw - 2 * var(--space-lg)));
   height: calc(100dvh - 2 * var(--space-lg));
@@ -2505,7 +1977,7 @@
   cursor: pointer;
 }
 
-/* ---- the track ------------------------------------------------------------- */
+
 .modal [data-slot="track"] {
   display: flex;
   min-height: 0;
@@ -2531,7 +2003,7 @@
 }
 .modal [data-slot="slide"][data-wide] { grid-template-columns: minmax(0, var(--reading, 720px)); justify-content: center; }
 
-/* ---- the picture and the storyboard ---------------------------------------- */
+
 .modal [data-slot="media"] { display: grid; gap: var(--space-md); min-width: 0; }
 .modal [data-slot="image"] {
   display: block;
@@ -2595,7 +2067,7 @@
   color: var(--modal-muted);
 }
 
-/* ---- the card -------------------------------------------------------------- */
+
 .modal [data-slot="card"] {
   display: grid;
   gap: var(--space-base);
@@ -2639,7 +2111,7 @@
 }
 .modal [data-slot="body"] { font-size: var(--text-body-sm); color: var(--modal-muted); max-width: 62ch; }
 
-/* ---- controls -------------------------------------------------------------- */
+
 .modal [data-slot="controls"] { display: grid; gap: var(--space-lg); padding-top: var(--space-base); border-top: var(--border-width) var(--border-style) var(--modal-rule); }
 .modal [data-control] { display: grid; gap: var(--space-sm); min-width: 0; }
 .modal [data-control] > h4 {
@@ -2651,14 +2123,11 @@
   text-transform: var(--eyebrow-case, uppercase);
   color: var(--modal-muted);
 }
-/* A skipped item folds away the controls that only matter when it is made.
-   Measured 2026-10-01: dimmed to .45, 170 pieces of text per style fell under
-   4.5:1 in each of the six style and mode pairs measured on the first consumer,
-   and they stayed pressable, so dimming hid them without disabling them. */
+
 .modal [data-slot="slide"][data-off] [data-control][data-dims] { display: none; }
 .modal [data-control] .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
-/* chips: the house rule. Ink ground and page-ground label when pressed. */
+
 .modal .modal-chip {
   display: inline-flex;
   align-items: center;
@@ -2713,7 +2182,7 @@
   color: var(--modal-muted);
 }
 
-/* ---- the last slide: what Execute will produce ---------------------------- */
+
 .modal [data-slot="text"] {
   min-height: 14rem;
   max-height: 46vh;
@@ -2745,7 +2214,7 @@
   cursor: pointer;
 }
 
-/* ---- the footer ------------------------------------------------------------ */
+
 .modal [data-slot="nav"] {
   display: flex;
   flex-wrap: wrap;
@@ -2779,7 +2248,7 @@
 .modal[data-single] [data-slot="next"],
 .modal[data-single] [data-slot="readout"] { display: none; }
 
-/* ---- the zoom -------------------------------------------------------------- */
+
 .modal [data-slot="zoom"] {
   position: absolute;
   inset: 0;
@@ -2809,7 +2278,7 @@
 }
 .modal [data-slot="zoom"] button { cursor: pointer; }
 
-/* ---- the launcher ---------------------------------------------------------- */
+
 .modal-launch {
   position: fixed;
   right: var(--space-base);
@@ -2840,7 +2309,7 @@
 .modal-launch .btn { --btn-min-h: 44px; --btn-pad-y: var(--space-sm); --btn-pad-x: var(--space-base); }
 .modal-launch :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* ---- narrow ---------------------------------------------------------------- */
+
 @media (max-width: 760px) {
   .modal {
     width: 100vw;
@@ -2864,60 +2333,12 @@
   .modal *, .modal-launch * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* template website */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   website.css · v1.0.0 · a page someone lands on and reads down
 
-   Promoted 2026-09-27 from the first consumer site, where the header, hero,
-   sections and footer were inline. The class names are the ones that site
-   already used, so a consumer switches by adding the template class and
-   deleting its own copy of these rules. DESIGN.md Part 5.4 gives the regions:
 
-     nav       required   the nav-bar component: brand, nav links, actions
-     hero      required   .hero: title, one line, optional call to action
-     main      required   .section, one per anchored section; .section--band
-                          for a dark band; .card-grid inside either
-     appendix  optional   .appendix: method, provenance
-     footer    required   .site-footer: a closing line, link blocks, a coda
 
-   Template CSS sets composition. Colour, type, radius and motion all read
-   tokens. A band reads the field tokens (--field-bg, --field-ink), which stay
-   dark and light in every theme, never --color-text, which flips.
 
-   Markup
-     <div class="tpl tpl--website">
-       <header class="nav-bar site-header" data-component="nav-bar"><div class="inner">
-         <a class="brand" href="#/"><span class="brand-logo"> svg </span></a>
-         <nav><a class="active" href="#/">Work</a> <a href="#/about">About</a></nav>
-         <div class="header-actions"> theme toggle, template-menu </div>
-       </div></header>
-       <main id="main">
-         <section class="hero"><div class="container">
-           <h1>Title</h1><p class="hero-line">One line, with an <em>accent phrase</em>.</p>
-           <a class="cta" href="#work">See the work <span aria-hidden="true">&#8595;</span></a>
-         </div></section>
-         <section class="section" id="work"><div class="container">
-           <p class="section-eyebrow">Eyebrow</p><h2 class="section-title">Heading</h2>
-           <div class="card-grid"> project-card components </div>
-         </div></section>
-         <section class="section section--band" id="more"> ... </section>
-       </main>
-       <footer class="site-footer"><div class="container"> ... </div></footer>
-     </div>
 
-   At 375px: the hero and sections lose a step of padding; the card grid is one
-   column; the footer link blocks stack.
-   ============================================================================ */
-
-/* Every selector here opens with :where(.tpl--website), so the template adds
-   no specificity of its own. A rule the consuming site writes for the same
-   element wins, and a site that writes none gets these defaults. */
 
 :where(.tpl--website) {
   background: var(--color-bg);
@@ -2934,12 +2355,9 @@
 :where(.tpl--website) .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 :where(.tpl--website) .narrow { max-width: var(--reading); }
 
-/* ---- nav ----------------------------------------------------------------
-   The nav region is the nav-bar component (components/nav-bar), because the
-   same header sits on every template a site offers. This template places it
-   and sets nothing on it. */
 
-/* ---- hero --------------------------------------------------------------- */
+
+
 :where(.tpl--website) .hero {
   padding: calc(var(--space-3xl) + var(--space-lg)) 0 var(--space-3xl);
   text-align: center;
@@ -2962,8 +2380,7 @@
   color: var(--color-text-muted);
   text-wrap: balance;
 }
-/* The phrase a page names itself with: display face, a step up, in the accent
-   text colour, sitting on the line. */
+
 :where(.tpl--website) .hero .hero-line em {
   font-family: var(--font-display);
   font-style: italic;
@@ -2974,7 +2391,7 @@
   padding: 0 0.12em;
 }
 
-/* The call to action: a pill whose text and outline read one token. */
+
 :where(.tpl--website) .cta {
   display: inline-flex;
   align-items: center;
@@ -3005,7 +2422,7 @@
   :where(.tpl--website) .hero { padding: var(--space-2xl) 0 var(--space-xl); }
 }
 
-/* ---- main --------------------------------------------------------------- */
+
 :where(.tpl--website) .section {
   position: relative;
   padding: var(--space-3xl) 0;
@@ -3041,7 +2458,7 @@
   color: var(--color-text-muted);
 }
 
-/* A dark band. Everything on it reads the field tokens. */
+
 :where(.tpl--website) .section--band {
   background: var(--field-bg, var(--color-text));
   color: var(--field-ink, var(--color-text-inverse));
@@ -3050,7 +2467,7 @@
 :where(.tpl--website) .section--band .section-eyebrow,
 :where(.tpl--website) .section--band .section-lede { color: color-mix(in oklch, var(--field-ink, var(--color-text-inverse)) 78%, transparent); }
 
-/* The card grid. Cards are components; the grid only places them. */
+
 :where(.tpl--website) .card-grid {
   display: grid;
   gap: var(--space-lg);
@@ -3061,7 +2478,7 @@
   :where(.tpl--website) .section { padding: var(--space-2xl) 0; }
 }
 
-/* ---- appendix ------------------------------------------------------------ */
+
 :where(.tpl--website) .appendix {
   padding: var(--space-2xl) 0;
   border-top: var(--border-width) var(--border-style) var(--color-border);
@@ -3069,8 +2486,7 @@
   color: var(--color-text-muted);
 }
 
-/* ---- footer --------------------------------------------------------------
-   On the band ground in every style, so the page ends on the same beat. */
+
 :where(.tpl--website) .site-footer {
   padding: var(--space-3xl) 0 calc(var(--space-3xl) + var(--space-base));
   background: var(--field-bg, var(--color-text));
@@ -3131,61 +2547,12 @@
   :where(.tpl--website) * { transition-duration: 0ms !important; }
 }
 
-/* template wiki */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   wiki.css · v1.0.0 · explaining how a thing works, for a committed reader
 
-   Promoted 2026-09-27 from the design system's own reference page, whose
-   sidebar layout had already been reused once for a second project. The job,
-   from templates/CONTRACT.md: answer the question of someone who already
-   knows they want this. Length is fine; shape is not optional.
 
-   Regions
-     sidebar   required   .sidebar: brand, a sectioned nav of anchors, a back link
-     main      required   .main: anchored sections, each an h2, a lede, and
-                          definition rows, tables, callouts or prose
-     foot      optional   .foot: provenance, method, last checked
 
-   Template CSS sets composition. Colour, type, radius and motion read tokens.
 
-   Markup
-     <div class="tpl tpl--wiki">
-       <aside class="sidebar">
-         <p class="brand">Title <small>What this is</small></p>
-         <nav class="nav" aria-label="Sections">
-           <span class="nav-section">Start</span>
-           <a class="active" href="#one">One</a> <a href="#two">Two</a>
-         </nav>
-         <a class="back-link" href="../">Back</a>
-       </aside>
-       <main class="main">
-         <section class="wiki-section" id="one">
-           <h2>Heading</h2><p class="lede">One line.</p>
-           <dl class="defs">
-             <div class="def"><dt>Term</dt><dd>Definition.</dd></div>
-             <div class="def hasex"><dt>Term</dt><dd>Definition.
-               <span class="ex"><span class="exk">example</span><code>value</code></span></dd>
-               <a class="jump" href="#two">Two <span aria-hidden="true">&#8595;</span></a></div>
-           </dl>
-         </section>
-         <footer class="foot">Provenance.</footer>
-       </main>
-     </div>
 
-   Below 880px the sidebar moves above the main column and the nav becomes a
-   wrapping row of pills; section labels hide. The page scrolls; nothing
-   inside it does.
-   ============================================================================ */
-
-/* Every selector here opens with :where(.tpl--wiki), so the template adds
-   no specificity of its own. A rule the consuming site writes for the same
-   element wins, and a site that writes none gets these defaults. */
 
 :where(.tpl--wiki), :where(.tpl--wiki) *, :where(.tpl--wiki) *::before, :where(.tpl--wiki) *::after { box-sizing: border-box; }
 :where(.tpl--wiki) {
@@ -3200,7 +2567,7 @@
   letter-spacing: var(--tracking-body);
 }
 
-/* ---- sidebar ------------------------------------------------------------ */
+
 :where(.tpl--wiki) .sidebar {
   position: sticky;
   top: 0;
@@ -3273,7 +2640,7 @@
 }
 :where(.tpl--wiki) .sidebar .back-link:hover { background: var(--color-surface); color: var(--color-text); }
 
-/* ---- main --------------------------------------------------------------- */
+
 :where(.tpl--wiki) .main {
   width: 100%;
   max-width: 58rem;
@@ -3301,7 +2668,7 @@
   color: var(--color-accent-text, var(--color-accent-deep));
 }
 
-/* Definition rows: term, description, optional example and jump. */
+
 :where(.tpl--wiki) .defs { margin: 0 0 var(--space-lg); }
 :where(.tpl--wiki) .def {
   display: grid;
@@ -3363,7 +2730,7 @@
   color: var(--color-text-muted);
 }
 
-/* ---- narrow ------------------------------------------------------------- */
+
 @media (max-width: 880px) {
   :where(.tpl--wiki) { grid-template-columns: minmax(0, 1fr); }
   :where(.tpl--wiki) .sidebar {
@@ -3390,60 +2757,10 @@
   :where(.tpl--wiki) * { transition-duration: 0ms !important; }
 }
 
-/* template slides */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.4.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   slides.css · v1.4.0 · the stage, as templates/CONTRACT.md specifies it
 
-   1.2.0 (Megan, 2026-10-09: "no one should be making new buttons"): this
-   file no longer draws a button. Previous and Next are the button atom,
-   .btn.btn--outline.btn--icon with data-component="button". A deck's head
-   row (.deck-head, .deck-name, .deck-controls) is template CSS, and the
-   style menu goes in it, so no deck writes its own switcher. The .switchbar
-   rules are deprecated and stay only until no deck uses them; a deck that
-   still does fails check-page.mjs --render on its hand-made buttons.
 
-   1.1.0 (Megan, 2026-10-09: "kill the small mono eyebrows"): nothing on a
-   slide or its chrome is under 14px. The eyebrow, the act note, the style
-   switcher and the position read --text-body-sm, 14px or more in every
-   registered style, where they read --text-eyebrow (11 to 12px) and
-   --text-caption (12 to 13px). The spines that choose which slides a deck
-   has are templates/slides-spines.md.
 
-   Same version, same day: three patterns from templates/slides-spines.md get
-   layouts. .act-number (20, one figure as the whole slide), .act-table (21,
-   a small table that stacks on a phone instead of scrolling) and .act-more
-   (9, detail folded in place). Fixture: templates/_fixtures/slides-patterns.html,
-   with the style menu and light and dark.
-
-   Promoted 2026-09-24 from templates/_fixtures/slides.css, which said it was
-   the promotion candidate "if a second deck needs it". A consumer site's slides
-   view is that second deck. Both fixtures now link this file, so the fit gate
-   still proves it.
-
-   Every selector is scoped under .tpl--slides, and the viewport lock under
-   html:has(.tpl--slides), so a page that renders a deck as one of several
-   views loses its scroll only while the deck is on screen. The fixture version
-   set html and body globally, which a single-purpose deck can afford and a
-   page with a website view cannot.
-
-   This is template CSS, so it sets composition and nothing else: no colour, no
-   typeface, no shadow. Every visual value reads a semantic token.
-
-   The three rules that make it a stage rather than a page:
-
-     the deck root is 100dvh and does not grow
-     the chrome rows are fixed, the act region takes the remainder with
-       min-height: 0 and overflow: hidden
-     the chrome is one compact row at a height no style can change, because a
-       style that changes the stage height hands one style less room than
-       another and the fit gate then reads a style difference as a content one
-   ============================================================================ */
 
 html:has(.tpl--slides),
 html:has(.tpl--slides) body { height: 100%; margin: 0; overflow: hidden; }
@@ -3462,7 +2779,7 @@ html:has(.tpl--slides) body {
 
 .tpl--slides, .tpl--slides *, .tpl--slides *::before, .tpl--slides *::after { box-sizing: border-box; }
 
-/* ---- the stage ----------------------------------------------------------- */
+
 
 .tpl--slides.deck {
   height: 100dvh;
@@ -3471,15 +2788,9 @@ html:has(.tpl--slides) body {
   min-height: 0;
 }
 
-/* A host may put its own header in the deck as the first fixed row. It must
-   not grow, or the stage loses height to it. It also sits a layer above the
-   stage: the stage is positioned and comes later, so without this a menu
-   opening from the header draws under the slide and no pick lands on it
-   (found 2026-09-29, every item on the template and style menus). */
+
 .tpl--slides > .deck-head { flex: none; position: relative; z-index: 2; }
-/* The head row every deck carries: the deck's name on the left, the style menu
-   (components/style-menu) on the right. Fixed px height, so no style changes
-   the stage height. */
+
 .tpl--slides > .deck-head {
   height: 56px;
   display: flex;
@@ -3501,8 +2812,8 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .deck-controls { flex: none; display: flex; align-items: center; gap: var(--space-sm); }
 
-/* Fixed row. The height is in px on purpose: see the header note. */
-/* Deprecated 1.2.0: a deck puts style-menu in .deck-head instead. */
+
+
 .tpl--slides .switchbar {
   flex: none;
   height: 34px;
@@ -3540,7 +2851,7 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .switchbar button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Fixed row. */
+
 .tpl--slides .rail {
   flex: none;
   display: flex;
@@ -3554,7 +2865,7 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .rail span[data-on] { background: var(--color-accent); }
 
-/* The remainder. Nothing scrolls. */
+
 .tpl--slides .deck-stage {
   flex: 1 1 auto;
   min-height: 0;
@@ -3569,8 +2880,7 @@ html:has(.tpl--slides) body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  /* safe: an act taller than the stage starts at its top instead of losing its
-     title above the stage (2026-10-13: the title was "cut off on a phone") */
+  
   justify-content: safe center;
   gap: var(--space-sm);
   max-width: var(--max);
@@ -3608,7 +2918,7 @@ html:has(.tpl--slides) body {
   max-width: var(--reading);
 }
 
-/* The one supporting object an act is allowed. */
+
 .tpl--slides .act-object {
   margin: 0;
   padding: var(--space-md);
@@ -3622,20 +2932,14 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-object dd { margin: 0; font-size: var(--text-body); }
 .tpl--slides .act-object .stat { font-family: var(--font-display); font-size: var(--text-heading-lg); line-height: 1; color: var(--color-accent-deep, var(--color-accent)); }
 
-/* An image as the act's one object. It takes what the stage leaves after the
-   title and never pushes the act past it: the figure shrinks, the title does
-   not. Added 2026-09-24 for a consumer deck whose acts are case studies. */
+
 .tpl--slides .act-figure {
   flex: 0 1 auto;
   min-height: 0;
   margin: 0;
   display: flex;
 }
-/* The cap is in viewport units, not a percentage: a percentage of an
-   auto-height act resolves to nothing, so the image took its natural height
-   and a consumer's case-study acts measured 214% of the stage on the first
-   fit run, 2026-09-24. --act-figure-max lets a deck with a taller chrome
-   lower it. */
+
 .tpl--slides .act-figure img {
   max-width: 100%;
   max-height: var(--act-figure-max, 42dvh);
@@ -3647,10 +2951,7 @@ html:has(.tpl--slides) body {
   display: block;
 }
 
-/* ---- 20 · one number ---------------------------------------------------
-   One figure is the whole slide. The figure is the largest thing on screen,
-   the title says what it counts, and the source sits under it. A figure
-   without its source does not ship (the vault's no-fabricated-data rule). */
+
 .tpl--slides .act-figure-num {
   margin: 0;
   font-family: var(--font-display);
@@ -3667,11 +2968,7 @@ html:has(.tpl--slides) body {
   color: var(--color-text-muted);
 }
 
-/* ---- 21 · a small table --------------------------------------------------
-   Four columns and five rows at most; anything more is a fold or two slides.
-   The column the slide is about carries .is-key. Numbers align right. Below
-   600px each row stacks into label and value, because a slide never scrolls,
-   sideways included. */
+
 .tpl--slides .act-table {
   width: 100%;
   border-collapse: collapse;
@@ -3699,10 +2996,7 @@ html:has(.tpl--slides) body {
   .tpl--slides .act-table td::before { content: attr(data-label); font-size: var(--text-body-sm); color: var(--color-text-muted); text-align: left; }
 }
 
-/* ---- 9 · a fold ----------------------------------------------------------
-   What the presenter may need and the room does not. Closed, it is one pill
-   and the slide fits; open, its body takes the room the stage has left and
-   scrolls inside itself, never the page. */
+
 .tpl--slides .act-more { min-height: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
 .tpl--slides .act-more > summary {
   align-self: flex-start;
@@ -3721,10 +3015,8 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-more > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .tpl--slides .act-more > :not(summary) { margin: 0; min-height: 0; overflow: auto; font-size: var(--text-body); color: var(--color-text-muted); max-width: var(--reading); }
 
-/* Fixed row. */
-/* Height in px for the same reason as the switchbar: the buttons take the
-   style's face, and before this line the bar measured 5px taller in editorial
-   than in grid, so grid's stage was 5px shorter (a consumer deck, 2026-09-24). */
+
+
 .tpl--slides .deck-bar {
   flex: none;
   height: 56px;
@@ -3735,8 +3027,7 @@ html:has(.tpl--slides) body {
   padding: 0 var(--gutter);
   border-top: var(--border-width) var(--border-style) var(--color-border);
 }
-/* Previous and Next are the button atom (.btn.btn--outline.btn--icon); this
-   file sets only where they sit. */
+
 .tpl--slides .deck-pos {
   margin: 0;
   font-family: var(--font-mono, var(--font-body));
@@ -3744,29 +3035,16 @@ html:has(.tpl--slides) body {
   color: var(--color-text-faint);
 }
 
-/* ==========================================================================
-   1.3.0 (2026-10-13) · five deck kinds and the shared patterns
-   Asked 2026-10-13: "the setup should be a variation of slides... explainer slides...
-   setup slides... pitch deck slides... presentation slides... interaction
-   workshop slides". A deck names its kind on the root, data-kind="explainer |
-   setup | pitch | presentation | workshop"; templates/slides-spines.md gives
-   each kind its order of slides. The kind changes behaviour only where the job
-   needs it: a setup deck counts steps done (templates/slides.js). Patterns are
-   numbered as in the Figma doc "DOC / Slides · Patterns from two decks" and
-   built from the two decks it measured, Three Horizons for AI and the ICP
-   workshop reel. Every value reads a token.
-   ========================================================================== */
 
-/* An act arrives: it rises a little and fades in (slides.js sets data-enter). */
+
+
 .tpl--slides .act[data-enter] { animation: act-in var(--dur-slow) var(--ease) both; }
 @keyframes act-in { from { opacity: 0; transform: translateY(var(--space-sm)); } to { opacity: 1; transform: none; } }
-/* Parts of an act shown one press at a time (slides.js): Next shows the next
-   part before it moves on, so a framework or a set of answers builds in front
-   of the room. */
+
 .tpl--slides [data-reveal] { transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
 .tpl--slides [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(var(--space-xs)); visibility: hidden; }
 
-/* A kicker over a question or a script line, in the accent. */
+
 .tpl--slides .act-script {
   margin: 0;
   font-family: var(--font-eyebrow, var(--font-body));
@@ -3775,10 +3053,10 @@ html:has(.tpl--slides) body {
   text-transform: var(--eyebrow-case, uppercase);
   color: var(--color-accent-text, var(--color-accent));
 }
-/* Links a slide carries: each its own item, spaced, never run together. */
+
 .tpl--slides .act-links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
 .tpl--slides .act-links > li { min-width: 0; }
-/* Art: an image that fills its half of a split act. */
+
 .tpl--slides .act-art { margin: 0; min-height: 0; min-width: 0; position: relative; overflow: hidden; border-radius: var(--radius-lg); }
 .tpl--slides .act-art img, .tpl--slides .act-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--act-art-fit, cover); display: block; }
 .tpl--slides .act-chip {
@@ -3795,10 +3073,7 @@ html:has(.tpl--slides) body {
   color: var(--color-text);
 }
 
-/* ---- 1 · poster cover ------------------------------------------------------
-   The first screen, before anyone speaks: title, where, a date chip, one image,
-   a recording pill when it is recorded. The words sit on the style's band
-   (--field-bg, --field-ink), the image fills the other half. */
+
 .tpl--slides .act--cover {
   max-width: none;
   display: grid;
@@ -3822,9 +3097,7 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-rec::before { content: ""; width: 10px; height: 10px; border-radius: var(--radius-full); background: currentColor; }
 .tpl--slides .act--cover .act-chip { background: var(--field-ink); color: var(--field-bg); }
 
-/* ---- 2 · hosts split --------------------------------------------------------
-   Who is speaking, in one look: the picture on one half, one line per person
-   and one link each on the other. */
+
 .tpl--slides .act--hosts { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: stretch; }
 .tpl--slides .act--hosts .act-art { --act-art-fit: contain; }
 .tpl--slides .act--hosts .act-art img { object-position: 50% 100%; }
@@ -3834,9 +3107,7 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-people strong { font-family: var(--font-display); font-size: var(--text-heading-md); font-weight: var(--heading-weight, 700); }
 .tpl--slides .act-people span { color: var(--color-text-muted); }
 
-/* ---- 5 · prompt with copy -----------------------------------------------------
-   A question the room answers in chat: a script label, the question, one line
-   on how, a button that copies the question. Centred. */
+
 .tpl--slides .act--prompt { align-items: center; text-align: center; }
 .tpl--slides .act-question {
   margin: 0;
@@ -3850,9 +3121,7 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .act--prompt .act-claim { margin: 0 auto; }
 
-/* ---- 10 · cards with copy links -----------------------------------------------
-   Where to go next: one card per destination, one button copies every link for
-   the chat. On the band, centred. */
+
 .tpl--slides .act--next { gap: var(--space-xl); align-items: center; text-align: center; max-width: none; padding: var(--space-xl); border-radius: var(--radius-xl); background: var(--field-bg); color: var(--field-ink); }
 .tpl--slides .act--next .act-title { color: var(--field-ink); }
 .tpl--slides .act-cards { width: 100%; max-width: calc(var(--reading) * 1.5); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-md); text-align: left; }
@@ -3875,32 +3144,13 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-card [data-slot="where"] { font-weight: 700; overflow-wrap: anywhere; }
 .tpl--slides .act-card [data-slot="line"] { color: var(--color-text-muted); font-size: var(--text-body-sm); }
 
-/* ---- 13 · story opener --------------------------------------------------------
-   Where the idea came from: one moment in two to four sentences, a drawing of
-   that moment, and the takeaway as a script line. */
+
 .tpl--slides .act--story { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: stretch; }
 .tpl--slides .act--story .act-panel { align-self: center; }
 .tpl--slides .act--story .act-art { --act-art-fit: contain; background: var(--color-surface); }
 .tpl--slides .act-takeaway { margin: var(--space-sm) 0 0; padding-left: var(--space-md); border-left: 3px solid var(--color-accent); font-family: var(--font-display); font-size: var(--text-heading-md); line-height: var(--leading-display); }
 
-/* ---- 6 · chart drawn in steps (1.4.0) -----------------------------------------
-   A framework with parts, drawn as one chart in one place on every slide of a
-   section. Each Next press draws the next line in, left to right; lines already
-   drawn stay. Lines differ by pattern (solid, dashed, dotted), never colour
-   alone. The legend beside it carries a sample of each line; pressing an item
-   lights its part of the chart and draws it again (slides.js). Built from Three
-   Horizons for AI, slides 6 to 8.
-     <figure class="act-chart"><svg viewBox="..." role="img" aria-label="...">
-       <line class="chart-axis" data-for="y" .../>        axes, with data-for to light them
-       <rect class="chart-col" data-for="h1" .../>         a shaded column per part
-       <text class="chart-colt" data-for="h1">Horizon 1</text>
-       <path class="chart-line" data-line="1" data-for="h1" data-reveal d="..."/>
-       <text class="chart-label" data-for="h1">...</text>
-     </svg></figure>
-     <ul class="act-legend"><li><button type="button" data-for="h1">
-       <svg class="chart-swatch" viewBox="0 0 48 12"><path class="chart-line" data-line="1" d="M2 6 H46"/></svg>
-       <span>Horizon 1, how work runs today</span></button></li></ul>
-   A deck may set --chart-line-1, -2 and -3 to its own colours. */
+
 .tpl--slides .act--chart { max-width: none; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
 .tpl--slides .act-chart {
   --chart-line-1: var(--color-text);
@@ -3936,8 +3186,7 @@ html:has(.tpl--slides) body {
 .tpl--slides .chart-line[data-line="2"] { stroke: var(--chart-line-2, var(--color-accent)); stroke-dasharray: 16 9; }
 .tpl--slides .chart-line[data-line="3"] { stroke: var(--chart-line-3, var(--color-accent-deep, var(--color-text-muted))); stroke-dasharray: 1 11; stroke-width: 7; }
 
-/* Drawing in: a line marked data-reveal opens left to right when it is shown,
-   instead of the fade every other revealed part uses. */
+
 .tpl--slides .act-chart [data-reveal] { opacity: 1; transform: none; transition: clip-path calc(var(--dur-slow) * 3) var(--ease); clip-path: inset(-10px -10px -10px -10px); }
 .tpl--slides .act-chart [data-reveal]:not([data-shown]) { visibility: hidden; clip-path: inset(-10px 100% -10px -10px); }
 .tpl--slides .act-chart [data-redraw] { animation: chart-draw calc(var(--dur-slow) * 3) var(--ease); }
@@ -3945,10 +3194,10 @@ html:has(.tpl--slides) body {
 @keyframes chart-draw { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px -10px -10px -10px); } }
 @keyframes chart-draw-y { from { clip-path: inset(100% -10px -10px -10px); } to { clip-path: inset(-10px -10px -10px -10px); } }
 
-/* A legend item pressed: its part is lit, the rest of the chart steps back. */
+
 .tpl--slides .act-chart[data-focus] [data-for]:not([data-lit]):not(.chart-col):not(.chart-colt) { opacity: 0.18; }
 .tpl--slides .act-chart .chart-line[data-lit], .tpl--slides .act-chart .chart-part[data-lit] .chart-line { stroke-width: 7; }
-/* A part shown faint: the lines that are not this slide's subject. */
+
 .tpl--slides .act-chart [data-dim] { opacity: 0.35; }
 .tpl--slides .act-chart .chart-axis[data-lit] { stroke: var(--color-accent); stroke-width: 3; }
 
@@ -3980,41 +3229,29 @@ html:has(.tpl--slides) body {
 .tpl--slides .chart-swatch .chart-line[data-line="3"] { stroke-width: 5; }
 .tpl--slides .act-legend [data-slot="mark"] { width: 1.6rem; height: 0; border-top: 3px solid var(--color-text-faint); justify-self: start; }
 
-/* ---- a setup step -----------------------------------------------------------
-   One step someone does themselves: where it sits, the title, one line, the
-   prompt as a card with Copy beside it (copy-block, data-variant="prompt"), the
-   step's links, and Done. In a setup deck the rail is the step list: a step
-   marked done fills its tick (slides.js). */
+
 .tpl--slides .act--step { gap: var(--space-md); }
 .tpl--slides .act--step .copy-block { width: 100%; }
 .tpl--slides .act-step-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
 .tpl--slides .act-done { flex: none; }
 .tpl--slides .deck-done { color: var(--color-text-muted); white-space: nowrap; }
-/* A setup deck is read alone, often on a phone, not shown to a room, so its one
-   exception to "nothing scrolls": a step taller than the stage scrolls inside
-   the stage, the header and bar stay put, and an opened prompt grows with it
-   rather than scrolling in a box of its own. Measured 2026-10-13 on the
-   a 13-step setup deck: at 375 by 667, 10 of 13 steps ran past the stage and cut
-   off Mark done. */
+
 .tpl--slides.deck[data-kind="setup"] .act { overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--space-xs); }
 .tpl--slides.deck[data-kind="setup"] .copy-block[data-open] [data-slot="text"] { max-height: none; overflow: visible; }
-/* With the review layer's floating button on the page, a scrolled step ends with
-   room for it, so it never sits on Mark done (found at 375 by 667, step 12). */
+
 html:has(.review-layer-toggle[data-float]) .tpl--slides.deck[data-kind="setup"] .act { padding-bottom: calc(var(--btn-min-h, 48px) + var(--space-md)); }
 .tpl--slides.deck[data-kind="setup"] .rail span { height: 4px; border-radius: var(--radius-full); }
 .tpl--slides.deck[data-kind="setup"] .rail span[data-on] { background: var(--color-border-strong); }
 .tpl--slides.deck[data-kind="setup"] .rail span[data-done] { background: var(--color-accent); }
 
-/* What a setup deck leaves the reader able to ask for: one short prompt card
-   each, side by side, and an item not built yet with its chip instead of Copy. */
+
 .tpl--slides .act-commands { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-sm); }
 .tpl--slides .act-commands .copy-block { --copyblock-pad: var(--space-md); }
 
-/* A page with the review layer floats its open button above the deck bar, not on
-   top of Next (review-layer 1.1.1). 56px is the bar's fixed height, above. */
+
 html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var(--space-sm)); }
 
-/* Split acts stack on a phone: the picture becomes a band above the words. */
+
 @media (max-width: 759.98px) {
   .tpl--slides .act--chart { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .tpl--slides .act-chart > svg { max-height: 34dvh; }
@@ -4032,50 +3269,12 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   .tpl--slides * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
 
-/* template links */
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   links.css · v1.1.0 · a destination handed to someone, usually on a phone
 
-   Promoted 2026-09-26 from the first consumer site's links view, where it was
-   inline. DESIGN.md Part 5.5 gives the regions:
 
-     identity   required   mark, title, one line
-     actions    optional   at most two buttons, one primary
-     links      required   the link-library component
-     footer     optional   short form
 
-   This is template CSS, so it sets composition and nothing else: no colour, no
-   typeface, no shadow of its own. Every visual value reads a semantic token,
-   and the link list itself is components/link-library, styled by its own
-   --llib-* surface. The block at the bottom maps that surface onto layer 2 so
-   the list follows the style and the theme like everything else.
 
-   Markup
-     <main class="tpl tpl--links">
-       <div class="links-inner">
-         <header class="links-id">
-           <span class="links-mark" aria-hidden="true"> svg </span>
-           <h1>Name</h1>
-           <p>One line.</p>
-         </header>
-         <div class="links-actions"> one or two buttons </div>   optional
-         ... link-library markup ...
-         <footer class="links-foot"> short footer </footer>       optional
-       </div>
-     </main>
 
-   At 375px: unchanged. The column is the phone width already.
-   ============================================================================ */
-
-/* Every selector here opens with :where(.tpl--links), so the template adds
-   no specificity of its own. A rule the consuming site writes for the same
-   element wins, and a site that writes none gets these defaults. */
 
 :where(.tpl--links), :where(.tpl--links) *, :where(.tpl--links) *::before, :where(.tpl--links) *::after { box-sizing: border-box; }
 :where(.tpl--links) {
@@ -4089,8 +3288,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   line-height: var(--leading-body);
 }
 
-/* One column. 35rem holds a thumbnail, a two-line label and the arrow on a
-   desktop without the rows turning into a table. */
+
 :where(.tpl--links) .links-inner { max-width: 35rem; margin: 0 auto; }
 
 :where(.tpl--links) .links-id { text-align: center; margin-bottom: var(--space-xl); }
@@ -4130,13 +3328,10 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   color: var(--color-text-faint);
 }
 
-/* Rows are tappable at 56px minimum (DESIGN.md 5.5). Directory rows carry
-   their own 64px grid; this covers the plain list. */
+
 :where(.tpl--links) .llib-item > a:not(.llib-row) { display: flex; align-items: center; min-height: 56px; }
 
-/* link-library 2.0.0 reads layer 2 by default, so this template maps nothing
-   onto it. Until 1.1.0 of this file a --llib-* map sat here; it is gone
-   because the component now carries it. */
+
 
 </style>
 <style id="link-library">
@@ -4166,7 +3361,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
 .llib.is-live .llib-controls{display:flex}
 .llib-chips{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
 
-/* The gallery chip, followed rather than reinterpreted. */
+
 .llib-chip{padding:var(--space-xs) var(--space-base);border:var(--llib-bw) solid var(--llib-rule);border-radius:var(--radius-full);
   background:var(--llib-paper);font-family:var(--llib-mono);font-size:var(--text-caption);
   letter-spacing:0.04em;color:var(--llib-ink-soft);cursor:pointer;
@@ -4174,8 +3369,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   white-space:nowrap;display:inline-flex;align-items:center;gap:var(--space-xs);line-height:1.2}
 .llib-chip:hover{border-color:var(--llib-ink);color:var(--llib-ink)}
 .llib-chip:focus-visible{outline:2px solid var(--llib-accent);outline-offset:2px}
-/* Selected state is a class. aria-pressed rides alongside it for screen
-   readers rather than doing the painting. */
+
 .llib-chip.active{background:var(--llib-ink);color:var(--llib-cream);border-color:var(--llib-ink)}
 .llib-count-n{font-size:var(--text-caption);color:var(--llib-ink-softer);margin-left:2px}
 .llib-chip.active .llib-count-n{color:var(--llib-cream);opacity:0.75}
@@ -4193,8 +3387,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
 .llib-search input::placeholder{color:var(--llib-ink-softer)}
 .llib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* The active-filters panel names what is being filtered, each filter
-   removable. Without it a narrowed list looks like a short list. */
+
 .llib-af{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;padding:var(--space-sm) var(--space-base);
   background:var(--llib-wash);border:var(--llib-bw) dashed var(--llib-accent);
   border-radius:var(--radius-lg);margin-bottom:var(--space-base)}
@@ -4211,8 +3404,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
 .llib-af-x:hover{opacity:0.82}
 .llib-af-x:focus-visible{outline:2px solid var(--llib-ink);outline-offset:2px}
 
-/* ink-soft, not ink-softer: ink-softer measured 4.35:1 against a 4.5 floor on
-   a cream card, 2026-08-31. */
+
 .llib-count{font-family:var(--llib-mono);font-size:var(--text-caption);color:var(--llib-ink-soft);margin-bottom:var(--space-base)}
 .llib:not(.is-live) .llib-count{display:none}
 
@@ -4232,7 +3424,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   border:var(--llib-bw) dashed var(--llib-rule);border-radius:var(--radius-lg);padding:var(--space-base)}
 .llib-empty[hidden]{display:none}
 
-/* ---- directory layout: opt-in with html(groups, { layout: 'directory' }) */
+
 .llib--dir .llib-controls{flex-direction:column;align-items:stretch;gap:var(--space-md)}
 .llib--dir .llib-search{max-width:none;flex-basis:auto}
 .llib--dir .llib-search input{font-family:inherit;font-size:var(--text-body);letter-spacing:0;
@@ -4241,8 +3433,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   line-height:1;padding:3px 6px;border:var(--llib-bw) solid var(--llib-rule);border-radius:var(--radius-sm);
   color:var(--llib-ink-soft);pointer-events:none}
 .llib--dir .llib-chips{gap:var(--space-sm)}
-/* In the directory the chips are navigation, not metadata, so they take the
-   body face, and the selected one takes the accent with its own ink. */
+
 .llib--dir .llib-chip{font-family:inherit;font-size:var(--text-body-sm);letter-spacing:0;padding:var(--space-sm) var(--space-base);
   min-height:40px;color:var(--llib-ink-soft)}
 .llib--dir .llib-chip:hover{border-color:var(--llib-accent);color:var(--llib-ink)}
@@ -4250,8 +3441,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
   color:var(--llib-on-accent);font-weight:600}
 .llib--dir .llib-chip.active .llib-count-n{color:inherit;opacity:0.8}
 .llib--dir .llib-count-n{font-family:var(--llib-mono);font-size:var(--text-caption)}
-/* All and Escape already clear, so the Clear button stays in the markup and
-   is hidden here. */
+
 .llib--dir .llib-chip--clear{display:none}
 .llib--dir .llib-af,.llib--dir .llib-count{display:none}
 .llib--dir .llib-groups{grid-template-columns:1fr;gap:var(--space-lg)}
@@ -4293,7 +3483,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
 }
 </style>
 <style id="prompt-window">
-/* lifted from Cuts/frames/20260522_cassandra-voice-memo_handoff-landing.html */
+
 .prompt-wrap {
   border: 2px solid var(--ink);
   border-radius: 12px;
@@ -4351,8 +3541,7 @@ html:has(.tpl--slides .deck-bar) { --review-layer-toggle-bottom: calc(56px + var
 </style>
 <style id="page">
 [data-tpl][hidden]{display:none !important}
-/* The page opens in the default style and the reader's saved style lands a moment later; without this every
-   colour fades between the two (the Noble Founder frame's fix, 2026-10-01). */
+
 html.vt-settling *,html.vt-settling *::before,html.vt-settling *::after{transition:none !important}
 body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}
 .skip{position:absolute;left:-9999px;top:var(--space-sm);z-index:100;padding:var(--space-sm) var(--space-base);background:var(--color-surface);color:var(--color-text);border:var(--border-width) var(--border-style) var(--color-border-strong);border-radius:var(--radius-md)}
@@ -4360,7 +3549,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg{max-width:100%}
 
-/* ---- the bar: the design system's nav-bar, with a two-line wordmark ---- */
+
 #bar .brand{gap:var(--space-sm)}
 #bar .brand-logo{width:var(--space-xl);height:var(--space-xl)}
 #bar .brand-text{display:flex;flex-direction:column;gap:var(--space-xs);line-height:1.1}
@@ -4368,11 +3557,10 @@ svg{max-width:100%}
 #bar .brand-sub{font-family:var(--font-body);font-size:var(--text-caption);color:var(--color-text-muted);white-space:nowrap}
 #bar nav a[aria-current]{color:var(--color-accent-text,var(--color-accent-deep))}
 #style-slot{display:flex;align-items:center;gap:var(--space-sm)}
-/* At 375 the actions are four 44px controls (theme, style, template, menu). With the wordmark beside them they ran
-   26 to 34px past the edge (measured 2026-10-01), so below 480px the brand is the mark alone; the link keeps its label. */
+
 @media (max-width:480px){#bar .brand-text{display:none}}
 
-/* ---- the breadcrumb, the content path, above the title ---- */
+
 .crumb-row{position:sticky;top:var(--bar-h,0);z-index:40;background:var(--color-bg);border-bottom:var(--border-width) var(--border-style) var(--color-border);font-family:var(--font-body)}
 .crumb-row[hidden]{display:none}
 .crumbs{box-sizing:border-box;max-width:var(--max);margin:0 auto;padding:var(--space-sm) var(--gutter)}
@@ -4386,7 +3574,7 @@ svg{max-width:100%}
 .tpl--wiki .crumbs,.tpl--links .crumbs{max-width:none;margin:0;padding:0 0 var(--space-base)}
 .tpl--slides .crumb-row{position:static}
 @media (max-width:600px){
-  /* the bar slides away on a scroll down here (nav-bar 1.2.0), so the trail holds the top, as on the Noble Founder frame */
+  
   .crumb-row{top:0}
   .crumbs li:not([data-parent]){display:none}
   .crumbs li::before{display:none}
@@ -4395,30 +3583,26 @@ svg{max-width:100%}
 [data-loc]{scroll-margin-top:calc(var(--bar-h,0px) + var(--space-3xl))}
 .is-target{outline:2px solid var(--color-accent);outline-offset:4px;border-radius:var(--radius-md)}
 
-/* ---- shared card surface for the page's own parts ---- */
+
 .stage,.art,.rule,.dl,.stat-run,.callout{background:var(--color-surface);color:var(--color-text);
   border:var(--card-border,var(--border-width) var(--border-style) var(--color-border-strong));
   border-radius:var(--card-radius,var(--radius-md));box-shadow:var(--card-shadow,var(--shadow-rest))}
 
-/* ---- website: hero ---- */
+
 .tpl--website .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-md);margin-top:var(--space-xl)}
 .hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-md) var(--space-xl);list-style:none;margin:var(--space-2xl) 0 0;padding:0;
   font-family:var(--font-mono);font-size:var(--text-caption);letter-spacing:var(--tracking-eyebrow);text-transform:var(--eyebrow-case);color:var(--color-text-muted)}
 .hero-facts li{display:flex;align-items:center;gap:var(--space-sm)}
 .hero-facts li::before{content:"";width:var(--space-sm);height:var(--space-sm);border-radius:var(--radius-full);background:var(--color-brand,var(--color-accent))}
-/* Widths, Megan 2026-10-02: "still weird width.. should all have max width". Measured at 1440: the hero ran three
-   widths (title 1192, line 595, buttons centred between) and the sections two (cards 1192, steps, callout and
-   limits 720 against the left edge). Now: one content width for every section, 1040 inside the gutter, and one
-   760 column for everything in the hero. Section ledes keep the reading measure, as prose. */
+
 .tpl--website{--max:calc(1040px + 2 * var(--gutter))}
 .tpl--website .hero .container>*{max-width:760px;margin-left:auto;margin-right:auto}
-/* The eyebrow names the product: a step up from a section eyebrow, in the accent text colour, which is the brand
-   orange in Ember dark and its AA-safe deeper orange in Ember light (the brand itself is 2.40:1 there). */
+
 .tpl--website .hero .hero-eyebrow{margin:0 auto var(--space-base);text-align:center;font-size:var(--text-body);font-weight:600;
   letter-spacing:var(--tracking-eyebrow);color:var(--color-accent-text,var(--color-accent))}
 .hero-more{display:flex;justify-content:center;margin:var(--space-base) 0 0}
 
-/* ---- the commands, set big ---- */
+
 .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-base);list-style:none;margin:0;padding:0}
 @media(min-width:600px){.cmds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.cmds{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -4429,7 +3613,7 @@ svg{max-width:100%}
 .cmd-soon{background:transparent;border-style:dashed}
 .cmd-soon code{font-family:var(--font-display);color:var(--color-text)}
 
-/* ---- stage rail: read, choose, make, deliver ---- */
+
 .stages{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl);list-style:none;margin:0;padding:0}
 @media(min-width:900px){.stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stage{position:relative;display:flex;flex-direction:column;gap:var(--space-md);min-width:0;padding:var(--space-lg)}
@@ -4440,7 +3624,7 @@ svg{max-width:100%}
 .stage .stage-out{font-family:var(--font-mono);font-size:var(--text-caption);color:var(--color-accent-text,var(--color-accent-deep))}
 .stage .stage-btn{align-self:flex-start}
 .stage-you{background:var(--color-accent-soft)}
-/* storyboard panels: a 16:9 frame per stage with its shot number, drawn on the panel's muted ink */
+
 .panel{position:relative;aspect-ratio:16/9;border:var(--border-width) var(--border-style) var(--color-border-strong,var(--color-border));
   border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text-muted);overflow:hidden}
 .panel svg{display:block;width:100%;height:100%}
@@ -4461,7 +3645,7 @@ svg{max-width:100%}
 .chips span{color:var(--color-text-muted);background:transparent;border-style:dashed}
 .front-door{margin:var(--space-2xl) 0 0;padding:var(--space-base) var(--space-lg);border-left:var(--space-xs) solid var(--color-accent);background:var(--color-accent-soft);color:var(--color-text);font-size:var(--text-body-sm)}
 
-/* ---- phases: whose turn it is, on the band ---- */
+
 .phases{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl);list-style:none;margin:0;padding:0}
 @media(min-width:900px){.phases{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .phase{position:relative;min-width:0;padding:var(--space-lg);border:var(--border-width) var(--border-style) color-mix(in oklch,var(--field-ink,var(--color-text-inverse)) 30%,transparent);border-radius:var(--radius-md)}
@@ -4474,7 +3658,7 @@ svg{max-width:100%}
 .phase:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:calc(var(--space-xl) * -.9);transform:translateX(-50%);font-family:var(--font-mono);font-size:var(--text-body-lg);line-height:1;color:var(--field-ink,var(--color-text-inverse))}
 @media(min-width:900px){.phase:not(:last-child)::after{content:"\2192";left:auto;bottom:auto;right:calc(var(--space-xl) * -.8);top:50%;transform:translateY(-50%)}}
 
-/* ---- download card ---- */
+
 .dl{display:grid;gap:var(--space-lg);margin-top:var(--space-2xl);padding:var(--space-xl)}
 @media(min-width:800px){.dl{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-2xl)}}
 .dl p{margin:0;color:var(--color-text-muted)}
@@ -4490,7 +3674,7 @@ svg{max-width:100%}
 .cmd .copy-btn:hover{background:var(--color-accent-soft)}
 .cmd .copy-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 
-/* ---- stepper: one column, each step says who does it ---- */
+
 .stepper{list-style:none;margin:0;padding:0}
 .step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 var(--space-base);padding-bottom:var(--space-2xl)}
 .step::before{content:"";position:absolute;left:21px;top:48px;bottom:var(--space-sm);width:2px;background:var(--color-border)}
@@ -4509,7 +3693,7 @@ svg{max-width:100%}
 .callout p{margin:0;color:var(--color-text)}
 .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-md);margin:var(--space-2xl) 0 0}
 
-/* ---- what a run leaves behind ---- */
+
 .get{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2xl)}
 @media(min-width:960px){.get{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 .filetree{margin:0;padding:var(--space-lg);background:var(--field-bg,var(--color-text));color:var(--field-ink,var(--color-text-inverse));border-radius:var(--radius-md);
@@ -4536,7 +3720,7 @@ svg{max-width:100%}
 .stat-run dd{order:1;margin:0;font-family:var(--font-display);font-size:var(--text-heading-lg);line-height:1;color:var(--color-accent-text,var(--color-accent-deep))}
 .stat-src{margin:var(--space-md) 0 0;font-family:var(--font-mono);font-size:var(--text-eyebrow);color:var(--color-text-muted)}
 
-/* ---- the tool directory: the design system's tool-list, grouped by stage ---- */
+
 .tgroup{margin:0 0 var(--space-2xl)}
 .tgroup:last-child{margin-bottom:0}
 .tgroup-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-sm) var(--space-base);margin:0 0 var(--space-md)}
@@ -4549,7 +3733,7 @@ svg{max-width:100%}
 .tool-list .io b{font-weight:700;color:var(--color-accent-text,var(--color-accent-deep));letter-spacing:0.06em;text-transform:uppercase;margin-right:var(--space-xs)}
 .tools-note{margin:calc(var(--space-base) * -1) 0 var(--space-xl);font-family:var(--font-mono);font-size:var(--text-caption);color:var(--color-text-muted)}
 
-/* ---- the four rules, and the limits ---- */
+
 .rules{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-lg);list-style:none;margin:0;padding:0}
 @media(min-width:720px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1040px){.rules{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -4562,7 +3746,7 @@ svg{max-width:100%}
 .limits li{padding:var(--space-md) 0;border-bottom:var(--border-width) var(--border-style) var(--color-border);font-size:var(--text-body-sm);color:var(--color-text-muted)}
 .limits li b{color:var(--color-text);font-weight:700}
 
-/* ---- footer channels, on the band ---- */
+
 .chan{display:flex;flex-wrap:wrap;gap:var(--space-sm);list-style:none;margin:0;padding:0}
 .chan a{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-full);color:var(--field-ink,var(--color-text-inverse));
   border:var(--border-width) var(--border-style) color-mix(in oklch,var(--field-ink,var(--color-text-inverse)) 35%,transparent);transition:border-color var(--dur-fast) var(--ease)}
@@ -4572,7 +3756,7 @@ svg{max-width:100%}
 .wiki-chan a{color:var(--color-text);border-color:var(--color-border-strong)}
 .wiki-chan a:hover{border-color:var(--color-accent)}
 
-/* ---- prompts fold away. The window is the vault frame's, its names mapped onto layer 2 ---- */
+
 .pw{margin-top:var(--space-md)}
 .pw summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:var(--text-caption);letter-spacing:0.08em;
   text-transform:uppercase;color:var(--color-accent-text,var(--color-accent-deep));border:var(--border-width) var(--border-style) var(--color-accent-text,var(--color-accent-deep));border-radius:var(--radius-sm);padding:0 var(--space-md)}
@@ -4581,16 +3765,15 @@ svg{max-width:100%}
 .pw[open] summary::before{content:"- "}
 .pw[open] summary{background:var(--color-accent-text,var(--color-accent-deep));color:var(--color-text-inverse)}
 .pw summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-/* --butter is the copy button's ground. On the brand colour its dark label measured 2.90:1 in editorial and 3.88:1 in
-   galaxy (light), so it takes the band's ink instead, which every style keeps light against the band. */
+
 .prompt-wrap{--ink:var(--field-bg,var(--color-text));--paper:var(--field-ink,var(--color-text-inverse));--butter:var(--field-ink,var(--color-text-inverse));
   --butter-soft:color-mix(in oklch,var(--field-ink,var(--color-text-inverse)) 82%,var(--field-bg,var(--color-text)));--sage:color-mix(in oklch,var(--field-ink,var(--color-text-inverse)) 68%,var(--field-bg,var(--color-text)));margin-top:var(--space-base)}
-/* the copied state's label: the frame paints it --paper, which is light, and its ground --sage is light here too (1.66 to 1.78:1 in the dark themes) */
+
 .prompt-bar .copy-btn.copied{color:var(--field-bg,var(--color-text))}
 .prompt-body pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .prompt-bar .copy-btn{min-height:44px;color:var(--field-bg,var(--color-text))}
 
-/* ---- wiki: the sidebar sits under the bar, not behind it ---- */
+
 @media (min-width:881px){.tpl--wiki .sidebar{top:var(--bar-h,0);height:calc(100dvh - var(--bar-h,0px))}}
 .tpl--wiki{min-height:calc(100dvh - var(--bar-h,0px))}
 .tpl--wiki .wiki-section{scroll-margin-top:calc(var(--bar-h,0px) + var(--space-lg))}
@@ -4599,7 +3782,7 @@ svg{max-width:100%}
 .tpl--wiki .filetree{margin-bottom:var(--space-lg)}
 .tpl--wiki .pw{margin-top:var(--space-sm)}
 
-/* ---- slides: the bar is the deck's first fixed row ---- */
+
 .tpl--slides .deck-head{flex:none}
 .tpl--slides .nav-bar{position:static}
 .tpl--slides .act-object dd{color:var(--color-text-muted)}
@@ -4608,19 +3791,15 @@ svg{max-width:100%}
 .tpl--slides .deck-bar button[disabled]{opacity:.4;cursor:default}
 .tpl--slides .act-links{display:flex;flex-wrap:wrap;gap:var(--space-md);margin-top:var(--space-sm)}
 
-/* ---- the example preview: the modal component's dialog shell with a page in its middle row ---- */
+
 .vt-preview .vt-frame{min-height:0;background:var(--color-surface)}
 .vt-preview iframe{display:block;width:100%;height:100%;border:0}
 
-/* ---- links: each group on a card so the ground reads darker, as on the other sites ---- */
+
 .tpl--links .llib-group{background:var(--color-surface);border:var(--border-width) var(--border-style) var(--color-border);border-radius:var(--radius-md);padding:var(--space-sm) var(--space-xs)}
 </style>
 <script>
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* ============================================================================
    template-menu · behaviour · v1.1.0
@@ -4671,11 +3850,7 @@ svg{max-width:100%}
 
 </script>
 <script>
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.1
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* ============================================================================
    style-menu · behaviour · v1.0.1 · component
@@ -5086,11 +4261,7 @@ svg{max-width:100%}
     <a class="btn" data-component="button" id="vt-preview-open" href="#" target="_blank" rel="noopener"><span data-slot="label">Open full page</span><span data-slot="glyph" aria-hidden="true">&#8599;</span></a></footer>
 </dialog>
 <script>
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.3.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* ============================================================================
    nav-bar · v1.3.0 · behavior

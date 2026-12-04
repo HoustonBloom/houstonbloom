@@ -1,10 +1,4 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/events-board/behavior.js
-   version  1.0.0
-   refresh  node sync.mjs events-board "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* events-board 1.0.0 behaviour: See poster swaps a poster in front of its sticky. The arrows step one poster at a time, grey out at each end, and hide
    while every poster already fits. Without this script the track still scrolls by swipe or trackpad. */

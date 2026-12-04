@@ -1,8 +1,4 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.2.2
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* ============================================================================
    activity-map.js · v1.2.2 · the runtime for templates/activity-map.css

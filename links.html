@@ -71,7 +71,7 @@
 .llib.is-live .llib-controls{display:flex}
 .llib-chips{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
 
-/* The gallery chip, followed rather than reinterpreted. */
+
 .llib-chip{padding:var(--space-xs) var(--space-base);border:var(--llib-bw) solid var(--llib-rule);border-radius:var(--radius-full);
   background:var(--llib-paper);font-family:var(--llib-mono);font-size:var(--text-caption);
   letter-spacing:0.04em;color:var(--llib-ink-soft);cursor:pointer;
@@ -79,8 +79,7 @@
   white-space:nowrap;display:inline-flex;align-items:center;gap:var(--space-xs);line-height:1.2}
 .llib-chip:hover{border-color:var(--llib-ink);color:var(--llib-ink)}
 .llib-chip:focus-visible{outline:2px solid var(--llib-accent);outline-offset:2px}
-/* Selected state is a class. aria-pressed rides alongside it for screen
-   readers rather than doing the painting. */
+
 .llib-chip.active{background:var(--llib-ink);color:var(--llib-cream);border-color:var(--llib-ink)}
 .llib-count-n{font-size:var(--text-caption);color:var(--llib-ink-softer);margin-left:2px}
 .llib-chip.active .llib-count-n{color:var(--llib-cream);opacity:0.75}
@@ -98,8 +97,7 @@
 .llib-search input::placeholder{color:var(--llib-ink-softer)}
 .llib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* The active-filters panel names what is being filtered, each filter
-   removable. Without it a narrowed list looks like a short list. */
+
 .llib-af{display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;padding:var(--space-sm) var(--space-base);
   background:var(--llib-wash);border:var(--llib-bw) dashed var(--llib-accent);
   border-radius:var(--radius-lg);margin-bottom:var(--space-base)}
@@ -116,8 +114,7 @@
 .llib-af-x:hover{opacity:0.82}
 .llib-af-x:focus-visible{outline:2px solid var(--llib-ink);outline-offset:2px}
 
-/* ink-soft, not ink-softer: ink-softer measured 4.35:1 against a 4.5 floor on
-   a cream card, 2026-08-31. */
+
 .llib-count{font-family:var(--llib-mono);font-size:var(--text-caption);color:var(--llib-ink-soft);margin-bottom:var(--space-base)}
 .llib:not(.is-live) .llib-count{display:none}
 
@@ -137,7 +134,7 @@
   border:var(--llib-bw) dashed var(--llib-rule);border-radius:var(--radius-lg);padding:var(--space-base)}
 .llib-empty[hidden]{display:none}
 
-/* ---- directory layout: opt-in with html(groups, { layout: 'directory' }) */
+
 .llib--dir .llib-controls{flex-direction:column;align-items:stretch;gap:var(--space-md)}
 .llib--dir .llib-search{max-width:none;flex-basis:auto}
 .llib--dir .llib-search input{font-family:inherit;font-size:var(--text-body);letter-spacing:0;
@@ -146,8 +143,7 @@
   line-height:1;padding:3px 6px;border:var(--llib-bw) solid var(--llib-rule);border-radius:var(--radius-sm);
   color:var(--llib-ink-soft);pointer-events:none}
 .llib--dir .llib-chips{gap:var(--space-sm)}
-/* In the directory the chips are navigation, not metadata, so they take the
-   body face, and the selected one takes the accent with its own ink. */
+
 .llib--dir .llib-chip{font-family:inherit;font-size:var(--text-body-sm);letter-spacing:0;padding:var(--space-sm) var(--space-base);
   min-height:40px;color:var(--llib-ink-soft)}
 .llib--dir .llib-chip:hover{border-color:var(--llib-accent);color:var(--llib-ink)}
@@ -155,8 +151,7 @@
   color:var(--llib-on-accent);font-weight:600}
 .llib--dir .llib-chip.active .llib-count-n{color:inherit;opacity:0.8}
 .llib--dir .llib-count-n{font-family:var(--llib-mono);font-size:var(--text-caption)}
-/* All and Escape already clear, so the Clear button stays in the markup and
-   is hidden here. */
+
 .llib--dir .llib-chip--clear{display:none}
 .llib--dir .llib-af,.llib--dir .llib-count{display:none}
 .llib--dir .llib-groups{grid-template-columns:1fr;gap:var(--space-lg)}

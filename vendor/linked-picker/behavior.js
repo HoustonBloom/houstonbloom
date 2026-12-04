@@ -1,10 +1,4 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/linked-picker/behavior.js
-   version  1.1.0
-   refresh  node sync.mjs linked-picker "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
+
 
 /* ============================================================================
    linked-picker · behaviour · v1.1.0

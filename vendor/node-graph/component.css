@@ -1,38 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  2.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   node-graph · v2.1.0 · component
 
-   The map of an activity-map, drawn by a port of the Node App Template engine
-   (behavior.js has the full list of what it inherits). This file styles the
-   HTML around the canvas: the zoom column, the hint line, and the hidden
-   list of node buttons that a keyboard or a screen reader uses. The canvas
-   itself reads its colours from tokens at draw time.
 
-   Encoding, per templates/activity-map.md and the template's own rule:
-     fill + shape  category. Colour is never alone: each category carries a
-                   shape (circle, square, triangle, star by series, or the
-                   category's own `shape`)
-     size          entries up to the current position
-     ring          worked on the current day, in the node's own colour
-     distance      with `rings`, the circle of involvement: how close to the work
-                   (2.1.0, opt in). Without rings the guides are decoration.
-   The rail's category list is the key: it draws the same shapes in the
-   same colours, beside live counts.
-
-   Token surface, falling back to layer 2:
-     --map-cat-1..4   category colours, set by the style on the page, never
-                      on this element (a declaration here would shadow them)
-   The canvas also reads --color-bg (label halo, dot outline), --color-text
-   (labels, hub), --color-border (orbit guides) and --font-body.
-
-   At 375px the zoom column stays, the hint line hides (a phone has no
-   scroll wheel to explain), and labels thin by priority on their own.
-   ============================================================================ */
 
 .node-graph {
   position: relative;
@@ -90,8 +58,7 @@
   pointer-events: none;
 }
 
-/* The accessible mirror: off screen until a keyboard lands in it, then a
-   compact strip at the top of the map so the focused button is visible. */
+
 .node-graph [data-slot="a11y"] {
   position: absolute;
   width: 1px;

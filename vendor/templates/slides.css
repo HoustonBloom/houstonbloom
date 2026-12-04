@@ -1,58 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/templates/slides.css
-   version  1.2.0
-   refresh  node sync.mjs --template slides "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   slides.css · v1.2.0 · the stage, as templates/CONTRACT.md specifies it
 
-   1.2.0 (Megan, 2026-10-09: "no one should be making new buttons"): this
-   file no longer draws a button. Previous and Next are the button atom,
-   .btn.btn--outline.btn--icon with data-component="button". A deck's head
-   row (.deck-head, .deck-name, .deck-controls) is template CSS, and the
-   style menu goes in it, so no deck writes its own switcher. The .switchbar
-   rules are deprecated and stay only until no deck uses them; a deck that
-   still does fails check-page.mjs --render on its hand-made buttons.
 
-   1.1.0 (Megan, 2026-10-09: "kill the small mono eyebrows"): nothing on a
-   slide or its chrome is under 14px. The eyebrow, the act note, the style
-   switcher and the position read --text-body-sm, 14px or more in every
-   registered style, where they read --text-eyebrow (11 to 12px) and
-   --text-caption (12 to 13px). The spines that choose which slides a deck
-   has are templates/slides-spines.md.
-
-   Same version, same day: three patterns from templates/slides-spines.md get
-   layouts. .act-number (20, one figure as the whole slide), .act-table (21,
-   a small table that stacks on a phone instead of scrolling) and .act-more
-   (9, detail folded in place). Fixture: templates/_fixtures/slides-patterns.html,
-   with the style menu and light and dark.
-
-   Promoted 2026-09-24 from templates/_fixtures/slides.css, which said it was
-   the promotion candidate "if a second deck needs it". A consumer site's slides
-   view is that second deck. Both fixtures now link this file, so the fit gate
-   still proves it.
-
-   Every selector is scoped under .tpl--slides, and the viewport lock under
-   html:has(.tpl--slides), so a page that renders a deck as one of several
-   views loses its scroll only while the deck is on screen. The fixture version
-   set html and body globally, which a single-purpose deck can afford and a
-   page with a website view cannot.
-
-   This is template CSS, so it sets composition and nothing else: no colour, no
-   typeface, no shadow. Every visual value reads a semantic token.
-
-   The three rules that make it a stage rather than a page:
-
-     the deck root is 100dvh and does not grow
-     the chrome rows are fixed, the act region takes the remainder with
-       min-height: 0 and overflow: hidden
-     the chrome is one compact row at a height no style can change, because a
-       style that changes the stage height hands one style less room than
-       another and the fit gate then reads a style difference as a content one
-   ============================================================================ */
 
 html:has(.tpl--slides),
 html:has(.tpl--slides) body { height: 100%; margin: 0; overflow: hidden; }
@@ -71,7 +19,7 @@ html:has(.tpl--slides) body {
 
 .tpl--slides, .tpl--slides *, .tpl--slides *::before, .tpl--slides *::after { box-sizing: border-box; }
 
-/* ---- the stage ----------------------------------------------------------- */
+
 
 .tpl--slides.deck {
   height: 100dvh;
@@ -80,15 +28,9 @@ html:has(.tpl--slides) body {
   min-height: 0;
 }
 
-/* A host may put its own header in the deck as the first fixed row. It must
-   not grow, or the stage loses height to it. It also sits a layer above the
-   stage: the stage is positioned and comes later, so without this a menu
-   opening from the header draws under the slide and no pick lands on it
-   (found 2026-09-29, every item on the template and style menus). */
+
 .tpl--slides > .deck-head { flex: none; position: relative; z-index: 2; }
-/* The head row every deck carries: the deck's name on the left, the style menu
-   (components/style-menu) on the right. Fixed px height, so no style changes
-   the stage height. */
+
 .tpl--slides > .deck-head {
   height: 56px;
   display: flex;
@@ -110,8 +52,8 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .deck-controls { flex: none; display: flex; align-items: center; gap: var(--space-sm); }
 
-/* Fixed row. The height is in px on purpose: see the header note. */
-/* Deprecated 1.2.0: a deck puts style-menu in .deck-head instead. */
+
+
 .tpl--slides .switchbar {
   flex: none;
   height: 34px;
@@ -149,7 +91,7 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .switchbar button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Fixed row. */
+
 .tpl--slides .rail {
   flex: none;
   display: flex;
@@ -163,7 +105,7 @@ html:has(.tpl--slides) body {
 }
 .tpl--slides .rail span[data-on] { background: var(--color-accent); }
 
-/* The remainder. Nothing scrolls. */
+
 .tpl--slides .deck-stage {
   flex: 1 1 auto;
   min-height: 0;
@@ -215,7 +157,7 @@ html:has(.tpl--slides) body {
   max-width: var(--reading);
 }
 
-/* The one supporting object an act is allowed. */
+
 .tpl--slides .act-object {
   margin: 0;
   padding: var(--space-md);
@@ -229,20 +171,14 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-object dd { margin: 0; font-size: var(--text-body); }
 .tpl--slides .act-object .stat { font-family: var(--font-display); font-size: var(--text-heading-lg); line-height: 1; color: var(--color-accent-deep, var(--color-accent)); }
 
-/* An image as the act's one object. It takes what the stage leaves after the
-   title and never pushes the act past it: the figure shrinks, the title does
-   not. Added 2026-09-24 for a consumer deck whose acts are case studies. */
+
 .tpl--slides .act-figure {
   flex: 0 1 auto;
   min-height: 0;
   margin: 0;
   display: flex;
 }
-/* The cap is in viewport units, not a percentage: a percentage of an
-   auto-height act resolves to nothing, so the image took its natural height
-   and a consumer's case-study acts measured 214% of the stage on the first
-   fit run, 2026-09-24. --act-figure-max lets a deck with a taller chrome
-   lower it. */
+
 .tpl--slides .act-figure img {
   max-width: 100%;
   max-height: var(--act-figure-max, 42dvh);
@@ -254,10 +190,7 @@ html:has(.tpl--slides) body {
   display: block;
 }
 
-/* ---- 20 · one number ---------------------------------------------------
-   One figure is the whole slide. The figure is the largest thing on screen,
-   the title says what it counts, and the source sits under it. A figure
-   without its source does not ship (the vault's no-fabricated-data rule). */
+
 .tpl--slides .act-figure-num {
   margin: 0;
   font-family: var(--font-display);
@@ -274,11 +207,7 @@ html:has(.tpl--slides) body {
   color: var(--color-text-muted);
 }
 
-/* ---- 21 · a small table --------------------------------------------------
-   Four columns and five rows at most; anything more is a fold or two slides.
-   The column the slide is about carries .is-key. Numbers align right. Below
-   600px each row stacks into label and value, because a slide never scrolls,
-   sideways included. */
+
 .tpl--slides .act-table {
   width: 100%;
   border-collapse: collapse;
@@ -306,10 +235,7 @@ html:has(.tpl--slides) body {
   .tpl--slides .act-table td::before { content: attr(data-label); font-size: var(--text-body-sm); color: var(--color-text-muted); text-align: left; }
 }
 
-/* ---- 9 · a fold ----------------------------------------------------------
-   What the presenter may need and the room does not. Closed, it is one pill
-   and the slide fits; open, its body takes the room the stage has left and
-   scrolls inside itself, never the page. */
+
 .tpl--slides .act-more { min-height: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
 .tpl--slides .act-more > summary {
   align-self: flex-start;
@@ -328,10 +254,8 @@ html:has(.tpl--slides) body {
 .tpl--slides .act-more > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .tpl--slides .act-more > :not(summary) { margin: 0; min-height: 0; overflow: auto; font-size: var(--text-body); color: var(--color-text-muted); max-width: var(--reading); }
 
-/* Fixed row. */
-/* Height in px for the same reason as the switchbar: the buttons take the
-   style's face, and before this line the bar measured 5px taller in editorial
-   than in grid, so grid's stage was 5px shorter (a consumer deck, 2026-09-24). */
+
+
 .tpl--slides .deck-bar {
   flex: none;
   height: 56px;
@@ -342,8 +266,7 @@ html:has(.tpl--slides) body {
   padding: 0 var(--gutter);
   border-top: var(--border-width) var(--border-style) var(--color-border);
 }
-/* Previous and Next are the button atom (.btn.btn--outline.btn--icon); this
-   file sets only where they sit. */
+
 .tpl--slides .deck-pos {
   margin: 0;
   font-family: var(--font-mono, var(--font-body));

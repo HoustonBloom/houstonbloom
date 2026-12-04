@@ -1,60 +1,10 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.1.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   template-menu · v1.1.0 · component
 
-   Switches the page between the templates it can be read as: website, links,
-   slides. A menu button, not a set of tabs: the current template is the
-   button's label, the others open under it, because a reader picks a template
-   once and then reads, so the choice does not earn a permanent row.
 
-   From a design frame, 2026-09-24: an outlined pill in the accent with
-   an icon, an uppercase label and a solid caret, sitting top right of the
-   header, opening a column of the same pills. Built to that frame rather than
-   invented.
-
-   Markup
-     <div class="template-menu" data-component="template-menu">
-       <button type="button" data-slot="trigger" aria-haspopup="true"
-               aria-expanded="false" aria-controls="tm-list">
-         <svg data-slot="icon" ...></svg>
-         <span data-slot="label">Website</span>
-         <svg data-slot="caret" ...></svg>
-       </button>
-       <ul id="tm-list" data-slot="list" hidden>
-         <li><a href="#/" aria-current="page"><svg data-slot="icon" ...></svg>
-           <span data-slot="label">Website</span></a></li>
-         ...
-       </ul>
-     </div>
-   Behaviour ships in behavior.js (1.1.0, 2026-09-29): toggle aria-expanded
-   and [hidden] on click, close on a pick, on Escape and on a click outside,
-   return focus to the trigger. One listener serves every menu on the page.
-
-   Token surface, falling back to layer 2:
-     --tmenu-ink      label, icon, border     --color-accent-deep
-     --tmenu-rule     pill border             --tmenu-ink (one colour with the label)
-     --tmenu-bg       pill ground             --color-surface
-     --tmenu-hover    pill ground on hover    --color-accent-soft
-     --tmenu-radius                           --radius-full
-
-   Text sits on --color-accent-deep, not --color-accent, because in civic and
-   grid the accent fails AA as text (2.72:1 and 2.62:1, measured 2026-09-24).
-   The border reads the same token as the label (2026-09-26): two tokens with
-   one value drift apart the first time one changes.
-
-   At 375px: the trigger drops its label to an icon and a caret, and keeps an
-   aria-label naming the current template. The open list keeps its labels and
-   anchors to the right edge so it never leaves the viewport.
-   ============================================================================ */
 
 .template-menu {
   --tmenu-ink: var(--color-accent-text, var(--color-accent-deep, var(--color-accent)));
-  --tmenu-rule: var(--tmenu-ink);   /* one token for label and outline, 2026-09-26 */
+  --tmenu-rule: var(--tmenu-ink);   
   --tmenu-bg: var(--color-surface);
   --tmenu-hover: var(--color-accent-soft);
   --tmenu-radius: var(--radius-full);

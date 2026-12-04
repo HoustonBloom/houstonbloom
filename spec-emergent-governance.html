@@ -20,7 +20,7 @@
 .cls-part .def dt code { overflow-wrap: anywhere; }
 .cls-part .cls-prompt pre.cls-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-body-sm); }
 .cls-part .cls-copy { margin-top: var(--space-sm); }
-/* flow: numbered project-cards read top to bottom, a rule with an arrowhead between each step */
+
 .cls-flow { --flow-n: calc(var(--space-lg) + var(--space-xs)); --flow-gap: var(--space-sm); --flow-rule: var(--color-border-strong); --flow-mark: var(--color-accent-deep);
   list-style: none; margin: var(--space-base) 0 0; padding: 0; display: grid; gap: var(--flow-gap); }
 .cls-flow-step { position: relative; display: grid; grid-template-columns: var(--flow-n) minmax(0, 1fr); gap: var(--space-sm); align-items: center; }
@@ -72,7 +72,7 @@
 .cls-part-thumbs .cls-part-fig--thumb figcaption { margin-top: var(--space-xs); font-size: var(--text-caption); }
 .cls-part-thumbs .cls-zoom-hint { display: none; }
 .cls-part .def dd { min-width: 0; }
-/* the horizon chip: same shape as kind-label, the horizon's number carried in text, not colour alone */
+
 .cls-role { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 .cls-hzchip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full); border: var(--border-width) var(--border-style) var(--color-accent-deep); background: var(--color-accent-soft); color: var(--color-accent-text, var(--color-accent-deep)); font-family: var(--font-mono, var(--font-body)); font-size: var(--text-caption); letter-spacing: 0.04em; line-height: 1.4; white-space: nowrap; }
 .cls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -80,7 +80,7 @@
 .cls-art::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background: radial-gradient(circle at 30% 20%, color-mix(in oklch, var(--palette-brand) 18%, transparent), transparent 60%); }
 .cls-art-tile { display: grid; place-items: center; width: 44%; aspect-ratio: 1.35; border-radius: var(--radius-lg); background: color-mix(in oklch, var(--palette-paper) 7%, transparent); border: var(--border-width) solid color-mix(in oklch, var(--palette-paper) 18%, transparent); color: var(--palette-brand); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .cls-art-tile svg { display: block; width: 58%; height: auto; }
-/* project-card paints its media slot with --color-surface-media; the art keeps the dark band */
+
 .project-card[data-variant="media"] > .cls-art { background: var(--cls-art-ground); }
 
 .cls-part { --cls-header-h: 89px; min-height: calc(100dvh - var(--cls-header-h)); }

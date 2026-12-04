@@ -1,29 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   version  1.0.0
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   detail-panel · v1.0.0 · component
 
-   What the reader is looking at, in words: the day under the playhead, or
-   the node under the pointer or selected. Fills on hover, persists on select
-   (templates/activity-map.md, recognition over recall). Every entry it lists
-   links to the real artifact when the log gives one; it never paraphrases.
 
-   Content budget: a heading, one meta line, a chip row of links, and at most
-   six entries, each a date, a label and one summary line clamped to two
-   lines. The panel scrolls inside itself rather than growing the page.
-
-   Markup (rendered by the activity-map runtime)
-     <section class="detail-panel" data-component="detail-panel" aria-live="polite">
-       <p data-slot="kicker">..</p><h2 data-slot="title">..</h2><p data-slot="meta">..</p>
-       <ul data-slot="chips">..</ul>
-       <ol data-slot="entries"><li><time>..</time><b>..</b><span>..</span></li></ol>
-       <a data-slot="open">Open</a>
-     </section>
-   ============================================================================ */
 
 .detail-panel {
   display: grid;
@@ -90,8 +67,7 @@
 }
 .detail-panel [data-slot="open"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Connected to, Same group: the Node App Template's two lists. Buttons, so
-   they move the map; each carries its node's shape in its category colour. */
+
 .detail-panel [data-slot="related"] { margin-top: var(--space-sm); }
 .detail-panel [data-slot="rh"] {
   margin: 0 0 var(--space-xs);

@@ -1,35 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   design-system/components/kind-label/component.css
-   version  1.1.0
-   refresh  node sync.mjs kind-label "<this folder>"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   kind-label · v1.1.0 · atom
 
-   Says what kind of thing an item is: a show, a talk, a program, a template.
-   The convention: a neutral chip with a 6px dot,
-   low chroma, mono. Not a coloured pill ground; that pattern is retired.
 
-   Markup
-     <span class="kind-label" data-component="kind-label" data-kind="show">Show</span>
-
-   Token surface:
-     --kind-ink      text                   --color-text-muted
-     --kind-ground   chip fill              --color-surface
-     --kind-rule     chip border            --color-border-strong
-     --kind-dot      the dot                set per data-kind below
-
-   The dot colours come from layer 2 tokens that already exist. The contract
-   has no categorical palette, so four kinds reuse four existing tokens; a
-   fifth kind would need one. Recorded in consumers.json contract-gaps.
-
-   data-tone="inverse" is the same chip on a dark ground.
-
-   At 375px: unchanged. It is one line of one or two words.
-   ============================================================================ */
 
 .kind-label {
   --kind-ink: var(--color-text-muted);

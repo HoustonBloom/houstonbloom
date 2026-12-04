@@ -1,59 +1,6 @@
-/* --------------------------------------------------------------------------
-   VENDORED COPY. Do not edit here.
-   source   C:/Users/Megan/Documents/design-system/components/nav-bar/component.css
-   version  1.2.0
-   refresh  node sync.mjs nav-bar "C:/Users/Megan/Claude_Projects/AI Projects/Houston Bloom/Website"
-   warning  An edit made in this copy is lost on the next sync.
-   -------------------------------------------------------------------------- */
 
-/* ============================================================================
-   nav-bar · v1.2.0 · component
 
-   The header a site carries on every template: brand mark left, nav links
-   centred on the page, actions right. Built 2026-09-27 from the first consumer
-   site's header, which appeared on its website, links and slides views alike,
-   so it is a component and not a region of one template.
 
-   Markup
-     <header class="nav-bar site-header" data-component="nav-bar"><div class="inner">
-       <a class="brand" href="#/" aria-label="Home"><span class="brand-logo"> svg </span></a>
-       <nav aria-label="Main"><a class="active" href="#/">Work</a> <a href="#/about">About</a></nav>
-       <div class="header-actions"> theme toggle, template-menu, style control </div>
-     </div></header>
-   site-header is kept as a second class so a consumer that styled that name
-   keeps working while it moves over.
-
-   Three columns, so the nav centres on the page and not in the space the brand
-   leaves. The brand mark is inline SVG in currentColor, painted by
-   --color-brand, falling back to the accent. Inline, not a mask: a CSS mask
-   from a file is blocked on file://.
-
-   Token surface, falling back to layer 2:
-     --nav-bg          ground            --color-bg
-     --nav-blur        backdrop blur     0px
-     --nav-link-font   link face         --font-body
-
-     --navt-ink        menu button icon  --color-text
-     --navt-rule       menu button ring  --color-border-strong
-     --navt-bg         menu button fill  --color-surface
-
-   Sticky at the top on any screen at least 480px tall. Shorter than that
-   (a landscape phone, a desktop zoomed to 400%) it scrolls away, which is
-   WCAG technique C34 for 1.4.10 Reflow. A template that owns the viewport
-   (slides) sets position: static on it.
-
-   behavior.js is optional. Without it the header is the 1.1.0 header.
-   With it, DSNavBar.enhance() adds two things:
-     the menu button   below 480px the links fold behind a 44px button in
-                       the actions, and open as a panel over the page
-     partial sticking  below 600px the header slides away on a scroll down
-                       and back on a scroll up, never while it holds focus
-                       or its menu is open
-   Reasons and sources: _context/mobile-nav.md.
-
-   At 375px: one row, brand left and actions right, the links behind the
-   menu button. Without behavior.js the links take a second row.
-   ============================================================================ */
 
 .nav-bar, .nav-bar *, .nav-bar *::before, .nav-bar *::after { box-sizing: border-box; }
 .nav-bar {
@@ -82,9 +29,7 @@
   line-height: 1;
   text-decoration: none;
 }
-/* The brand mark is inline SVG in currentColor, painted by --color-brand. A
-   style with no brand colour falls back to its accent. Inline, not a mask: a
-   CSS mask from a file is blocked on file://. */
+
 .nav-bar .brand-logo {
   display: block;
   width: var(--space-2xl);
@@ -115,11 +60,7 @@
   .nav-bar .inner { padding: var(--space-md) var(--gutter); }
   .nav-bar nav { gap: var(--space-base); }
 }
-/* 1.1.0 (2026-09-29): below 480px the links take their own row under the
-   brand and the actions. Measured at 375 with a theme toggle and two menus:
-   brand, links and actions filled all 327px with no gap in any style, and
-   the links ran into the first action. A template that fixes the header
-   height (slides) hides the row instead; see its own stylesheet. */
+
 @media (max-width: 480px) {
   .nav-bar .inner {
     grid-template-columns: auto 1fr;
@@ -131,11 +72,7 @@
   .nav-bar nav { grid-area: links; justify-self: center; }
 }
 
-/* ---- 1.2.0 (2026-09-30): the menu button and partial sticking -----------
-   Both apply only once behavior.js has set data-nav-menu, so a page without
-   the script keeps the 1.1.0 header above. Measured before the change: at
-   375px the two-row header was 93 to 102px tall across the seven styles,
-   sticky, so it held 12% of an 812px screen. */
+
 .nav-bar .nav-toggle {
   --navt-ink: var(--color-text);
   --navt-rule: var(--color-border-strong);
@@ -163,8 +100,7 @@
   .nav-bar[data-nav-menu] .inner { grid-template-areas: "brand actions"; row-gap: 0; }
   .nav-bar[data-nav-menu] .nav-toggle { display: grid; }
   .nav-bar[data-nav-menu] nav { display: none; }
-  /* The open menu is an opaque panel over the page, so the header keeps its
-     height and a fixed-height template is not pushed down. */
+  
   .nav-bar[data-nav-menu][data-nav-open] nav {
     display: flex;
     flex-direction: column;
@@ -188,8 +124,7 @@
   .nav-bar[data-nav-menu][data-nav-open] nav a:first-child { border-top: 0; }
 }
 
-/* Partial sticking, which NN/g calls a partially persistent header. The
-   transform only moves it; behavior.js decides when. */
+
 @media (max-width: 600px) and (min-height: 480px) {
   .nav-bar[data-nav-menu] { transition: transform var(--dur-base) var(--ease); }
   .nav-bar[data-nav-hidden]:not(:focus-within):not([data-nav-open]) { transform: translateY(-100%); }
