@@ -1,0 +1,227 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20261231T000000Z
+UID:13d7ecdf4346@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fifth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fifth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fif
+ th/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270107T000000Z
+UID:d8a57ce2d1b6@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: First Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/first/
+LOCATION;JSID=1:Improving Houston\, 10111 Richmond Avenue\, Houston\, TX 77
+ 042
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fir
+ st/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270112T160000Z
+UID:aa08245b128f@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Bloom: AI Automation Workshop (Morning): Hand Off Repetitiv
+ e Tasks
+CATEGORIES:Houston Bloom
+DURATION:PT90M
+DESCRIPTION:Shared by Houston Bloom. https://luma.com/rudn9mmj
+LOCATION;JSID=1:Ignite Business Lounge - Sugar Land Coworking and On-Demand
+  Offices and Meeting Spaces\, 300 Promenade Wy #200\, Sugar Land\, TX 7747
+ 8\, USA
+LINK;JSID=1:https://luma.com/rudn9mmj
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270112T180000Z
+UID:b08cd033c953@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Bloom: AI Automation Workshop (Midday): Hand Off Repetitive
+  Tasks
+CATEGORIES:Houston Bloom
+DURATION:PT90M
+DESCRIPTION:Shared by Houston Bloom. https://luma.com/jfa6lq3b
+LOCATION;JSID=1:Ignite Business Lounge - Sugar Land Coworking and On-Demand
+  Offices and Meeting Spaces\, 300 Promenade Wy #200\, Sugar Land\, TX 7747
+ 8\, USA
+LINK;JSID=1:https://luma.com/jfa6lq3b
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270114T000000Z
+UID:db317b52784e@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Second Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/second/
+LOCATION;JSID=1:Zion Lutheran Church\, 3606 Beauchamp Blvd\, Houston\, TX 7
+ 7009
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/sec
+ ond/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270121T000000Z
+UID:4e10f4449f3a@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Third Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT120M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/third/
+LOCATION;JSID=1:The Ion\, 4201 Main Street\, Houston\, TX 77002
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/thi
+ rd/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270128T000000Z
+UID:7540a10d2c51@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fourth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fourth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fou
+ rth/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270204T000000Z
+UID:ba302afac81d@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: First Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/first/
+LOCATION;JSID=1:Improving Houston\, 10111 Richmond Avenue\, Houston\, TX 77
+ 042
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fir
+ st/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270211T000000Z
+UID:651daf2fc069@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Second Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/second/
+LOCATION;JSID=1:Zion Lutheran Church\, 3606 Beauchamp Blvd\, Houston\, TX 7
+ 7009
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/sec
+ ond/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270218T000000Z
+UID:09b04607e615@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Third Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT120M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/third/
+LOCATION;JSID=1:The Ion\, 4201 Main Street\, Houston\, TX 77002
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/thi
+ rd/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270225T000000Z
+UID:f35664f26038@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fourth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fourth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fou
+ rth/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270304T000000Z
+UID:88855f8f3c7f@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: First Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/first/
+LOCATION;JSID=1:Improving Houston\, 10111 Richmond Avenue\, Houston\, TX 77
+ 042
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fir
+ st/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270311T000000Z
+UID:7f8b587683da@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Second Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/second/
+LOCATION;JSID=1:Zion Lutheran Church\, 3606 Beauchamp Blvd\, Houston\, TX 7
+ 7009
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/sec
+ ond/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270317T230000Z
+UID:59a96069879c@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Third Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT120M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/third/
+LOCATION;JSID=1:The Ion\, 4201 Main Street\, Houston\, TX 77002
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/thi
+ rd/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270324T230000Z
+UID:8e7c176da555@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fourth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fourth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fou
+ rth/
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270331T230000Z
+UID:2b1ed7100eea@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fifth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fifth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fif
+ th/
+END:VEVENT
+END:VCALENDAR

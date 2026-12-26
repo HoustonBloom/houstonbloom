@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270304T000000Z
+UID:88855f8f3c7f@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: First Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/first/
+LOCATION;JSID=1:Improving Houston\, 10111 Richmond Avenue\, Houston\, TX 77
+ 042
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fir
+ st/
+END:VEVENT
+END:VCALENDAR

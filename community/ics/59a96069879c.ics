@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270317T230000Z
+UID:59a96069879c@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Third Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT120M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/third/
+LOCATION;JSID=1:The Ion\, 4201 Main Street\, Houston\, TX 77002
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/thi
+ rd/
+END:VEVENT
+END:VCALENDAR

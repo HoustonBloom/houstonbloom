@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270324T230000Z
+UID:8e7c176da555@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Fourth Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/fourth/
+LOCATION;JSID=1:Bayland Community Center\, 6400 Bissonnet Street\, Houston
+ \, TX 77074
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/fou
+ rth/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,408 @@
+{
+ "@type": "Group",
+ "version": "2.0",
+ "uid": "community@houstonbloom.github.io",
+ "title": "Houston Bloom community events",
+ "entries": [
+  {
+   "@type": "Event",
+   "uid": "13d7ecdf4346@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Fifth Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2026-12-30T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/fifth/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fifth/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "d8a57ce2d1b6@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: First Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-01-06T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/first/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Improving Houston, 10111 Richmond Avenue, Houston, TX 77042"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/first/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "aa08245b128f@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Bloom: AI Automation Workshop (Morning): Hand Off Repetitive Tasks",
+   "keywords": {
+    "Houston Bloom": true
+   },
+   "start": "2027-01-12T10:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT90M",
+   "description": "Shared by Houston Bloom. https://luma.com/rudn9mmj",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Ignite Business Lounge - Sugar Land Coworking and On-Demand Offices and Meeting Spaces, 300 Promenade Wy #200, Sugar Land, TX 77478, USA"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://luma.com/rudn9mmj"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "b08cd033c953@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Bloom: AI Automation Workshop (Midday): Hand Off Repetitive Tasks",
+   "keywords": {
+    "Houston Bloom": true
+   },
+   "start": "2027-01-12T12:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT90M",
+   "description": "Shared by Houston Bloom. https://luma.com/jfa6lq3b",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Ignite Business Lounge - Sugar Land Coworking and On-Demand Offices and Meeting Spaces, 300 Promenade Wy #200, Sugar Land, TX 77478, USA"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://luma.com/jfa6lq3b"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "db317b52784e@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Second Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-01-13T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/second/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Zion Lutheran Church, 3606 Beauchamp Blvd, Houston, TX 77009"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/second/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "4e10f4449f3a@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Third Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-01-20T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT120M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/third/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "The Ion, 4201 Main Street, Houston, TX 77002"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/third/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "7540a10d2c51@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Fourth Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-01-27T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "ba302afac81d@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: First Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-02-03T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/first/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Improving Houston, 10111 Richmond Avenue, Houston, TX 77042"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/first/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "651daf2fc069@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Second Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-02-10T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/second/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Zion Lutheran Church, 3606 Beauchamp Blvd, Houston, TX 77009"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/second/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "09b04607e615@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Third Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-02-17T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT120M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/third/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "The Ion, 4201 Main Street, Houston, TX 77002"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/third/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "f35664f26038@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Fourth Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-02-24T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "88855f8f3c7f@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: First Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-03-03T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/first/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Improving Houston, 10111 Richmond Avenue, Houston, TX 77042"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/first/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "7f8b587683da@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Second Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-03-10T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/second/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Zion Lutheran Church, 3606 Beauchamp Blvd, Houston, TX 77009"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/second/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "59a96069879c@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Third Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-03-17T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT120M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/third/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "The Ion, 4201 Main Street, Houston, TX 77002"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/third/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "8e7c176da555@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Fourth Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-03-24T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fourth/"
+    }
+   }
+  },
+  {
+   "@type": "Event",
+   "uid": "2b1ed7100eea@houstonbloom.github.io",
+   "updated": "2026-12-26T23:50:15Z",
+   "title": "Houston Open Source Society: Fifth Wednesday Meetings",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-03-31T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/fifth/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fifth/"
+    }
+   }
+  }
+ ]
+}

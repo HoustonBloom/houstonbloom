@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270114T000000Z
+UID:db317b52784e@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Open Source Society: Second Wednesday Meetings
+CATEGORIES:Houston Open Source Society
+DURATION:PT180M
+DESCRIPTION:Shared by Houston Open Source Society. https://www.houstonopens
+ ourcesociety.com/meetings/wednesday/second/
+LOCATION;JSID=1:Zion Lutheran Church\, 3606 Beauchamp Blvd\, Houston\, TX 7
+ 7009
+LINK;JSID=1:https://www.houstonopensourcesociety.com/meetings/wednesday/sec
+ ond/
+END:VEVENT
+END:VCALENDAR

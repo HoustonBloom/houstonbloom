@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+UID:community@houstonbloom.github.io
+NAME:Houston Bloom community events
+PRODID:-//Event review gate//calcard-next//EN
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270112T160000Z
+UID:aa08245b128f@houstonbloom.github.io
+DTSTAMP:20261226T235015Z
+SUMMARY:Houston Bloom: AI Automation Workshop (Morning): Hand Off Repetitiv
+ e Tasks
+CATEGORIES:Houston Bloom
+DURATION:PT90M
+DESCRIPTION:Shared by Houston Bloom. https://luma.com/rudn9mmj
+LOCATION;JSID=1:Ignite Business Lounge - Sugar Land Coworking and On-Demand
+  Offices and Meeting Spaces\, 300 Promenade Wy #200\, Sugar Land\, TX 7747
+ 8\, USA
+LINK;JSID=1:https://luma.com/rudn9mmj
+END:VEVENT
+END:VCALENDAR
