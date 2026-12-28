@@ -1,0 +1,89 @@
+/* ============================================================================
+   scroll-row · v1.0.0 · component
+
+   No visible scroll bars. A sideways row gets arrows that show only when there
+   is more; a panel scrolls with no bar. Decided 2026-12-03, on the Bloom
+   Studio key screens: "your scroll barrs suck... also do we need them..???"
+
+   A row of cards wider than its column. The bar is hidden; the row still moves
+   with a trackpad, touch, shift and the wheel, and the arrow keys when it has
+   focus. behavior.js adds a previous and a next arrow (the button component's
+   icon square with the icon component's chevrons), each shown only when there
+   is more in its direction, each moving the row by nine tenths of what is in
+   view, so the card cut off at the edge is still in sight after the move.
+
+   Markup, a row (the frame takes the row's place in the page's layout, the
+   track holds the cards and scrolls):
+     <div class="srow" data-component="scroll-row">
+       <div class="srow-track" data-slot="track" tabindex="0" role="region" aria-label="What it made">
+         ...cards...
+       </div>
+     </div>
+   data-scroll on the track: "x" (the default) scrolls sideways; "xy" scrolls
+   either way, for a list that is a column on a wide screen and a row on a
+   narrow one, and gets arrows only while it overflows sideways.
+
+   Markup, a panel (no frame, no arrows, no script needed):
+     <div class="srow-track" data-component="scroll-row" data-scroll="y">...</div>
+
+   Without the script: the row still scrolls and no arrow shows, because the
+   arrows are written by the script.
+
+   Tokens, every one falling back to layer 2:
+     --srow-arrow-size    the arrow square, default the button's icon size
+     --srow-arrow-fill    the arrow's ground, so it reads over a picture
+     --srow-arrow-ink     the chevron
+     --srow-arrow-edge    the arrow's edge
+     --srow-arrow-shadow  lifts the arrow off the cards under it
+     --srow-inset         the gap between an arrow and the row's end
+     --srow-snap          scroll-snap-type of a row (cards set their own align)
+     --srow-focus         the track's focus ring
+
+   At 375px: unchanged. The row keeps scrolling sideways at its own card width;
+   the arrows sit at each end, centred on the row's height.
+   ============================================================================ */
+
+.srow {
+  --srow-arrow-size: var(--btn-icon-size, var(--space-2xl, 44px));
+  --srow-arrow-fill: var(--color-surface, #fff);
+  --srow-arrow-ink: var(--color-text, #1a1a1a);
+  --srow-arrow-edge: var(--color-border-strong, currentColor);
+  --srow-arrow-shadow: var(--shadow-raise, none);
+  --srow-inset: var(--space-xs, 4px);
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.srow > .srow-track { flex: 1 1 auto; }
+
+.srow-track {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: var(--srow-snap, x proximity);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.srow-track::-webkit-scrollbar { display: none; }
+.srow-track[data-scroll="y"] { overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; overscroll-behavior-x: auto; }
+.srow-track[data-scroll="xy"] { overflow: auto; scroll-snap-type: none; }
+.srow-track:focus-visible { outline: 2px solid var(--srow-focus, var(--color-focus, currentColor)); outline-offset: -2px; }
+
+/* The arrows: the button component's icon square, outline intent, on a ground of their own. */
+.srow-arrow.btn {
+  --btn-icon-size: var(--srow-arrow-size);
+  --btn-outline-fill: var(--srow-arrow-fill);
+  --btn-outline-text: var(--srow-arrow-ink);
+  --btn-outline-edge: var(--srow-arrow-edge);
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;           /* centred on the row without a transform, which the button owns for its lift */
+  --btn-shadow-rest: var(--srow-arrow-shadow);
+  z-index: 2;
+}
+.srow-arrow[data-dir="prev"] { inset-inline-start: var(--srow-inset); }
+.srow-arrow[data-dir="next"] { inset-inline-end: var(--srow-inset); }
+.srow-arrow[hidden] { display: none; }
+.srow-arrow .icon { --icon-size: calc(var(--srow-arrow-size) / 2); }

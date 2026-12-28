@@ -1,0 +1,36 @@
+/* ============================================================================
+   icon · v1.0.0 · atom
+
+   One glyph, drawn in the colour of the text around it. The glyphs are paths in
+   icons.json beside this file, exported from the Temp / Icon components in the
+   Figma file the Bloom Studio key screen redesigns use (2026-12-03). A builder
+   reads icons.json and writes the svg inline, so the page needs no sprite file
+   and no network.
+
+   Markup
+     <svg class="icon" data-component="icon" data-icon="home" viewBox="0 0 20 20" aria-hidden="true">
+       <path d="..." stroke-width="2"/>
+     </svg>
+   Decorative by default. When the icon is the only thing in a control, the
+   control carries the name (aria-label), never the svg.
+
+   Tokens
+     --icon-size    the box, default the body line's em
+     --icon-color   default currentColor, so a link's icon follows the link
+   ============================================================================ */
+
+.icon {
+  --icon-size: var(--icon-size-host, 1.25em);
+  --icon-color: currentColor;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--icon-color);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon [data-fill] { fill: currentColor; }
