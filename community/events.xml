@@ -5,7 +5,7 @@
 <link>https://houstonbloom.github.io/houstonbloom/community.html</link>
 <atom:link href="https://houstonbloom.github.io/houstonbloom/community/events.xml" rel="self" type="application/rss+xml"/>
 <description>Events people in the Houston Bloom community chose to share.</description>
-<lastBuildDate>Sun, 27 Dec 2026 01:44:24 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 15:00:11 GMT</lastBuildDate>
 <item>
 <title>Houston Open Source Society: First Wednesday Meeting</title>
 <link>https://www.houstonopensourcesociety.com/meetings/wednesday/first/</link>
@@ -185,6 +185,18 @@
 <ev:location>Bayland Community Center, 6400 Bissonnet Street, Houston, TX 77074</ev:location>
 <ev:organizer>Houston Open Source Society</ev:organizer>
 <enclosure url="https://houstonbloom.github.io/houstonbloom/community/ics/2b1ed7100eea.ics" length="700" type="text/calendar"/>
+</item>
+<item>
+<title>Houston Open Source Society: First Wednesday Meeting</title>
+<link>https://www.houstonopensourcesociety.com/meetings/wednesday/first/</link>
+<guid isPermaLink="false">eb2283be161b</guid>
+<pubDate>Tue, 29 Dec 2026 15:00:11 GMT</pubDate>
+<description>Wednesday, April 7, 6:00 PM to 9:00 PM. Improving Houston, 10111 Richmond Avenue, Suite 100, Houston, Texas 77042. Shared by Houston Open Source Society</description>
+<ev:startdate>2027-04-07T23:00:00Z</ev:startdate>
+<ev:enddate>2027-04-08T02:00:00Z</ev:enddate>
+<ev:location>Improving Houston, 10111 Richmond Avenue, Suite 100, Houston, Texas 77042</ev:location>
+<ev:organizer>Houston Open Source Society</ev:organizer>
+<enclosure url="https://houstonbloom.github.io/houstonbloom/community/ics/eb2283be161b.ics" length="708" type="text/calendar"/>
 </item>
 </channel>
 </rss>

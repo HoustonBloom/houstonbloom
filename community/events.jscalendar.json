@@ -378,6 +378,31 @@
      "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/fifth/"
     }
    }
+  },
+  {
+   "@type": "Event",
+   "uid": "eb2283be161b@houstonbloom.github.io",
+   "updated": "2026-12-29T15:00:11Z",
+   "title": "Houston Open Source Society: First Wednesday Meeting",
+   "keywords": {
+    "Houston Open Source Society": true
+   },
+   "start": "2027-04-07T18:00:00",
+   "timeZone": "America/Chicago",
+   "duration": "PT180M",
+   "description": "Shared by Houston Open Source Society. https://www.houstonopensourcesociety.com/meetings/wednesday/first/",
+   "locations": {
+    "1": {
+     "@type": "Location",
+     "name": "Improving Houston, 10111 Richmond Avenue, Suite 100, Houston, Texas 77042"
+    }
+   },
+   "links": {
+    "1": {
+     "@type": "Link",
+     "href": "https://www.houstonopensourcesociety.com/meetings/wednesday/first/"
+    }
+   }
   }
  ]
 }
