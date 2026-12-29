@@ -1103,7 +1103,7 @@ i.ce-t4{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .ce-sub [data-slot="trigger"]:hover{background:var(--btn-default-fill-hover-inverse);border-color:var(--btn-default-fill-hover-inverse);color:var(--btn-default-text-hover-inverse)}
 .ce-hero :is(.ce-sub [data-slot="trigger"],.btn--outline):focus-visible{outline:2px solid var(--on-dark);outline-offset:3px}
 .ce-sub [data-slot="trigger"] [data-slot="label"]{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
-.ce-sub [data-slot="list"]{left:0;right:auto;width:260px;text-align:left}
+.ce-sub [data-slot="list"]{left:0;right:auto;width:min(310px, calc(100vw - 48px));max-height:60vh;overflow-y:auto;text-align:left}
 .ce-sub [data-slot="list"] :is(a,button){display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;padding:var(--s2) var(--s3);border:0;border-radius:calc(var(--radius) - 4px);background:transparent;box-shadow:none;color:var(--ink);font:600 var(--t-sm)/1.3 var(--sans);letter-spacing:0;text-transform:none;text-align:left;cursor:pointer}
 .ce-sub [data-slot="list"] :is(a,button):hover{background:var(--green-wash)}
 .ce-sub small{font-weight:400;font-size:var(--t-xs);color:var(--ink-soft)}
@@ -1298,6 +1298,9 @@ i.ce-t4{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
         <li><a href="webcal://houstonbloom.github.io/houstonbloom/community/events.ics">Apple</a></li>
         <li><a href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fhoustonbloom.github.io%2Fhoustonbloom%2Fcommunity%2Fevents.ics&amp;name=Houston%20Bloom%20community%20events" target="_blank" rel="noopener">Outlook</a></li>
         <li><button type="button" id="ce-copy" data-feed="https://houstonbloom.github.io/houstonbloom/community/events.ics">Copy calendar link</button></li>
+        <li class="ce-subnote">Google Calendar can take time to load events. If the calendar is under Other calendars, check its box and wait for it to sync.</li>
+        <li class="ce-subnote">Missing from the list? Choose Copy calendar link above, then paste it into Google Calendar.</li>
+        <li><a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar: From URL</a></li>
         <li class="ce-subnote" id="ce-subnote" hidden>Preview: these work once the page is published.</li>
       </ul></div>
       <a class="btn btn--outline" data-component="button" href="programs/ical-feed-setup-slides.html" data-slides="programs/ical-feed-setup-slides.html" data-slides-title="Share events between communities" data-slides-id="ical-feed-setup" data-slide="3">Become a Collaborator</a>
